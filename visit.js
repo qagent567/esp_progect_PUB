@@ -61,6 +61,12 @@
         }
         input.oninput=find;
         dialog.addEventListener('keydown',e=>{
+            // В поле поиска браузер может забрать первое нажатие Esc для очистки текста.
+            if (e.key==='Escape') {
+                e.preventDefault();
+                dialog.close();
+                return;
+            }
             const items=Array.from(results.querySelectorAll('a'));
             if (!items.length) return;
             const i=items.indexOf(document.activeElement);
