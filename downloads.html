@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1311">
+    <title>Прошивка и испытания · AgriSwarm</title>
+    <meta name="description" content="Узнайте статус установочного комплекта ESP32, выберите профиль и посмотрите результаты проверок Classic и AEON.">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="icon" href="assets/vis-symbol.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script defer src="site.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+        <div class="wrap top">
+            <a class="brand" href="index.html"><img src="assets/vis-symbol.png" width="44" height="44" alt="">Agri<span>Swarm</span></a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+            <nav id="nav" aria-label="Разделы">
+                <a href="index.html">Обзор</a>
+                <a href="system.html">Система</a>
+                <a href="prototype.html">Стенд</a>
+                <a href="interfaces.html">Приложения</a>
+                <a href="guide.html">Руководства</a>
+                <a class="download" href="downloads.html" aria-current="page">Прошивка <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="wrap intro">
+            <p class="label">Выпуски · 12 декабря 2026</p>
+            <h1>Прошивка <em>AgriSwarm</em></h1>
+            <p class="lead">Установочный комплект v4.0.6.0 готовится. Пока в GitHub Releases доступны три выпуска документации. Готовые образы для ESP32 будут во вложениях отдельных выпусков.</p>
+            <div class="actions">
+                <a class="button primary" href="https://github.com/qagent567/esp_progect_PUB/releases">Проверить выпуски <span>↗</span></a>
+                <a class="button ghost" href="https://github.com/qagent567/esp_progect_PUB/blob/main/CHANGELOG.md">Что нового ↗</a>
+            </div>
+        </section>
+        <section class="wrap chooser">
+            <div>
+                <p class="label">Выбор профиля</p>
+                <label for="profile">Как вы хотите работать?</label>
+                <select id="profile">
+                    <option value="usb">С ПК по USB</option>
+                    <option value="phone">С Android по Wi-Fi</option>
+                    <option value="aeon">Изучить возможности AEON</option>
+                </select>
+            </div>
+            <div role="status">
+                <h2 id="match">Classic · USB</h2>
+                <p id="hint">Базовый профиль для Wemos D1 mini32. Консоль работает на 115200 бод. Сетевой API в этом варианте отключён.</p>
+                <a class="link" id="match-link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/firmware.md">Сверить совместимость →</a>
+            </div>
+        </section>
+        <section class="wrap section">
+            <h2>Что проверить до установки</h2>
+            <div class="columns">
+                <article><h3>Плата</h3><p>Сверьте конкретную модель и объём Flash. ESP32, S3 и C3 требуют совместимых образов.</p></article>
+                <article><h3>Файлы</h3><p>Проверьте состав, контрольные суммы SHA-256 и адреса записи по инструкции одного выпуска.</p></article>
+                <article><h3>Настройки</h3><p>Перед обновлением сделайте копию конфигурации. Уточните, как вернуться к предыдущей версии.</p></article>
+            </div>
+            <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/hardware-safety.md">Подготовить стенд →</a>
+        </section>
+        <section class="wrap section split" id="tests">
+            <div>
+                <p class="label">Опыт на ESP32 · 11 декабря</p>
+                <h2>Почему карта SD запускается позже</h2>
+                <p>При подключении карты крупнейший свободный участок памяти стал заметно меньше. Теперь плата даёт клиенту время подключиться до запуска SD.</p>
+                <p>В опыте проверили запись, чтение и список файлов. Переподключение Android с активной картой ещё предстоит проверить.</p>
+            </div>
+            <a class="magnify" href="assets/sd-study.svg"><img class="chart" src="assets/sd-study.svg" alt="Крупнейший свободный блок до запуска SD — 11 764 байта, при работе — 3 956 байт, после отключения — 14 324 байта"></a>
+        </section>
+        <section class="wrap section">
+            <p class="label">Программные проверки · 10–12 декабря</p>
+            <h2>Что уже проверено</h2>
+            <div class="columns">
+                <article><h3><em>652 / 652</em></h3><p>Проверки прошивки на ПК</p></article>
+                <article><h3><em>54 / 54</em></h3><p>Логика правил с имитацией времени и датчиков</p></article>
+                <article><h3><em>8 / 8</em></h3><p>Обработка правил в Android на JVM</p></article>
+            </div>
+            <p class="note">Результаты отдельных прогонов. Работа с физическими нагрузками и длительное использование в теплице требуют стендовых и полевых испытаний.</p>
+            <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">Методика и результаты →</a>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot">
+            <div><strong>AgriSwarm</strong><p>Проект VIS-COMPANY · ESP32</p></div>
+            <div>
+                <a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

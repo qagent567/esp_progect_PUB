@@ -1,10 +1,123 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081513"><title>Как работает система — AgriSwarm</title><meta name="description" content="Датчик, правило и действие: интерактивная иллюстрация локальной автоматики AgriSwarm и обмена между ESP32."><link rel="icon" href="assets/vis-company.jpg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="luxury.css"><link rel="stylesheet" href="esp32.css"></head><body>
-<a class="skip" href="#main">Перейти к содержанию</a><div class="scroll-progress" aria-hidden="true"></div><header class="header"><a class="brand company-brand" href="index.html" aria-label="AgriSwarm — главная"><img src="assets/vis-symbol.png" width="104" height="104" alt="VIS-COMPANY"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Меню ＋</button><nav id="navigation" aria-label="Основная навигация"><a href="index.html">Обзор</a><a href="system.html" aria-current="page">Система</a><a href="prototype.html">Концепт стенда</a><a href="interfaces.html">Интерфейсы</a><a class="nav-docs" href="https://github.com/qagent567/esp_progect_PUB">Публичный гид ↗</a></nav></header>
-<main id="main"><section class="page-intro"><div class="breadcrumbs"><a href="index.html">AgriSwarm</a><span>/</span> Система</div><p class="eyebrow">ЛОГИКА РЯДОМ С ОБОРУДОВАНИЕМ</p><h1>Измерить.<br>Решить. <em>Действовать.</em></h1><p class="intro">Вы описываете поведение. Плата получает показания, проверяет условия и управляет подключёнными выходами. Начать можно с одного простого правила.</p></section>
-<section class="section"><div class="steps"><article><span class="step-number">01</span><h3>Датчик</h3><p>Измеряет температуру, влажность или состояние входа.</p></article><article><span class="step-number">02</span><h3>ESP32 + правило</h3><p>Сравнивает показание с настроенным условием.</p></article><article><span class="step-number">03</span><h3>Выход</h3><p>Управляет индикатором, релейным модулем или приводом.</p></article></div></section>
-<section class="section" aria-labelledby="board-title"><div class="section-head"><p class="eyebrow">ВНУТРИ МОДУЛЯ</p><h2 id="board-title">Маленькая плата.<br>Центр решений.</h2><p>ESP32 связывает показания, логику и выходы. Объёмная иллюстрация помогает познакомиться с устройством, не открывая редактор кода.</p></div><div class="board-showcase"><figure class="luxury-stage board-stage" aria-label="Схематичная объёмная модель ESP32"><div class="stage-halo" aria-hidden="true"></div><div class="stage-stars" aria-hidden="true"></div><div class="stage-toolbar"><span>ESP32 / SCHEMATIC STUDY</span><button class="motion-toggle" type="button" aria-pressed="false">Пауза ↙</button></div><div class="model-scene" aria-hidden="true"><div class="model-world"><div class="model-floor"></div><div class="esp-board"><div class="pcb-under"></div><div class="pcb-plane"></div><div class="pcb-antenna"></div><div class="rf-shield"><strong>ESP32</strong><small>RADIO + COMPUTE</small></div><div class="pcb-pins left"></div><div class="pcb-pins right"></div><div class="pcb-chip"></div><div class="pcb-led"></div><div class="pcb-button"></div><div class="pcb-button second"></div><div class="pcb-usb"></div><span class="board-label">AGRISWARM</span></div></div></div><figcaption class="board-caption">Схематичная модель · Не чертёж и не распиновка</figcaption></figure><div class="board-copy"><p class="eyebrow">ОТ ПЛАТЫ К АВТОМАТИКЕ</p><h3>У каждого компонента<br>своя роль.</h3><div class="board-parts"><p><strong>Радиомодуль и антенна</strong>Беспроводная связь. Режим и окружение влияют на обмен между узлами.</p><p><strong>GPIO — точки подключения</strong>Датчики и выходы подключаются с учётом электрических ограничений и назначения конкретных выводов.</p><p><strong>USB и питание</strong>Подключение к ПК и питание совместимой платы. Реле и приводы требуют подходящей схемы питания и защиты.</p></div><p class="section-note">Внешний вид условный: это не точная копия Wemos D1 mini32 или другой DevKit. Расположение элементов и контактов нельзя использовать для подключения оборудования.</p></div></div></section>
-<section class="section" aria-labelledby="lab-title"><div class="section-head"><p class="eyebrow">ПОПРОБУЙТЕ ИДЕЮ</p><h2 id="lab-title">Порог меняется.<br>Реакция — тоже.</h2><p>Сдвиньте температуру и порог. Это учебная модель в браузере: она не подключена к ESP32 и не управляет оборудованием.</p></div><div class="visual-panel rule-lab"><div class="lab-controls"><div><label for="temperature">Температура в примере</label><div class="lab-value"><output id="temperature-value" for="temperature">26</output><small> °C</small></div><input id="temperature" type="range" min="15" max="40" value="26" step="1"><div class="lab-legend"><span>15 °C</span><span>40 °C</span></div></div><div><label for="threshold">Включать выше <output id="threshold-value" for="threshold">28</output> °C</label><input id="threshold" type="range" min="20" max="35" value="28" step="1"><div class="lab-legend"><span>20 °C</span><span>35 °C</span></div></div><p class="lab-feedback" id="lab-feedback" aria-live="polite">26 °C не выше 28 °C. Условие не выполнено.</p></div><div class="output-card" id="rule-output" data-on="false"><svg class="fan" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="9" fill="currentColor"/><path d="M48 40C24 24 24 6 44 8c18 2 23 19 12 31M60 48c16-24 34-24 32-4-2 18-19 23-31 12M52 60c24 16 24 34 4 32-18-2-23-19-12-31M40 52C24 76 6 76 8 56c2-18 19-23 31-12" fill="currentColor"/></svg><strong id="output-label">Вентиляция выключена</strong><p>Иллюстрация состояния выхода. Это не измерение и не команда реальному приводу.</p></div></div><noscript><p class="section-note">Для интерактивного примера включите JavaScript. Принцип: если показание выше порога, условие включает выход.</p></noscript><p class="section-note">В настоящем сценарии дополнительно проверяют выключение, гистерезис, запуск и отсутствие свежих данных. Указанные температуры — учебный пример, не рекомендация для конкретной культуры.</p></section>
-<section class="section"><div class="section-head"><p class="eyebrow">ЛОКАЛЬНО + СВЯЗЬ</p><h2>У каждого модуля<br>свои решения.</h2><p>Локальной логике не нужен постоянно включённый ПК. Удалённое показание, в отличие от локального, зависит от связи между платами.</p></div><div class="visual-panel"><div class="network-scene"><article class="network-node"><p class="eyebrow">МИНИ-ПАРНИК А</p><h3>Датчик → ESP32 → выход</h3><p>Свои пороги и локальные действия</p></article><div class="network-packets" aria-hidden="true"></div><article class="network-node"><p class="eyebrow">МИНИ-ПАРНИК Б</p><h3>Датчик → ESP32 → выход</h3><p>Свои пороги и локальные действия</p></article></div><p class="network-caption">ESP-NOW · Иллюстрация обмена. Дальность и надёжность требуют испытаний двух физических узлов.</p></div></section>
-<section class="section"><div class="section-head"><p class="eyebrow">СПОСОБЫ НАСТРОЙКИ</p><h2>Одна задача.<br>Разная сложность.</h2><p>Выбирайте способ описания поведения, подходящий сценарию.</p></div><div class="detail-grid"><article class="detail-card"><span class="number">ПРАВИЛО</span><h3>Условие и реакция</h3><p>Показание выше порога — переключить выход. Понятная отправная точка для первого опыта.</p></article><article class="detail-card"><span class="number">ЗАДАЧА</span><h3>Действие по интервалу</h3><p>Периодически выполнить команду. Такой интервал отличается от календарного расписания.</p></article><article class="detail-card"><span class="number">АЛГОРИТМ</span><h3>Последовательность</h3><p>Связать действия, условия и паузы. Проверять шаги на безопасном стенде до подключения рабочей нагрузки.</p></article></div></section><div class="next-page"><div><small>ДАЛЬШЕ</small><strong>Как человек настраивает систему?</strong></div><a href="interfaces.html" aria-label="Перейти к интерфейсам">→</a></div></main>
-<footer><a class="brand" href="index.html">Agri<span>Swarm</span></a><p>Проект VIS-COMPANY · Инженерный прототип</p><a href="https://github.com/qagent567/esp_progect_PUB">Документация ↗</a></footer><script src="site.js" defer></script><script src="pages.js" defer></script><script src="luxury.js" defer></script></body></html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1311">
+    <title>Как работает система · AgriSwarm</title>
+    <meta name="description" content="Проверьте логику двух датчиков, посмотрите, зачем нужны два порога и как различаются память и хранилище ESP32.">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="icon" href="assets/vis-symbol.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="luxury.css">
+    <link rel="stylesheet" href="esp32.css">
+    <script defer src="site.js"></script>
+    <script defer src="luxury.js"></script>
+    <script defer src="pages.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+        <div class="wrap top">
+            <a class="brand" href="index.html"><img src="assets/vis-symbol.png" width="44" height="44" alt="">Agri<span>Swarm</span></a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+            <nav id="nav" aria-label="Разделы">
+                <a href="index.html">Обзор</a>
+                <a href="system.html" aria-current="page">Система</a>
+                <a href="prototype.html">Стенд</a>
+                <a href="interfaces.html">Приложения</a>
+                <a href="guide.html">Руководства</a>
+                <a class="download" href="downloads.html">Прошивка <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="wrap intro">
+            <p class="label">Система · ESP32 Classic</p>
+            <h1>Как плата принимает <em>решение</em></h1>
+            <p class="lead">Выберите правило и измените показания двух датчиков. Учебная модель работает в браузере и не отправляет команд оборудованию.</p>
+        </section>
+        <section class="wrap lab" id="lab" aria-labelledby="lab-title">
+            <form id="greenhouse">
+                <h2 id="lab-title">Условия вентиляции</h2>
+                <fieldset>
+                    <legend>Какие условия нужны?</legend>
+                    <div class="switch">
+                        <label><input type="radio" name="logic" value="and" checked><span>Оба · И</span></label>
+                        <label><input type="radio" name="logic" value="or"><span>Любое · ИЛИ</span></label>
+                    </div>
+                </fieldset>
+                <div class="sensor">
+                    <label for="temperature">Температура <output for="temperature" id="temp-value">31 °C</output></label>
+                    <input type="range" min="15" max="40" value="31" id="temperature" aria-describedby="temp-test">
+                    <p id="temp-test"></p>
+                </div>
+                <div class="sensor">
+                    <label for="humidity">Влажность воздуха <output for="humidity" id="hum-value">56 %</output></label>
+                    <input type="range" min="30" max="95" value="56" id="humidity" aria-describedby="hum-test">
+                    <p id="hum-test"></p>
+                </div>
+                <label class="check"><input type="checkbox" id="stale"> Датчик влажности перестал отвечать</label>
+                <details class="limits">
+                    <summary>Изменить пороги</summary>
+                    <label for="threshold">Температура выше <output id="threshold-text" for="threshold">28 °C</output></label>
+                    <input id="threshold" type="range" min="20" max="35" value="28">
+                    <label for="humidity-limit">Влажность выше <output id="humidity-text" for="humidity-limit">70 %</output></label>
+                    <input id="humidity-limit" type="range" min="35" max="90" value="70">
+                </details>
+                <button class="reset" type="reset">Вернуть исходные значения ↺</button>
+            </form>
+            <div class="decision" id="result" data-active="false">
+                <div class="rotor"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3"/><path d="M16 13C13-1 31 0 27 9c-1 3-6 2-9 5M19 16C33 13 32 31 23 27c-3-1-2-6-5-9M16 19C19 33 1 32 5 23c1-3 6-2 9-5M13 16C-1 19 0 1 9 5c3 1 2 6 5 9"/></svg></div>
+                <div role="status">
+                    <p class="label" id="matched">Выполнено 1 из 2</p>
+                    <h3 id="verdict">Условие запуска не выполнено</h3>
+                    <p id="reason">Для связки «И» нужны два свежих показания выше порогов.</p>
+                </div>
+            </div>
+        </section>
+        <p class="wrap note">Показано решение о новом запуске. В настоящей установке задайте отдельное правило остановки. Значения порогов даны для примера.</p>
+        <section class="wrap section split">
+            <div>
+                <p class="label">Два порога</p>
+                <h2>Почему при 27 °C возможны два ответа?</h2>
+                <p>При нагреве индикатор включается выше 28 °C. При охлаждении он горит, пока температура не опустится ниже 26 °C. Между порогами сохраняется прежнее состояние. Такой приём называется гистерезисом.</p>
+                <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/automation.md">Правила и алгоритмы →</a>
+            </div>
+            <a class="magnify" href="assets/thresholds.svg"><img class="chart" src="assets/thresholds.svg" alt="При росте температуры индикатор выключен до 29 °C. На обратном пути он гаснет при 25 °C."></a>
+        </section>
+        <section class="wrap section split">
+            <figure class="luxury-stage board-stage" aria-label="Схематичная объёмная модель ESP32"><div class="stage-halo" aria-hidden="true"></div><div class="stage-stars" aria-hidden="true"></div><div class="stage-toolbar"><span>ESP32 · СХЕМА</span><button class="motion-toggle" type="button" aria-pressed="false">Пауза ↙</button></div><div class="model-scene" aria-hidden="true"><div class="model-world"><div class="model-floor"></div><div class="esp-board"><div class="pcb-under"></div><div class="pcb-plane"></div><div class="pcb-antenna"></div><div class="rf-shield"><strong>ESP32</strong><small>RADIO + COMPUTE</small></div><div class="pcb-pins left"></div><div class="pcb-pins right"></div><div class="pcb-chip"></div><div class="pcb-led"></div><div class="pcb-button"></div><div class="pcb-button second"></div><div class="pcb-usb"></div><span class="board-label">AGRISWARM</span></div></div></div><figcaption class="board-caption">Концепт платы. Расположение контактов условное.</figcaption></figure>
+            <div>
+                <p class="label">Контроллер ESP32</p>
+                <h2>Что остаётся на плате</h2>
+                <p>Приложение помогает настроить узел. Затем плата сама получает локальные показания, сравнивает их с условиями и управляет выходом.</p>
+                <p>Для второй зоны можно использовать другую ESP32. Правило с удалённым датчиком зависит от свежести сообщений и радиосвязи.</p>
+                <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">Первый опыт с индикатором →</a>
+            </div>
+        </section>
+        <section class="wrap section split" id="memory">
+            <div>
+                <p class="label cyan">Проект ESP32 AEON</p>
+                <h2>Для чего расширять память?</h2>
+                <p>Когда нужно сравнить историю нескольких зон, записи можно держать на SD, а вычислениям нужна оперативная память. Для AEON изучается внешняя PSRAM.</p>
+                <p>Цель — специализированная среда на FreeRTOS, где можно узнать состояние каждой службы и восстановить её отдельно. Сейчас подтверждена сборка профиля. Выбор платы и реализация служб впереди.</p>
+                <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/editions.md">Сравнение редакций →</a>
+            </div>
+            <a class="magnify" href="assets/memory.svg"><img class="chart" src="assets/memory.svg" alt="Оперативная память, встроенная Flash, карта SD и запланированная внешняя PSRAM"></a>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot">
+            <div><strong>AgriSwarm</strong><p>Проект VIS-COMPANY · ESP32</p></div>
+            <div>
+                <a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

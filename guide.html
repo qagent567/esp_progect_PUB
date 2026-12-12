@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1311">
+    <title>Руководства · AgriSwarm</title>
+    <meta name="description" content="Поиск по темам пользовательской документации AgriSwarm. Выберите задачу и откройте подробную инструкцию в GitHub.">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="icon" href="assets/vis-symbol.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script defer src="site.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+        <div class="wrap top">
+            <a class="brand" href="index.html"><img src="assets/vis-symbol.png" width="44" height="44" alt="">Agri<span>Swarm</span></a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+            <nav id="nav" aria-label="Разделы">
+                <a href="index.html">Обзор</a>
+                <a href="system.html">Система</a>
+                <a href="prototype.html">Стенд</a>
+                <a href="interfaces.html">Приложения</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/00_Master_Index.md">Руководства <span aria-hidden="true">↗</span></a>
+                <a class="download" href="downloads.html">Прошивка <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="wrap intro">
+            <p class="label">Публичный гид</p>
+            <h1>Что вы хотите <em>настроить?</em></h1>
+            <p class="lead">Выберите задачу. Подробные инструкции с примерами и схемами откроются в публичном репозитории AgriSwarm.</p>
+        </section>
+        <section class="wrap library" aria-label="Каталог руководств">
+            <label for="search">Поиск по теме</label>
+            <input type="search" id="search" placeholder="Например, датчик, Wi-Fi или Android">
+            <p id="found" role="status"></p>
+            <div id="catalog">
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-overview.md">
+                    <span class="label">Старт</span>
+                    <h2>Как устроен AgriSwarm</h2>
+                    <p>Один узел, локальное правило и обмен показаниями.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/firmware.md">
+                    <span class="label">Старт</span>
+                    <h2>Какую прошивку выбрать</h2>
+                    <p>Совместимость с ESP32, USB и Android.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">
+                    <span class="label">Старт</span>
+                    <h2>Первый опыт на ESP32</h2>
+                    <p>Подготовка платы и проверка индикатора.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/hardware-safety.md">
+                    <span class="label">Оборудование</span>
+                    <h2>Питание и останов</h2>
+                    <p>Низковольтный стенд, программный E-STOP и восстановление.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/features.md">
+                    <span class="label">Оборудование</span>
+                    <h2>Датчики и устройства</h2>
+                    <p>Кнопка, аналоговый датчик, DHT, реле и сервопривод.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/display.md">
+                    <span class="label">Оборудование</span>
+                    <h2>Экран LCD 20 × 4</h2>
+                    <p>Показания на месте и проверка страниц дисплея.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/automation.md">
+                    <span class="label">Настройка</span>
+                    <h2>Правила и алгоритмы</h2>
+                    <p>Условия И и ИЛИ, два порога, задания по интервалу.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/advanced-settings.md">
+                    <span class="label">Настройка</span>
+                    <h2>Интервалы и сигналы</h2>
+                    <p>Названия устройств, частота опроса и пропуски данных.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/use-cases.md">
+                    <span class="label">Настройка</span>
+                    <h2>Сценарии для теплицы</h2>
+                    <p>Вентиляция, освещение и контроль влажности почвы.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/инструкции/android-first-steps.md">
+                    <span class="label">Приложения</span>
+                    <h2>Android в картинках</h2>
+                    <p>Первый вход и обзор в деморежиме.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/инструкции/android-first-rule.md">
+                    <span class="label">Приложения</span>
+                    <h2>Первое правило с телефона</h2>
+                    <p>Пошаговое заполнение формы на учебных данных.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/interfaces.md">
+                    <span class="label">Приложения</span>
+                    <h2>Карта на ПК и Android</h2>
+                    <p>Перенос зон через контроллер и проверка записи.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/инструкции/android-help.md">
+                    <span class="label">Диагностика</span>
+                    <h2>Если телефон не видит плату</h2>
+                    <p>Проверка подключения по Wi-Fi и выбор профиля.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/diagnostics.md">
+                    <span class="label">Диагностика</span>
+                    <h2>Журналы и BlackBox</h2>
+                    <p>Состояние SD, пропуски записей и восстановление событий.</p>
+                </a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">
+                    <span class="label">Диагностика</span>
+                    <h2>Испытания на ESP32</h2>
+                    <p>Что измерили и что ещё предстоит проверить.</p>
+                </a>
+            </div>
+            <div class="actions">
+                <a class="button ghost" href="https://github.com/qagent567/esp_progect_PUB/blob/main/00_Master_Index.md">Все материалы ↗</a>
+                <a class="button ghost" href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Задать вопрос ↗</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot">
+            <div><strong>AgriSwarm</strong><p>Проект VIS-COMPANY · ESP32</p></div>
+            <div>
+                <a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

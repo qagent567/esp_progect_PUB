@@ -1,33 +1,57 @@
-// Учебный пример работает только в браузере и не отправляет команды плате.
-const temperatureInput = document.getElementById('temperature');
-const thresholdInput = document.getElementById('threshold');
-if (temperatureInput && thresholdInput) {
-    function updateRuleExample() {
-        const temperature = Number(temperatureInput.value);
-        const threshold = Number(thresholdInput.value);
-        const enabled = temperature > threshold;
-        document.getElementById('temperature-value').value = temperature;
-        document.getElementById('threshold-value').value = threshold;
-        document.getElementById('rule-output').dataset.on = String(enabled);
-        document.getElementById('output-label').textContent = enabled ? 'Вентиляция включена' : 'Вентиляция выключена';
-        document.getElementById('lab-feedback').textContent = `${temperature} °C ${enabled ? 'выше' : 'не выше'} ${threshold} °C. Условие ${enabled ? 'выполнено' : 'не выполнено'}.`;
+// Учебная модель показывает только результат сравнения двух показаний.
+const form = document.querySelector('#greenhouse');
+if (form) {
+    const temperature = document.querySelector('#temperature');
+    const humidity = document.querySelector('#humidity');
+    const threshold = document.querySelector('#threshold');
+    const humidityLimit = document.querySelector('#humidity-limit');
+    const stale = document.querySelector('#stale');
+    const tempTest = document.querySelector('#temp-test');
+    const humTest = document.querySelector('#hum-test');
+
+    function showDecision() {
+        const both = form.elements.logic.value === 'and';
+        const hot = temperature.valueAsNumber > threshold.valueAsNumber;
+        const humid = !stale.checked && humidity.valueAsNumber > humidityLimit.valueAsNumber;
+        const allow = both ? hot && humid : hot || humid;
+        document.querySelector('#temp-value').value = temperature.value + ' °C';
+        document.querySelector('#hum-value').value = stale.checked ? 'Нет данных' : humidity.value + ' %';
+        humidity.disabled = stale.checked;
+        const degrees = threshold.value + ' °C';
+        const percent = humidityLimit.value + ' %';
+        document.querySelector('#threshold-text').value = degrees;
+        document.querySelector('#humidity-text').value = percent;
+        tempTest.textContent = (hot ? 'Выше ' : 'Не выше ') + degrees;
+        tempTest.dataset.pass = String(hot);
+        humTest.textContent = (humid ? 'Выше ' : 'Не выше ') + percent;
+        if (stale.checked) humTest.textContent = 'Прошло более 65 секунд с последнего показания';
+        humTest.dataset.pass = String(humid);
+        document.querySelector('#result').dataset.active = String(allow);
+        document.querySelector('#matched').textContent = 'Выполнено ' + (Number(hot) + Number(humid)) + ' из 2';
+        document.querySelector('#verdict').textContent = allow ? 'Условие запуска выполнено' : 'Условие запуска не выполнено';
+        const explanation = both
+            ? 'Для связки «И» нужны два свежих показания выше порогов.'
+            : 'Для связки «ИЛИ» достаточно одного свежего показания выше порога.';
+        document.querySelector('#reason').textContent = stale.checked
+            ? 'Старое значение влажности исключено. ' + explanation
+            : explanation;
     }
-    temperatureInput.addEventListener('input', updateRuleExample);
-    thresholdInput.addEventListener('input', updateRuleExample);
-    updateRuleExample();
+
+    form.addEventListener('input', showDecision);
+    form.addEventListener('reset', () => requestAnimationFrame(showDecision));
+    showDecision();
 }
 
-const partCopy = {
-    cover: 'Съёмная крышка даёт доступ к растениям и позволяет наблюдать за ними. Материал, вентиляция и механизм открытия ещё проектируются.',
-    tray: 'Лоток отделяет растения и грунт от основного корпуса. В окончательной конструкции нужно продумать влагозащиту, очистку и размещение датчиков.',
-    service: 'Боковой отсек открывает доступ к ESP32 и подключениям. Расположение платы, проводка, защита от влаги и питание ещё требуют инженерной проработки.'
+const descriptions = {
+    cover: 'Через крышку видны растения. Механизм её открытия и расположение вентиляции пока проектируются.',
+    tray: 'Лоток отделяет грунт и корни от корпуса. При сборке предстоит продумать отвод воды и доступ к датчикам.',
+    service: 'В боковом отсеке запланировано место для ESP32 и подключений. Электроника требует защиты от влаги.'
 };
-document.querySelectorAll('[data-part]').forEach(button => {
+const parts = document.querySelectorAll('[data-part]');
+parts.forEach(button => {
     button.addEventListener('click', () => {
         const key = button.dataset.part;
-        document.querySelectorAll('[data-part]').forEach(item => {
-            item.setAttribute('aria-pressed', String(item.dataset.part === key));
-        });
-        document.getElementById('part-description').textContent = partCopy[key];
+        parts.forEach(part => part.setAttribute('aria-pressed', String(part.dataset.part === key)));
+        document.querySelector('#part-description').textContent = descriptions[key];
     });
 });

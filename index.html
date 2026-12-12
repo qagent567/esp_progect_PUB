@@ -1,151 +1,138 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#081513">
-  <title>AgriSwarm — автоматика рядом с оборудованием</title>
-  <meta name="description" content="AgriSwarm — проект локальной автоматики на ESP32. Датчики, правила и управление для теплиц, участков и учебных стендов. Возможности, демонстрация и документация.">
-  <link rel="icon" type="image/jpeg" href="assets/vis-company.jpg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="pages.css">
-  <link rel="stylesheet" href="luxury.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1311">
+    <title>Теплица по вашим правилам · AgriSwarm</title>
+    <meta name="description" content="Датчики и локальная автоматика на ESP32. Настройте учебное правило, сравните Classic и AEON и проверьте доступность прошивки.">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="icon" href="assets/vis-symbol.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script defer src="site.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Перейти к содержанию</a>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="header">
-    <a class="brand company-brand" href="#main" aria-label="AgriSwarm — проект VIS-COMPANY, начало страницы"><img src="assets/vis-symbol.png" width="104" height="104" alt="Логотип VIS-COMPANY"></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Меню <span aria-hidden="true">＋</span></button>
-    <nav id="navigation" aria-label="Основная навигация"><a href="index.html" aria-current="page">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Концепт стенда</a><a href="interfaces.html">Интерфейсы</a><a class="nav-docs" href="https://github.com/qagent567/esp_progect_PUB">Публичный гид ↗</a></nav>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas class="hero-network" aria-hidden="true"></canvas>
-      <div class="hero-copy">
-        <p class="eyebrow hero-kicker"><span class="pulse-dot" aria-hidden="true"></span> АМУР ТЕХНО / ПРОЕКТ AGRISWARM</p>
-        <h1 id="hero-title">AgriSwarm.<br>Теплица по<br><em>вашим правилам.</em></h1>
-        <p class="intro">Система на небольших платах ESP32 следит за показаниями датчиков и управляет оборудованием по заданным условиям. Решения принимаются прямо на месте.</p>
-        <div class="actions"><a class="button primary" href="#demonstration">Что покажем на стенде <span aria-hidden="true">↓</span></a><a class="text-link" href="#principle">Как это работает ↓</a></div>
-        <p class="hero-note"><span>ESP32</span><span>Правила на плате</span><span>Инженерный прототип</span></p>
-      </div>
-      <figure class="hero-art luxury-stage" aria-label="Стилизованная объёмная модель будущего модуля AgriSwarm">
-        <div class="stage-halo" aria-hidden="true"></div><div class="stage-stars" aria-hidden="true"></div>
-        <div class="model-scene" aria-hidden="true"><div class="model-world">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="model-floor"></div>
-          <div class="greenhouse-model">
-            <div class="glass-house"><div class="glass-pane glass-front"></div><div class="glass-pane glass-back"></div><div class="glass-pane glass-left"></div><div class="glass-pane glass-right"></div><div class="glass-pane glass-top"><div class="grow-bar"></div></div>
-              <div class="soil-bed"></div><div class="plant plant-one"><i></i><i></i><i></i><i></i></div><div class="plant plant-two"><i></i><i></i><i></i><i></i></div><div class="plant plant-three"><i></i><i></i><i></i><i></i></div><div class="plant plant-four"><i></i><i></i><i></i><i></i></div>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+        <div class="wrap top">
+            <a class="brand" href="index.html"><img src="assets/vis-symbol.png" width="44" height="44" alt="">Agri<span>Swarm</span></a>
+            <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+            <nav id="nav" aria-label="Разделы">
+                <a href="index.html" aria-current="page">Обзор</a>
+                <a href="system.html">Система</a>
+                <a href="prototype.html">Стенд</a>
+                <a href="interfaces.html">Приложения</a>
+                <a href="guide.html">Руководства</a>
+                <a class="download" href="downloads.html">Прошивка <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <figure class="scene">
+                <img id="concept" src="assets/module-exploded-concept.png" alt="Концепт мини-парника в разборе. Крышка с подсветкой, растения и отсек электроники" fetchpriority="high">
+            </figure>
+            <div class="wrap hero-inner">
+                <div class="hero-copy">
+                    <p class="label signal">Локальная автоматика на ESP32</p>
+                    <h1 id="hero-title">Теплица по<br>вашим <em>правилам</em></h1>
+                    <p class="lead">Задайте условия для полива, света и вентиляции. Плата следит за датчиками и выполняет локальные правила даже без интернета.</p>
+                    <div class="actions">
+                        <a class="button primary" href="system.html#lab">Попробовать правило <span>↗</span></a>
+                        <a class="button ghost" href="#editions">Сравнить редакции</a>
+                    </div>
+                </div>
+                <div class="viewer">
+                    <span id="concept-name" aria-live="polite">Концепт · Устройство модуля</span>
+                    <button type="button" data-slide="-1" aria-label="Предыдущий вид">←</button>
+                    <button type="button" data-slide="1" aria-label="Следующий вид">→</button>
+                </div>
             </div>
-            <div class="module-base"><div class="module-face module-front"><span class="model-wordmark">Agri<span>Swarm</span></span><div class="led-row"><i></i><i></i><i></i></div><div class="switch-bank"><b></b><b></b><b></b></div></div><div class="module-face module-back"></div><div class="module-face module-left"></div><div class="module-face module-right"><span>AGRI / 01</span></div><div class="module-face module-top"></div><div class="module-face module-bottom"></div></div>
-          </div>
-        </div></div>
-        <span class="stage-tag" aria-hidden="true"><i></i> LOCAL INTELLIGENCE</span><span class="stage-coordinates" aria-hidden="true">ESP32 / DESIGN STUDY</span>
-        <div class="stage-toolbar"><span>ОБЪЁМНЫЙ КОНЦЕПТ</span><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Приостановить движение 3D-концепта">Пауза ↙</button></div>
-        <figcaption><span>AGRI SWARM / 3D-КОНЦЕПЦИЯ</span>Растения. Данные. Решения.</figcaption>
-      </figure>
-    </section>
-    <section class="project-brief" aria-label="Проект за полминуты">
-      <article><span>ЗАДАЧА</span><h2>Меньше ручного контроля</h2><p>В теплице условия меняются в течение дня. Измерение полезно, когда за ним вовремя следует нужное действие.</p></article>
-      <article><span>РЕШЕНИЕ</span><h2>Правило рядом с датчиком</h2><p>«Если стало жарко — включить вентиляцию». Вы задаёте условие, плата выполняет его без постоянного участия человека.</p></article>
-      <article><span>ОСОБЕННОСТЬ</span><h2>От одной платы к нескольким</h2><p>Начните с одной точки. Обмен данными между платами позволяет связать датчики и оборудование в разных местах.</p></article>
-    </section>
-    <section class="section principle" id="principle" aria-labelledby="principle-title">
-      <div class="section-head"><p class="eyebrow">01 / ПРИНЦИП</p><h2 id="principle-title">От показания<br>к действию.</h2><p>Не просто узнать температуру, а связать её с нужным действием. Условие задаёте вы, правило выполняет ESP32.</p></div>
-      <div class="steps"><article><span class="step-number">01</span><h3>Измерить</h3><p>Датчик передаёт температуру, влажность или состояние контакта.</p></article><article><span class="step-number">02</span><h3>Проверить условие</h3><p>Плата сравнивает показание с порогом, который вы настроили.</p></article><article><span class="step-number">03</span><h3>Выполнить действие</h3><p>Выход подаёт сигнал реле, индикатору или приводу.</p></article></div>
-      <p class="section-note">Локальному правилу не нужен постоянный доступ к интернету. Плата, датчик и оборудование должны оставаться исправными и получать питание.</p>
-    </section>
-    <section class="section stand" id="stand" aria-labelledby="stand-title">
-      <div class="section-head"><p class="eyebrow">ПРИМЕР СТЕНДА</p><h2 id="stand-title">Два мини-парника.<br>Два отдельных решения.</h2><p>Так можно показать, зачем системе нужны локальные правила и связь между платами. Схема ниже — иллюстрация планируемого стенда, не результат испытания двух узлов.</p></div>
-      <div class="stand-diagram" role="img" aria-label="В мини-парнике А датчик и плата управляют индикатором и реле; в мини-парнике Б своя плата, датчик и выходы; платы обмениваются данными">
-        <article class="greenhouse"><span class="house-tag">МИНИ-ПАРНИК А</span><h3>Свой микроклимат</h3><div class="device-flow"><span>Датчик</span><span aria-hidden="true">→</span><strong>ESP32 + правило</strong><span aria-hidden="true">→</span><span>Индикатор / реле</span></div><p>Плата принимает показание и решает, нужен ли локальный выход.</p></article>
-        <div class="mesh-link" aria-hidden="true"><span>⇄</span><small>обмен данными</small></div>
-        <article class="greenhouse"><span class="house-tag">МИНИ-ПАРНИК Б</span><h3>Свои настройки</h3><div class="device-flow"><span>Датчик</span><span aria-hidden="true">→</span><strong>ESP32 + правило</strong><span aria-hidden="true">→</span><span>Индикатор / привод</span></div><p>У второго узла могут быть другие пороги и действия.</p></article>
-      </div>
-      <p class="section-note">Для подключения реле и сервоприводов нужны подходящее питание, схема и проверка безопасного состояния выходов. Межузловой сценарий показывается только после проверки на двух платах.</p>
-    </section>
-    <section class="section portal-section" aria-labelledby="explore-title">
-      <div class="section-head"><p class="eyebrow">ИССЛЕДУЙТЕ ПРОЕКТ</p><h2 id="explore-title">От идеи —<br>к деталям.</h2><p>Посмотрите, как устроена система, каким может стать стенд и как человек будет с ним взаимодействовать.</p></div>
-      <div class="portal-grid"><a class="portal-card" href="prototype.html"><img src="assets/modules-concept.png" alt="Концептуальный рендер двух мини-парников" loading="lazy"><div><span class="eyebrow">01 / ДИЗАЙН-КОНЦЕПТ</span><h3>Будущий стенд <span>↗</span></h3><p>Модули, корпус и доступ к электронике.</p></div></a><a class="portal-card" href="system.html"><div class="portal-symbol" aria-hidden="true">◉ <span>⟶</span> ◈</div><div><span class="eyebrow">02 / ЛОГИКА</span><h3>Внутри системы <span>↗</span></h3><p>Датчик, правило, действие. Попробуйте сами.</p></div></a><a class="portal-card" href="interfaces.html"><img src="assets/desktop-overview.png" alt="Обзор приложения AgriSwarm для ПК" loading="lazy"><div><span class="eyebrow">03 / ВЗАИМОДЕЙСТВИЕ</span><h3>Понятное управление <span>↗</span></h3><p>Компьютер, телефон и визуальная карта.</p></div></a></div>
-    </section>
-    <section class="section setup" aria-labelledby="setup-title">
-      <div class="section-head"><p class="eyebrow">НАСТРОЙКА БЕЗ ПЕРЕПРОШИВКИ</p><h2 id="setup-title">Сначала собираете логику.<br>Потом плата её исполняет.</h2><p>Пример пользовательского пути: назвать вход и выход, задать условие, сохранить настройку и проверить реакцию на стенде.</p></div>
-      <div class="setup-grid">
-        <div class="example-card" aria-label="Схематичный пример настройки правила"><div class="example-top"><span>ПРИМЕР ПРАВИЛА</span><span class="example-badge">Иллюстрация</span></div><div class="example-row"><small>ВХОД</small><strong>Температура парника А</strong></div><div class="example-row"><small>УСЛОВИЕ</small><strong>Выше выбранного порога</strong></div><div class="example-row"><small>ДЕЙСТВИЕ</small><strong>Включить выход вентиляции</strong></div><div class="example-result">Датчик <span>→</span> правило <span>→</span> выход</div></div>
-        <div class="setup-copy"><h3>От простого к гибкому</h3><p>Для первого запуска достаточно понятных имён устройств и одного правила. Более тонкие параметры — например, поведение датчика и тайм-ауты — нужны тем, кто настраивает конкретное оборудование.</p><p>Карта помогает представить установку целиком. Перенос карты между ПК, ESP32 и Android пока требует доработки формата, подтверждения сохранения и проверки совместимого профиля связи.</p><a class="text-link inline-link" href="interfaces.html">Посмотреть интерфейсы ↗</a></div>
-      </div>
-    </section>
-    <section class="section equipment" id="equipment" aria-labelledby="equipment-title">
-      <div class="section-head"><p class="eyebrow">ОБОРУДОВАНИЕ / НАСТРОЙКА</p><h2 id="equipment-title">Не только порог.<br>Поведение устройства.</h2><p>Начните с понятного имени. Когда задача станет сложнее — настройте опрос, питание и реакцию конкретного устройства.</p></div>
-      <div class="capability-grid">
-        <article><span class="feature-label">ВХОДЫ</span><h3>Услышать датчик</h3><p>Цифровые и аналоговые входы, DHT11 и DHT22. Для кнопок — режим и подавление дребезга; для аналогового сигнала в драйвере предусмотрено EMA-сглаживание.</p></article>
-        <article><span class="feature-label">ВЫХОДЫ</span><h3>Управлять действием</h3><p>Индикаторы, релейные модули и сервоприводы. У привода можно настраивать угол, пределы, скорость и поведение управляющего сигнала.</p></article>
-        <article><span class="feature-label">ПИТАНИЕ ДАТЧИКА</span><h3>Измерять по циклу</h3><p>Для поддерживаемых типов: управляющий контакт powerPin, внешний ключ и задержка стабилизации. GPIO управляет ключом, а не питает рабочую нагрузку напрямую.</p></article>
-      </div>
-      <ol class="sensor-cycle" aria-label="Пример цикла датчика"><li><span>01</span><strong>Включить</strong><small>через внешний ключ</small></li><li><span>02</span><strong>Подождать</strong><small>стабилизацию датчика</small></li><li><span>03</span><strong>Измерить</strong><small>передать показание</small></li><li><span>04</span><strong>Отключить</strong><small>до следующего опроса</small></li></ol>
-      <p class="section-note">Принцип для поддерживаемого датчика, не универсальная схема подключения. Экономию энергии и влияние на срок службы нужно измерять на выбранном оборудовании.</p>
-    </section>
-    <section class="section gallery" id="interfaces" aria-labelledby="gallery-title">
-      <div class="section-head"><p class="eyebrow">ИНТЕРФЕЙСЫ ПРОЕКТА</p><h2 id="gallery-title">Состояние системы<br>на одном экране.</h2><p>Эти два снимка показывают обзорные панели Android и ПК. Числа относятся к моменту съёмки, а не к гарантированным характеристикам устройства.</p></div>
-      <div class="gallery-grid">
-        <figure class="gallery-card"><a class="gallery-image desktop-shot" href="assets/desktop-overview.png" aria-label="Открыть снимок ПК в полном размере"><img src="assets/desktop-overview.png" width="2559" height="1399" loading="lazy" alt="Обзор системы в программе для ПК: память, связь, состояние платы и управление сервоприводом"></a><figcaption><strong>ПК: подробный обзор</strong><span>Снимок интерфейса с диагностикой и управлением. Предупреждение об отсутствии Mesh-соседей видно на самом экране. Нажмите изображение для полного размера.</span></figcaption></figure>
-        <figure class="gallery-card"><a class="gallery-image phone-shot" href="assets/android-overview.png" aria-label="Открыть снимок Android в полном размере"><img src="assets/android-overview.png" width="363" height="788" loading="lazy" alt="Главный экран AgriSwarm для Android в демо-режиме: системные показатели и быстрое управление выходами"></a><figcaption><strong>Android: быстрый обзор</strong><span>Снимок демо-режима: показатели, правила и управление показаны как пример интерфейса, а не результат измерений на стенде.</span></figcaption></figure>
-      </div>
-    </section>
-    <section class="section" id="workflow" aria-labelledby="workflow-title">
-      <div class="section-head"><p class="eyebrow">КАРТА / АВТОМАТИКА / КОНТРОЛЬ</p><h2 id="workflow-title">Одна установка.<br>Несколько способов работы.</h2><p>Карта помогает ориентироваться, правила задают реакцию, а диагностика объясняет, что произошло. Эти инструменты дополняют друг друга.</p></div>
-      <div class="capability-grid">
-        <article><span class="feature-label">ПОНЯТНОЕ РАЗМЕЩЕНИЕ</span><h3>Карта на ESP32</h3><p>Клиенты содержат пути чтения и сохранения карты на плате. На ПК есть импорт, экспорт и локальные резервные копии. В Android оборудование на карте отделено от сетевого обзора плат.</p><p>Карта не заменяет настройки пинов и правил. После сохранения проверьте ответ платы и контрольное чтение; совместимость версий и одновременные правки требуют проверки.</p></article>
-        <article><span class="feature-label">ОТ УСЛОВИЯ К СЦЕНАРИЮ</span><h3>Правила и алгоритмы</h3><p>Правило реагирует на показание. Периодическая задача выполняет действие через интервал. Алгоритм описывает последовательность действий, условий и пауз.</p><p>Тест-режим подставляет показания для проверки логики. Выход при этом может сработать физически — первый опыт проводите с индикатором.</p></article>
-        <article><span class="feature-label">ДОСТУП БЕЗ ПРИЛОЖЕНИЯ</span><h3>Веб-панель и CLI</h3><p>Веб-ресурсы хранятся в прошивке в сжатом виде; предусмотрен Standby и активация панели. Локальные правила не зависят от открытой страницы.</p><p>Консольные мастера pin_wizard, rule_wizard и algo_wizard помогают пройти настройку по шагам. Список команд своей сборки можно узнать через help.</p></article>
-      </div>
-      <div class="telemetry-strip"><div><span class="feature-label">ЧТО ПОМОГАЕТ РАЗОБРАТЬСЯ</span><h3>Не только состояние. Причина и контекст.</h3></div><p>Память и время работы, сеть, журнал событий и BlackBox. В разработке также есть поддержка SD и управление режимами через PowerGovernor; MQTT остаётся экспериментальной интеграцией. Доступность зависит от оборудования и сборки.</p></div>
-    </section>
-    <section class="section possibilities" id="possibilities" aria-labelledby="possibilities-title">
-      <div class="section-head"><p class="eyebrow">02 / ОСОБЕННОСТЬ</p><h2 id="possibilities-title">Ваши правила.<br>Связанные устройства.</h2><p>AgriSwarm объединяет локальное управление, обмен данными и настройку поведения в одной системе.</p></div>
-      <div class="feature-grid">
-        <article class="feature lead-feature"><span class="feature-label">ЛОКАЛЬНОЕ УПРАВЛЕНИЕ</span><h3>Компьютер можно закрыть.<br>Правило остаётся<br>на плате.</h3><p>После настройки локального сценария ESP32 сама получает показания и выполняет действия. Интерфейс нужен для настройки и наблюдения.</p></article>
-        <article class="feature"><span class="feature-label">РАДИОСВЯЗЬ</span><h3>Несколько точек.<br>Обмен данными.</h3><p>Датчик может находиться на одной плате, а управляемое устройство — на другой. Такой сценарий требует исправной связи между узлами.</p></article>
-        <article class="feature"><span class="feature-label">НАСТРОЙКА</span><h3>Меняйте условие,<br>а не прошивку.</h3><p>Имена устройств, пороги и правила задаются через предусмотренные интерфейсы. Для этих задач исходный код не нужен.</p></article>
-        <article class="feature"><span class="feature-label">ДИАГНОСТИКА</span><h3>Понимайте,<br>что происходит.</h3><p>Смотрите показания и состояния, проверяйте команды и изучайте журнал событий. Чёрный ящик помогает разбирать сбои.</p></article>
-      </div>
-      <p class="section-note">Отдельные технологии известны. Особенность проекта — их сочетание для настраиваемой автоматики рядом с оборудованием.</p>
-    </section>
-    <section class="section" id="scenarios" aria-labelledby="scenarios-title">
-      <div class="section-head"><p class="eyebrow">03 / ПРИМЕНЕНИЕ</p><h2 id="scenarios-title">Начать с малого.<br>Увидеть пользу.</h2><p>Три сценария, которые объясняют идею проекта. Это варианты применения, а не отчёты о готовых внедрениях.</p></div>
-      <div class="scenario-list">
-        <article><span class="scenario-index">01 / КЛИМАТ</span><div><h3>Теплица</h3><p>Температура превысила порог — правило подаёт команду на вентиляцию. Для первого опыта вентилятор можно заменить индикатором.</p></div><span class="scenario-chain">Температура → условие → выход</span></article>
-        <article><span class="scenario-index">02 / НАБЛЮДЕНИЕ</span><div><h3>Грядки и участок</h3><p>Совместимые датчики собирают показания в разных точках. Это основа для наблюдения за условиями и подготовки автоматики полива.</p></div><span class="scenario-chain">Датчики → данные → оценка условий</span></article>
-        <article><span class="scenario-index">03 / ОБУЧЕНИЕ</span><div><h3>Учебный стенд</h3><p>Кнопка или датчик меняет вход, а правило переключает индикатор. Наглядный способ разобраться в автоматике и связи устройств.</p></div><span class="scenario-chain">Изменение входа → видимый результат</span></article>
-      </div>
-      <p class="section-note">Для рабочей установки нужно подобрать датчики, питание и механизмы, затем проверить весь сценарий. Экономия воды и энергии пока не заявлена как измеренный результат.</p>
-    </section>
-    <section class="demo" id="demonstration" aria-labelledby="demo-title">
-      <div><p class="eyebrow">04 / ДЕМОНСТРАЦИЯ</p><h2 id="demo-title">Один датчик.<br>Одно правило.<br><em>Видимый результат.</em></h2><p>Сценарий выступления на «Амур Техно»: показать путь от изменения показания до реакции оборудования на подготовленном низковольтном стенде.</p><a class="button secondary" href="https://github.com/qagent567/esp_progect_PUB">Открыть публичный гид <span aria-hidden="true">↗</span></a></div>
-      <ol class="demo-steps"><li><span>Измените вход</span><p>Нажмите кнопку или измените показание датчика. Индикатор покажет, что условие сработало. На стенде он заменяет рабочее оборудование.</p></li><li><span>Измените правило</span><p>Задайте другой порог и повторите опыт. Так зритель увидит, как меняется поведение без перепрошивки платы.</p></li><li><span>Закройте интерфейс</span><p>Сохраните питание и повторите локальный опыт с закрытой веб-панелью. Это показывает, что правило выполняет плата, а не открытая страница.</p></li></ol>
-    </section>
-    <section class="section" id="development" aria-labelledby="development-title">
-      <div class="section-head"><p class="eyebrow">05 / РАЗВИТИЕ</p><h2 id="development-title">От прототипа —<br>к проверенному комплекту.</h2><p>Сейчас AgriSwarm — инженерный прототип. Ближайшая цель — воспроизводимый стенд и проверка поведения в длительной работе.</p></div>
-      <div class="roadmap"><article><span class="status">В РАЗРАБОТКЕ ЕСТЬ</span><h3>Основа системы</h3><p>Датчики, выходы, правила, задачи, сетевой обмен, консоль, веб-панель и журналы. Совместимость проверяется по конкретной сборке.</p></article><article><span class="status review">ПРОХОДИТ ПРОВЕРКУ</span><h3>Предсказуемость</h3><p>Безопасный запуск, аварийный останов, поведение при потере связи и восстановление. Новая защита ещё не заявлена как подтверждённая.</p></article><article><span class="status future">СЛЕДУЮЩИЙ РЕЗУЛЬТАТ</span><h3>Повторяемый опыт</h3><p>Прошивка, схема, настройки и результаты, по которым другой человек сможет собрать стенд. Затем — несколько зон и длительные испытания.</p></article></div>
-      <div class="release-note"><strong>Разработка и скачиваемый выпуск — не одно и то же.</strong><p>На 29 сентября 2026 года в коде прошивки указана версия v4.0.4. Эта страница описывает текущую разработку: перед установкой сверяйте состав конкретного выпуска и совместимость приложений. Снимки интерфейсов не заменяют аппаратных испытаний.</p></div>
-      <a class="text-link inline-link" href="https://github.com/qagent567/esp_progect_PUB">Статус, инструкции и возможности в главном публичном гиде ↗</a>
-    </section>
-    <section class="section faq" aria-labelledby="faq-title">
-      <div><p class="eyebrow">06 / ВОПРОСЫ</p><h2 id="faq-title">Что важно<br>знать.</h2></div>
-      <div class="faq-items">
-        <details><summary>AgriSwarm работает без интернета?</summary><div class="faq-answer"><p class="faq-short"><strong>Коротко:</strong> да, уже настроенная локальная автоматика работает на ESP32 без обязательного облака.</p><p>Показания локального датчика и условия правила обрабатывает сама плата. Постоянно включённый ПК для выполнения таких правил не нужен: приложение служит для настройки и наблюдения.</p><p>Если правило использует показания другой платы, нужна связь между узлами. Отсутствие интернета, потеря связи между платами и отсутствие свежих показаний — разные ситуации. Поведение при каждом таком отказе нужно проверить отдельно в своей конфигурации.</p></div></details>
-        <details><summary>Нужно ли уметь программировать?</summary><div class="faq-answer"><p class="faq-short"><strong>Коротко:</strong> для предусмотренных настроек и правил — нет; для подключения оборудования нужны основы электроники.</p><p>Идея AgriSwarm — описывать поведение через настройки: выбрать вход или выход, задать условие и действие. Изменение поддерживаемого порога не требует открытия VS Code или переписывания прошивки. Доступность конкретной настройки зависит от версии выбранного клиента.</p><p>При этом программа не отменяет электрических ограничений ESP32. Перед подключением проверяют питание, назначение контактов и схему управления нагрузкой. Добавление нового аппаратного драйвера или неподдерживаемого сценария уже может потребовать разработки.</p></div></details>
-        <details><summary>С чего начать первый опыт?</summary><div class="faq-answer"><p class="faq-short"><strong>Коротко:</strong> с одной совместимой платы, одного входа и безопасного низковольтного выхода.</p><p>Откройте публичный гид, сверьте состав выпуска и инструкции для своей платы. Настройте подключение выбранного клиента, затем один датчик или вход и простой индикатор. Сначала проверьте ручное управление, после этого добавьте одно правило.</p><p>Проверьте не только включение, но и выключение, сохранение настроек и поведение после перезапуска. Насос, мощный привод или сетевую нагрузку подключайте только с подходящим питанием и защитой. Вторая плата пригодится следующим шагом для проверки сетевого взаимодействия.</p><a class="text-link faq-link" href="https://github.com/qagent567/esp_progect_PUB">Перейти к публичному гиду ↗</a></div></details>
-        <details><summary>Карта на ПК и Android уже синхронизируется автоматически?</summary><div class="faq-answer"><p class="faq-short"><strong>Коротко:</strong> полную автоматическую синхронизацию между всеми клиентами пока нельзя считать завершённой.</p><p>Карта помогает представить установку: зоны, устройства и их расположение. Но отображение карты в приложении, сохранение конфигурации на плате и согласованное обновление другого клиента — отдельные части системы.</p><p>Перед использованием проверяйте, какие операции поддерживает конкретный выпуск: чтение, сохранение и повторное открытие другим клиентом. При отсутствии связи не считайте изменение сохранённым на ESP32 только потому, что оно видно на экране. Снимок Android в демо-режиме не подтверждает обмен с реальной платой.</p><a class="text-link faq-link" href="interfaces.html">Посмотреть интерфейсы и ограничения →</a></div></details>
-<details><summary>Можно посмотреть исходный код?</summary><div class="faq-answer"><p class="faq-short"><strong>Коротко:</strong> исходный код прошивки закрыт, но готовую прошивку — бинарный файл — можно бесплатно скачать и установить на совместимую ESP32 с помощью утилиты загрузки.</p><p>Для установки не нужно самостоятельно собирать проект или открывать VS Code. Для Windows предусмотрена готовая утилита <code>flash_firmware.exe</code> — она помогает записать подготовленные файлы на плату через USB и не требует установки Python. Также есть вариант <code>flash_firmware.py</code> для запуска через Python. Перед установкой проверьте модель ESP32, версию комплекта, необходимые файлы и инструкцию — ранее опубликованные бинарники не обязательно соответствуют текущей разработке.</p><p>В публичном репозитории также доступны пользовательские руководства и сведения о выпусках. Если в выбранном выпуске нет совместимого установочного комплекта, обратитесь к автору. Бесплатное распространение не означает открытую лицензию: условия использования указаны в лицензии проекта.</p><p>Код страницы сайта доступен браузеру, как у любого статического сайта. Это не исходники прошивки ESP32 и не означает, что прошивка стала открытой.</p><a class="text-link faq-link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/firmware.md">Как получить и установить прошивку ↗</a></div></details>
-        <details><summary>Это уже готовая промышленная система?</summary><div class="faq-answer"><p class="faq-short"><strong>Коротко:</strong> нет, сейчас AgriSwarm — инженерный прототип, а стенд ещё проектируется.</p><p>Функции в разработке, доступность в скачиваемом выпуске и результаты аппаратных испытаний не равнозначны. Объёмные модели и рендеры показывают замысел конструкции; они не заменяют чертежи, монтажную схему или фотографию собранного стенда.</p><p>Дальность, предельное число устойчиво работающих узлов, длительная надёжность и промышленная сертификация не заявлены как подтверждённые характеристики. Перед рабочим применением необходимы испытания своей установки, проверка отказов и безопасного состояния выходов.</p></div></details>
-      </div>
-    </section>
-    <section class="closing" aria-labelledby="closing-title"><p class="eyebrow">AGRI SWARM</p><h2 id="closing-title">Разобраться в идее.<br>Собрать первый стенд.</h2><div class="actions"><a class="button primary" href="https://github.com/qagent567/esp_progect_PUB">Открыть публичный гид <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/qagent567/esp_progect_PUB/issues">Задать вопрос ↗</a></div></section>
-  </main>
-  <footer><div class="footer-company"><img src="assets/vis-company.jpg" width="164" height="164" alt="VIS-COMPANY — Visionary, Intelligent, Solutions" loading="lazy"><div><a class="brand" href="#main">Agri<span>Swarm</span></a><p>Проект VIS-COMPANY.<br>Данные рядом с растениями.<br>Решения рядом с оборудованием.</p></div></div><div class="footer-links"><a href="https://github.com/qagent567">Автор проекта ↗</a><a href="https://github.com/qagent567/esp_progect_PUB/releases">Выпуски ↗</a><a href="https://github.com/qagent567/esp_progect_PUB">Лицензия и гид ↗</a><span>Прошивка с закрытым исходным кодом.</span></div></footer>
-  <dialog class="image-dialog" aria-label="Просмотр снимка интерфейса"><button class="image-dialog-close" type="button" aria-label="Закрыть изображение">×</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
-  <script src="site.js" defer></script>
-  <script src="luxury.js" defer></script>
+        </section>
+        <section class="how" id="principle" aria-label="От измерения к действию">
+            <div class="wrap flow">
+                <article><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6a3 3 0 0 1 6 0v12a6 6 0 1 1-6 0ZM12 13v9M20 7h5m-5 5h3m-3 5h5"/><circle cx="12" cy="23" r="1.6"/></svg><div><h2>Датчики</h2><p>Измеряют температуру и влажность</p></div></article>
+                <article><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4"/><path d="M11 1v5m5-5v5m5-5v5M11 26v5m5-5v5m5-5v5M1 11h5m-5 5h5m-5 5h5m20-10h5m-5 5h5m-5 5h5"/><rect x="12" y="12" width="8" height="8" rx="1"/></svg><div><h2>Контроллер ESP32</h2><p>Проверяет до четырёх условий</p></div></article>
+                <article><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3"/><path d="M16 13C13-1 31 0 27 9c-1 3-6 2-9 5M19 16C33 13 32 31 23 27c-3-1-2-6-5-9M16 19C19 33 1 32 5 23c1-3 6-2 9-5M13 16C-1 19 0 1 9 5c3 1 2 6 5 9"/></svg><div><h2>Оборудование</h2><p>Получает команду с платы</p></div></article>
+            </div>
+        </section>
+        <section id="editions" class="wrap section">
+            <p class="label">Редакции AgriSwarm</p>
+            <h2>Одна платформа, два направления</h2>
+            <div class="editions">
+                <article>
+                    <p class="label">Основная прошивка</p>
+                    <h3>ESP32 <em>Classic</em></h3>
+                    <p>Локальные правила, работа с датчиками и журналами на обычной ESP32. Начните с одного узла и настройте его с компьютера или телефона.</p>
+                    <a class="link" href="downloads.html">Совместимость и выпуски →</a>
+                </article>
+                <article class="aeon">
+                    <p class="label">В проектировании</p>
+                    <h3>ESP32 <em>AEON</em></h3>
+                    <p>Расширенная среда на базе FreeRTOS. В планах внешняя память и службы, которые смогут сообщать о сбоях и восстанавливаться по отдельности.</p>
+                    <a class="link" href="system.html#memory">Зачем нужна внешняя память →</a>
+                </article>
+            </div>
+        </section>
+        <section class="wrap section split" id="demonstration">
+            <div>
+                <p class="label">Учебная теплица</p>
+                <h2>В парнике жарко. Включать вентиляцию?</h2>
+                <p>При 31 °C первое условие выполнено. Но влажность всего 56 %. Сравните связки «И» и «ИЛИ» и посмотрите, как изменится решение, если один датчик перестанет отвечать.</p>
+                <a class="button primary" href="system.html#lab">Открыть модель <span>↗</span></a>
+            </div>
+            <a class="magnify" href="assets/logic.svg"><img class="chart" src="assets/logic.svg" alt="При 31 градусе и влажности 56 процентов проходит только условие ИЛИ" loading="lazy"></a>
+        </section>
+        <section class="wrap section split" id="stand">
+            <a href="prototype.html"><img class="photo" src="assets/modules-concept.png" alt="Иллюстрация двух мини-парников" loading="lazy"></a>
+            <div>
+                <p class="label">Концепт стенда</p>
+                <h2>У каждой зоны свои условия</h2>
+                <p>Один мини-парник можно отвести под рассаду, второй — под зелень. У каждого своя плата и свои пороги. Совместную работу двух узлов предстоит проверить на стенде.</p>
+                <a class="link" href="prototype.html">Разобрать модуль по частям →</a>
+            </div>
+        </section>
+        <section class="wrap section split" id="interfaces">
+            <div>
+                <p class="label">Управление</p>
+                <h2>От экрана к грядке</h2>
+                <p>Настройте устройства на ПК, посмотрите показания с телефона или выведите их на дисплей рядом с растениями. После настройки локальное правило выполняет сама ESP32.</p>
+                <a class="link" href="interfaces.html">Посмотреть интерфейсы →</a>
+            </div>
+            <a href="interfaces.html" class="preview"><img src="assets/desktop-overview.png" alt="Обзор параметров установки на компьютере" loading="lazy"><img src="assets/android-overview.png" alt="Демонстрационный экран Android" loading="lazy"></a>
+        </section>
+        <section id="development" class="wrap section">
+            <p class="label">Декабрь 2026 · Инженерный прототип</p>
+            <h2>Что проверили на стенде</h2>
+            <div class="columns">
+                <article><h3>Подключение</h3><p>В трёх сериях прошли 30 повторных подключений Wi-Fi. Следующий опыт — с активной картой SD.</p></article>
+                <article><h3>Журналы на SD</h3><p>На ESP32 записали и прочитали файл. По диагностике можно узнать, сколько записей пропущено.</p></article>
+                <article><h3>Восстановление</h3><p>Проверили создание и чтение резервной копии настроек. Обрыв питания во время записи ещё предстоит испытать.</p></article>
+            </div>
+            <a class="link" href="downloads.html#tests">Результаты и границы испытаний →</a>
+        </section>
+        <section id="faq" class="wrap section split start">
+            <div><p class="label">Вопросы и ответы</p><h2>Перед первым запуском</h2></div>
+            <div>
+                <details><summary>Что можно попробовать без ESP32?</summary><p>Откройте <a href="system.html#lab">модель датчиков</a> или пройдите <a href="https://github.com/qagent567/esp_progect_PUB/tree/main/инструкции">демо Android по снимкам</a>. Модель работает прямо в браузере.</p></details>
+                <details><summary>Нужно ли уметь программировать?</summary><p>Пороги и действия задаются в интерфейсе готовой сборки. Начните с <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">инструкции для одного узла</a>.</p></details>
+                <details><summary>Как получить прошивку?</summary><p>Готовые образы распространяются по лицензии автора. Исходники закрыты. Проверьте <a href="downloads.html">статус комплекта</a> перед установкой.</p></details>
+                <details><summary>Что происходит без интернета?</summary><p>Локальное правило получает данные прямо от своих датчиков. Для удалённого датчика потребуется работающая связь между узлами.</p></details>
+                <details><summary>Можно ли оставить насос без присмотра?</summary><p>Проект проходит стендовые проверки. Для реальной нагрузки нужны независимое отключение и проверка физического состояния. <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/hardware-safety.md">Подготовка стенда</a>.</p></details>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot">
+            <div><strong>AgriSwarm</strong><p>Проект VIS-COMPANY · ESP32</p></div>
+            <div>
+                <a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a>
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
