@@ -21,7 +21,7 @@ const concept = document.querySelector('#concept');
 if (concept) {
     const views = [
         [concept.getAttribute('src'), 'Концепт · Устройство модуля', concept.alt],
-        ['assets/modules-concept.png', 'Концепт · Два мини-парника', 'Два закрытых парника на общем стенде']
+        ['assets/modules-concept.webp', 'Концепт · Два мини-парника', 'Два закрытых парника на общем стенде']
     ];
     let current = 0;
     document.querySelectorAll('[data-slide]').forEach(button => {
