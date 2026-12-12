@@ -41,7 +41,7 @@
 
 ## Визуальные материалы
 
-- [Фирменный логотип](assets/agriswarm_logo.png).
+- [Концепт двух мини-парников](../assets/modules-concept.png).
 - [Схема работы](../assets/agriswarm-public-system.svg).
 - [Сценарии применения](../assets/agriswarm-use-cases.svg).
 - [Иллюстрация направления развития](../assets/agriswarm-public-cover.svg).

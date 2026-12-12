@@ -17,7 +17,7 @@
 | Работать с алгоритмами | `algo_wizard`, `algo_list`, `algo_info` |
 | Посмотреть соседние платы | `node_list`, `node_info`, `topics_tree` |
 | Настроить получение удалённых данных | `topics_manage`, `topics_subscriptions` |
-| Открыть доступ из браузера | `wifi_status`, `host_status`, `host_start`, `webserver` |
+| Проверить сеть | `wifi_status`, `host_status` |
 | Собрать диагностику | `system_diag`, `config_diag`, `memory_diag`, `messages`, `blackbox` |
 
 Команды диагностики могут зависеть от включённых возможностей выпуска. Очистка хранилища и сброс настроек относятся к обслуживанию и не нужны для обычного чтения статуса.
