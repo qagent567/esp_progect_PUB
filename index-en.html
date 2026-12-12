@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-page="index">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Your greenhouse, your rules · AgriSwarm</title>
+    <meta name="description" content="Explore local ESP32 automation, experiment with rules, compare Classic and AEON and check firmware availability.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="alternate" hreflang="ru" href="index.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
+        <nav id="nav" aria-label="Pages"><a href="index-en.html" aria-current="page">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
+            <details id="more"><summary>More</summary><div><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a></div></details>
+            <a class="download" href="downloads-en.html">Firmware ↓</a>
+        </nav>
+        <div class="prefs"><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="index.html">RU</a></div>
+    </div>
+    </header>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <figure class="scene">
+                <img id="concept" src="assets/module-exploded-concept.webp" alt="Exploded greenhouse concept with grow lights, plants and an electronics bay" fetchpriority="high">
+            </figure>
+            <div class="wrap hero-inner">
+                <div class="hero-copy">
+                    <p class="label signal">Local control on ESP32</p>
+                    <h1 id="hero-title">Your greenhouse,<br>your <em>rules</em></h1>
+                    <p class="lead">Set conditions for watering, light and ventilation. The board reads sensors and runs local rules even when the internet is down.</p>
+                    <div class="actions">
+                        <a class="button primary" href="system-en.html#lab">Try a rule <span>↗</span></a>
+                        <a class="button ghost" href="#editions">Compare editions</a>
+                    </div>
+                </div>
+                <div class="viewer">
+                    <span id="concept-name" aria-live="polite">Concept · Inside the module</span>
+                    <button type="button" data-slide="-1" aria-label="Previous view">←</button>
+                    <button type="button" data-slide="1" aria-label="Next view">→</button>
+                </div>
+            </div>
+        </section>
+        <section class="how" id="principle" aria-label="From reading to action">
+            <div class="wrap flow">
+                <div class="circuit" aria-hidden="true"><i></i></div>
+                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6a3 3 0 0 1 6 0v12a6 6 0 1 1-6 0ZM12 13v9M20 7h5m-5 5h3m-3 5h5"></path><circle cx="12" cy="23" r="1.6"></circle></svg><div><h2>Sensors</h2><p>Measure temperature and humidity</p></div></article>
+                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4"></rect><path d="M11 1v5m5-5v5m5-5v5M11 26v5m5-5v5m5-5v5M1 11h5m-5 5h5m-5 5h5m20-10h5m-5 5h5m-5 5h5"></path><rect x="12" y="12" width="8" height="8" rx="1"></rect></svg><div><h2>ESP32 controller</h2><p>Checks up to four conditions</p></div></article>
+                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3"></circle><path d="M16 13C13-1 31 0 27 9c-1 3-6 2-9 5M19 16C33 13 32 31 23 27c-3-1-2-6-5-9M16 19C19 33 1 32 5 23c1-3 6-2 9-5M13 16C-1 19 0 1 9 5c3 1 2 6 5 9"></path></svg><div><h2>Equipment</h2><p>Receives a signal from the board</p></div></article>
+            </div>
+        </section>
+        <section class="wrap section" id="explore">
+    <p class="label">Interactive studio</p>
+    <h2>From one bed to <em>a greenhouse</em></h2>
+    <div class="hub">
+        <a href="greenhouse-en.html" class="day-card"><span class="label">01 / Demo</span><strong>A day in the greenhouse ↗</strong>
+        <span>Speed up time, start a heatwave and watch the readings change.</span><i aria-hidden="true"></i></a>
+        <a href="builder-en.html"><span class="label">02 / Planner</span><strong>Plan your kit ↗</strong><span>Sensors, inputs, outputs and a PDF checklist.</span></a>
+        <a href="network-en.html"><span class="label">03 / Mesh</span><strong>Connect zones ↗</strong><span>See what happens if a node goes offline.</span></a>
+    </div>
+    <div class="actions"><a class="link" href="labs-en.html">AgriSwarm Labs →</a><a class="link" href="history-en.html">Development timeline →</a><a class="link" href="system-en.html#architecture">System map →</a></div>
+</section>
+<section id="editions" class="wrap section">
+            <p class="label">AgriSwarm editions</p>
+            <h2>One platform, two directions</h2>
+            <div class="editions">
+                <article>
+                    <p class="label">Core firmware</p>
+                    <svg class="edition-trace" viewbox="0 0 165 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M5 30h29l12 12h28m21 11h15l14 14h40M64 6v15l10 9M86 70v13m13-46h19l13-13h34"></path>
+                        <circle cx="5" cy="30" r="3"></circle><circle cx="64" cy="5" r="3"></circle>
+                        <rect x="67" y="26" width="33" height="33" rx="6"></rect><path d="M76 20v6m8-6v6m8-6v6M76 59v6m8-6v6m8-6v6M61 34h6m-6 8h6m-6 8h6m33-16h6m-6 8h6m-6 8h6"></path>
+                        <path class="trace-light" d="M5 30h29l12 12h21m10 6c-3-10 6-13 15-14 0 10-4 17-15 14l9-8m14-3h18l13-13h34"></path>
+                    </svg>
+                    <h3>ESP32 <em>Classic</em></h3>
+                    <p>Local rules, sensors and logs on a standard ESP32. Start with a single node and configure it from your phone or computer.</p>
+                    <a class="link" href="downloads-en.html">Compatibility and releases →</a>
+                </article>
+                <article class="aeon">
+                    <p class="label">In design</p>
+                    <svg class="edition-trace" viewbox="0 0 165 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M2 48h29l9-9h14M18 67h18l9-9h10M78 30l12-12h31m-42 26h19l9 9h14m25-38h28m-28 42h28"></path>
+                        <circle cx="6" cy="48" r="3"></circle><circle cx="18" cy="67" r="3"></circle>
+                        <path d="M54 32l17-10 17 10-17 10zM54 41l17 10 17-10M54 50l17 10 17-10"></path>
+                        <rect x="111" y="7" width="26" height="19" rx="3"></rect><rect x="111" y="45" width="26" height="19" rx="3"></rect>
+                        <path d="M117 12v9m7-9v9m7-9v9m-14 29v9m7-9v9m7-9v9"></path>
+                        <path class="trace-light" d="M6 48h25l9-9h14l17 12 17-10h10l9 12h4m26 4h27"></path>
+                    </svg>
+                    <h3>ESP32 <em>AEON</em></h3>
+                    <p>An extended environment built on FreeRTOS. External memory and services with independent health reporting and recovery are planned.</p>
+                    <a class="link" href="aeon-en.html">Why external memory matters →</a>
+                </article>
+            </div>
+        </section>
+        <section class="wrap section split" id="demonstration">
+            <div>
+                <p class="label">Virtual greenhouse</p>
+                <h2>It's hot inside. Should the fan start?</h2>
+                <p>At 31 °C the first condition passes, but humidity is only 56%. Compare AND and OR, then see what happens when one sensor stops reporting.</p>
+                <a class="button primary" href="system-en.html#lab">Open the experiment <span>↗</span></a>
+            </div>
+            <a class="magnify" href="assets/logic-en.svg"><img class="chart" src="assets/logic-en.svg" alt="At 31 °C and 56% humidity only OR passes" loading="lazy"></a>
+        </section>
+        <section class="wrap section split" id="stand">
+            <a href="prototype-en.html"><img class="photo" src="assets/modules-concept.webp" alt="Concept of two mini greenhouses" loading="lazy"></a>
+            <div>
+                <p class="label">Test stand concept</p>
+                <h2>Different conditions for each zone</h2>
+                <p>Grow seedlings in one chamber and herbs in the other, each with its own board and thresholds. Joint operation of two physical nodes still needs testing.</p>
+                <a class="link" href="prototype-en.html">Explore the parts →</a>
+            </div>
+        </section>
+        <section class="wrap section split" id="interfaces">
+            <div>
+                <p class="label">Controls</p>
+                <h2>From your screen to the garden</h2>
+                <p>Set up devices on a PC, read values on a phone or view a display by the plants. The ESP32 runs the local rule on its own.</p>
+                <a class="link" href="interfaces-en.html">See the apps →</a>
+            </div>
+            <a href="interfaces-en.html" class="preview"><img src="assets/desktop-overview.png" alt="Desktop overview" loading="lazy"><img src="assets/android-overview.png" alt="Android demonstration" loading="lazy"></a>
+        </section>
+        <section id="development" class="wrap section">
+            <p class="label">December 2026 · Engineering prototype</p>
+            <h2>On the test bench</h2>
+            <div class="columns">
+                <article><h3>Connectivity</h3><p>30 Wi-Fi reconnections across three runs. Next up is a repeat with an active SD card.</p></article>
+                <article><h3>SD logs</h3><p>The ESP32 wrote and read a file. Diagnostics report skipped records.</p></article>
+                <article><h3>Recovery</h3><p>Saving and reading a configuration backup were tested. Power loss during a write remains to be tested.</p></article>
+            </div>
+            <a class="link" href="downloads-en.html#tests">Results and limitations →</a>
+        </section>
+        <section id="faq" class="wrap section split start">
+            <div><p class="label">FAQ</p><h2>Before you start</h2></div>
+            <div>
+                <details><summary>What can I try without an ESP32?</summary><p>Open the <a href="system-en.html#lab">sensor model</a> or follow the <a href="https://github.com/qagent567/esp_progect_PUB/tree/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8">Android screenshot tour</a>. The model runs in your browser.</p></details>
+                <details><summary>Do I need to write code?</summary><p>The interface lets you set thresholds and actions. Start with the <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">single-node guide</a>.</p></details>
+                <details><summary>How do I get the firmware?</summary><p>Binary images are subject to the author's licence. Product source is private. Check <a href="downloads-en.html">availability</a> before installing.</p></details>
+                <details><summary>What happens without the internet?</summary><p>Local rules use sensors connected to the board. Remote sensors still need a working connection between nodes.</p></details>
+                <details><summary>Can I leave a pump unattended?</summary><p>The project is in bench testing. Real loads require independent shutdown and verification of physical state. <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/hardware-safety.md">Bench preparation</a>.</p></details>
+            </div>
+        </section>
+    </main>
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index-en.html" aria-current="page">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div>
+    <a class="qr-link magnify" href="assets/qr-index-en.svg"><img src="assets/qr-index-en.svg" width="104" height="104" loading="lazy" alt="QR · Overview"><span>Open on phone</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>
+</body></html>

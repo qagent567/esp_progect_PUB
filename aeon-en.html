@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-page="aeon">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AEON · AgriSwarm</title>
+    <meta name="description" content="A proposed operating environment on FreeRTOS. Explore its layers from hardware to communication between zones.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="alternate" hreflang="ru" href="aeon.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
+        <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
+            <details id="more"><summary>AEON</summary><div><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html" aria-current="page">AEON</a><a href="history-en.html">Timeline</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a></div></details>
+            <a class="download" href="downloads-en.html">Firmware ↓</a>
+        </nav>
+        <div class="prefs"><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="aeon.html">RU</a></div>
+    </div>
+    </header>
+    <main id="main" class="wrap"><section class="intro"><p class="label signal">ESP32 · Experimental profile</p><h1>AgriSwarm <em>AEON</em></h1>
+<p class="lead">A proposed operating environment on FreeRTOS. Explore its layers from hardware to communication between zones.</p></section>
+<section class="two-pane aeon-layer"><div id="stack"><div class="stack-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Concept · Schematic view</small></div>
+<div class="panel"><p class="label" id="layer-number"></p><h2 id="layer-title"></h2><p id="layer-text" role="status"></p>
+<div class="pills" id="layer-pick"><button>ESP32</button><button>PSRAM</button><button>Services</button><button>Resources</button><button>Automation</button><button>Mesh</button></div></div></section>
+<section class="section"><h2>Where things stand</h2><div class="columns"><article><h3>Build tested</h3><p>A separate experimental AEON profile compiled on 12 December. No user image is available yet.</p></article>
+<article><h3>In design</h3><p>Board selection, external memory validation and resource allocation. Flash, SD and PSRAM serve different purposes.</p></article>
+<article><h3>What to choose now</h3><p>Start with Classic for a single node. PSRAM alone does not establish AEON compatibility.</p></article></div><a class="button ghost" href="system-en.html#memory">Compare memory types →</a></section></main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html" aria-current="page">AEON</a><a href="history-en.html">Timeline</a></div>
+    <a class="qr-link magnify" href="assets/qr-aeon-en.svg"><img src="assets/qr-aeon-en.svg" width="104" height="104" loading="lazy" alt="QR · AEON"><span>Open on phone</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>
+</body></html>

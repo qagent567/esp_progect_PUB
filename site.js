@@ -28,10 +28,11 @@ if ('IntersectionObserver' in window) {
 function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
+    if (!open) document.querySelector('#more').open = false;
 }
 
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click', () => setMenu(false));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('click', event => {
     if (nav.classList.contains('open') && !event.target.closest('header')) setMenu(false);
 });
@@ -50,8 +51,8 @@ document.addEventListener('keydown', event => {
 const concept = document.querySelector('#concept');
 if (concept) {
     const views = [
-        [concept.getAttribute('src'), 'Концепт · Устройство модуля', concept.alt],
-        ['assets/modules-concept.webp', 'Концепт · Два мини-парника', 'Два закрытых парника на общем стенде']
+        [concept.getAttribute('src'), tr('Концепт · Устройство модуля','Concept · Inside the module'), concept.alt],
+        ['assets/modules-concept.webp', tr('Концепт · Два мини-парника','Concept · Two greenhouses'), tr('Два закрытых парника на общем стенде','Two closed greenhouses on a shared stand')]
     ];
     const scene = concept.parentElement;
     const caption = document.querySelector('#concept-name');
@@ -71,7 +72,7 @@ if (concept) {
         } catch {
             if (token === request) {
                 current = views.findIndex(([path]) => path === concept.getAttribute('src'));
-                caption.textContent = 'Не удалось загрузить вид. Повторите попытку.';
+                caption.textContent = tr('Не удалось загрузить вид. Повторите попытку.','Could not load the view. Try again.');
             }
             return;
         }
@@ -115,16 +116,16 @@ if (profile) {
     const link = document.querySelector('#match-link');
     const choices = {
         usb: [document.querySelector('#match').textContent, document.querySelector('#hint').textContent],
-        phone: ['Classic · HTTP API', 'Выберите профиль с сетевым API для Android и совместимую версию приложения. Для проверки используйте доверенную локальную сеть.'],
-        aeon: ['AEON · Концепция', 'Профиль прошёл проверку сборки. Целевая плата и внешняя память ещё выбираются. Установочный образ для пользователей пока отсутствует.']
+        phone: ['Classic · HTTP API', tr('Выберите профиль с сетевым API для Android и совместимую версию приложения. Для проверки используйте доверенную локальную сеть.','Choose the network API profile for Android and a compatible app version. Use a trusted local network for testing.')],
+        aeon: [tr('AEON · Концепция','AEON · Concept'), tr('Профиль прошёл проверку сборки. Целевая плата и внешняя память ещё выбираются. Установочный образ для пользователей пока отсутствует.','The profile has compiled. Board selection and external memory are under evaluation. No user image is available.')]
     };
     function selectProfile() {
         const [title, hint] = choices[profile.value];
         document.querySelector('#match').textContent = title;
         document.querySelector('#hint').textContent = hint;
         const aeon = profile.value === 'aeon';
-        link.href = 'https://github.com/qagent567/esp_progect_PUB/blob/main/docs/' + (aeon ? 'editions.md' : 'firmware.md');
-        link.textContent = aeon ? 'Замысел AEON →' : 'Сверить совместимость →';
+        link.href = aeon ? tr('aeon.html','aeon-en.html') : 'https://github.com/qagent567/esp_progect_PUB/blob/main/docs/firmware.md';
+        link.textContent = aeon ? tr('Замысел AEON →','Explore AEON →') : tr('Сверить совместимость →','Check compatibility →');
     }
     profile.addEventListener('change', () => {
         selectProfile();
@@ -138,7 +139,7 @@ if (pictures.length && typeof HTMLDialogElement !== 'undefined') {
     const viewer = document.createElement('dialog');
     const image = document.createElement('img');
     const close = document.createElement('button');
-    close.textContent = 'Закрыть ×';
+    close.textContent = tr('Закрыть ×','Close ×');
     close.addEventListener('click', () => viewer.close());
     viewer.addEventListener('click', event => {
         if (event.target === viewer) viewer.close();
@@ -172,8 +173,8 @@ if (search) {
             if (!article.hidden) count++;
         }
         document.querySelector('#found').textContent = count
-            ? 'Руководств по запросу — ' + count
-            : 'Совпадений нет. Попробуйте другое слово или откройте все материалы.';
+            ? tr('Руководств по запросу — ','Guides found — ') + count
+            : tr('Совпадений нет. Попробуйте другое слово или откройте все материалы.','No matches. Try a different term or open all materials.');
     }
     search.addEventListener('input', filterCatalog);
     filterCatalog();

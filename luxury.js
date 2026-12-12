@@ -35,9 +35,9 @@ document.querySelectorAll('.luxury-stage').forEach(stage => {
             stage.style.setProperty('--model-lift', '0px');
         }
         pauseButton.disabled = motionPreference.matches;
-        pauseButton.textContent = motionPreference.matches ? 'Статичный вид' : paused ? 'Продолжить ↗' : 'Пауза ↙';
+        pauseButton.textContent = motionPreference.matches ? tr('Статичный вид','Static view') : paused ? tr('Продолжить ↗','Resume ↗') : tr('Пауза ↙','Pause ↙');
         pauseButton.setAttribute('aria-pressed', String(paused));
-        pauseButton.setAttribute('aria-label', paused ? 'Продолжить движение 3D-концепта' : 'Приостановить движение 3D-концепта');
+        pauseButton.setAttribute('aria-label', paused ? tr('Продолжить движение 3D-концепта','Resume 3D model') : tr('Приостановить движение 3D-концепта','Pause 3D model'));
     }
     stage.addEventListener('pointermove', event => {
         if (!precisePointer.matches || paused || motionPreference.matches) return;

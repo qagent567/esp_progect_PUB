@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru" data-page="greenhouse">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Теплица · AgriSwarm</title>
+    <meta name="description" content="Измените погоду и проследите, как показания влияют на полив, освещение и вентиляцию. Все значения условны.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="alternate" hreflang="en" href="greenhouse-en.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="greenhouse.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+        <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html" aria-current="page">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
+            <details id="more"><summary>Ещё</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <a class="download" href="downloads.html">Прошивка ↓</a>
+        </nav>
+        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="greenhouse-en.html">EN</a></div>
+    </div>
+    </header>
+    <main id="main" class="wrap experiment">
+<section class="intro"><p class="label signal">Учебная модель · Без подключения к плате</p>
+<h1>Сутки в <em>теплице</em></h1>
+<p class="lead">Измените погоду и проследите, как показания влияют на полив, освещение и вентиляцию. Все значения условны.</p></section>
+<section id="demo" class="simulator" aria-label="Модель теплицы">
+<div class="sim-head"><div><span class="label">Модель</span> <strong id="clock">08:00</strong></div>
+<div class="sim-actions"><button id="play">▶ Старт</button>
+<select id="speed" aria-label="Скорость времени"><option value="1">1×</option><option value="10">10×</option><option value="100">100×</option><option value="1200" selected>1 200×</option><option value="3600">3 600×</option></select>
+<button id="exhibit">⛶ Показ</button></div></div>
+<div class="sim-grid"><div class="landscape"><div id="drawing"></div>
+<div id="readings"><div>Воздух<strong id="air">—</strong></div><div>Влажность<strong id="rh">—</strong></div><div>Почва<strong id="soil">—</strong></div></div>
+<div class="outputs"><span id="cool">Вентиляция</span><span id="pump">Полив</span><span id="grow">Свет</span></div>
+</div>
+<aside><label for="scenario">Сценарий</label><select id="scenario">
+<option value="day">Обычный день</option><option value="heat">Жаркий полдень</option><option value="night">Прохладная ночь</option><option value="dry">Сухая почва</option><option value="offline">Без интернета</option><option value="fault">Отказ датчика почвы</option><option value="power">Отключение питания</option></select>
+<p id="story" role="status"></p>
+<button class="link" id="restore-power" hidden>Вернуть питание ↺</button>
+<label for="vent">Вентиляция выше <output id="vent-val">28 °C</output></label><input type="range" id="vent" min="20" max="36" value="28">
+<label for="water">Полив ниже <output id="water-val">35%</output></label><input type="range" id="water" min="20" max="65" value="35">
+<label for="growth">Рост растений <output id="growth-val">—</output></label>
+<input id="growth" type="range" min="1" max="5" value="5" aria-describedby="growth-note">
+<button id="demo-reset" class="reset">Сбросить опыт ↺</button>
+</aside></div>
+<div class="time-bar"><label for="time">Время суток</label><input type="range" id="time" min="0" max="1439" value="480"><span>24 h</span></div>
+<div class="trend"><div class="legend"><span>Температура, °C</span><span>Влажность почвы, %</span><small>Последние 3 часа модели</small></div>
+<svg viewBox="0 0 720 88" role="img" aria-label="История двух показаний" preserveAspectRatio="none"><path d="M0 22H720M0 44H720M0 66H720" stroke="currentColor" opacity=".15"/><path id="temp-line" stroke="#ce963e"/><path id="soil-line" stroke="#43b7ae"/></svg></div>
+<p id="growth-note" class="growth-note">Стадию роста выбираете вы. Она показана для сравнения и не зависит от времени суток.</p></section>
+<section class="section"><h2>Как читать опыт</h2>
+<div class="columns"><article><h3>Сутки за 72 секунды</h3><p>Нажмите «Старт» при скорости 1 200×. Передвижение ползунка времени начинает новый отрезок графика. При выключенном питании показания недоступны.</p></article>
+<article><h3>Почему полив продолжается</h3><p>В модели полив заканчивается на 10 пунктов выше порога, вентилятор выключается на 2 °C ниже порога. Свет включается с 6 до 9 и с 17 до 21 часа.</p></article>
+<article><h3>Границы модели</h3><p>Все реакции заданы для обучения. Они не подтверждают поведение платы при аварии. Схема не управляет реальным оборудованием.</p></article></div>
+<a href="builder.html" class="button ghost">Подобрать оборудование →</a></section></main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html" aria-current="page">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <a class="qr-link magnify" href="assets/qr-greenhouse.svg"><img src="assets/qr-greenhouse.svg" width="104" height="104" loading="lazy" alt="QR · Теплица"><span>На телефон</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
+</body></html>

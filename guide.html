@@ -1,33 +1,30 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-page="guide">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b1311">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Руководства · AgriSwarm</title>
     <meta name="description" content="Поиск по темам пользовательской документации AgriSwarm. Выберите задачу и откройте подробную инструкцию в GitHub.">
+    <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="alternate" hreflang="en" href="guide-en.html">
     <link rel="icon" href="assets/icon-144.png">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="pages.css">
-    <link rel="stylesheet" href="motion.css">
-    <script defer src="site.js"></script>
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
     <header>
-        <div class="wrap top">
-            <a class="brand" href="index.html"><img src="assets/icon-144.png" width="44" height="44" alt="">Agri<span>Swarm</span></a>
-            <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
-            <nav id="nav" aria-label="Разделы">
-                <a href="index.html">Обзор</a>
-                <a href="system.html">Система</a>
-                <a href="prototype.html">Стенд</a>
-                <a href="interfaces.html">Приложения</a>
-                <a href="guide.html" aria-current="page">Руководства</a>
-                <a class="download" href="downloads.html">Прошивка <span aria-hidden="true">↓</span></a>
-            </nav>
-        </div>
+    <div class="wrap top">
+        <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+        <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html" aria-current="page">Руководства</a>
+            <details id="more"><summary>Ещё</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <a class="download" href="downloads.html">Прошивка ↓</a>
+        </nav>
+        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="guide-en.html">EN</a></div>
+    </div>
     </header>
     <main id="main">
         <section class="wrap intro">
@@ -85,12 +82,12 @@
                     <h2>Сценарии для теплицы</h2>
                     <p>Вентиляция, освещение и контроль влажности почвы.</p>
                 </a>
-                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/инструкции/android-first-steps.md">
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8/android-first-steps.md">
                     <span class="label">Приложения</span>
                     <h2>Android в картинках</h2>
                     <p>Первый вход и обзор в деморежиме.</p>
                 </a>
-                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/инструкции/android-first-rule.md">
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8/android-first-rule.md">
                     <span class="label">Приложения</span>
                     <h2>Первое правило с телефона</h2>
                     <p>Пошаговое заполнение формы на учебных данных.</p>
@@ -100,7 +97,7 @@
                     <h2>Карта на ПК и Android</h2>
                     <p>Перенос зон через контроллер и проверка записи.</p>
                 </a>
-                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/инструкции/android-help.md">
+                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8/android-help.md">
                     <span class="label">Диагностика</span>
                     <h2>Если телефон не видит плату</h2>
                     <p>Проверка подключения по Wi-Fi и выбор профиля.</p>
@@ -121,17 +118,17 @@
                 <a class="button ghost" href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Задать вопрос ↗</a>
             </div>
         </section>
-    </main>
-    <footer>
-        <div class="wrap foot">
-            <div><strong>AgriSwarm</strong><p>Проект VIS-COMPANY · ESP32</p></div>
-            <div>
-                <a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a>
-                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a>
-                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a>
-                <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a>
-            </div>
-        </div>
-    </footer>
-</body>
-</html>
+    <section class="wrap section" id="quick"><p class="label">Памятки на месте</p><h2>Если пропал интернет</h2><p>Сохраните сайт кнопкой внизу страницы заранее. Эти памятки, схемы и модели работают из памяти браузера. Для ссылок на GitHub потребуется сеть.</p>
+<details><summary>01 · Выбор платы и профиля</summary><p>Запишите точную модель платы и объём памяти. Для ПК по USB нужен соответствующий профиль Classic. Для телефона нужен профиль HTTP API. Сверьте версию приложения и инструкции к выпуску. Образ одной модели нельзя выбирать только по надписи ESP32.</p></details>
+<details><summary>02 · Первый опыт</summary><p>Начните со схемы «датчик → правило → индикатор». Сначала проверьте, меняются ли показания. Сравните их с порогом и посмотрите на индикатор. Для первого опыта не подключайте исполнительную нагрузку.</p><a class="link" href="system.html#lab">Учебная модель →</a></details>
+<details><summary>03 · Настройка вентиляции</summary><p>В учебном примере запуск происходит выше 28 °C, остановка ниже 26 °C. Между ними сохраняется предыдущее состояние. Проверьте оба направления. Отдельно определите, что делать при потере показаний.</p></details>
+<details><summary>04 · Телефон не видит плату</summary><p>Проверьте выбранный узел, профиль с HTTP API, сеть Wi-Fi и адрес устройства. Сравните с доступностью по USB. Отметьте, подключена ли карта памяти. Не публикуйте адреса, пароли и токены в отчёте.</p></details>
+<details><summary>05 · Журналы и восстановление</summary><p>До изменения настроек сохраните копию. При сбое запишите версию, действие и время. Сравните количество пропущенных записей до и после опыта. Восстанавливайте настройки только из совместимой копии.</p></details></section>
+</main>
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html" aria-current="page">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <a class="qr-link magnify" href="assets/qr-guide.svg"><img src="assets/qr-guide.svg" width="104" height="104" loading="lazy" alt="QR · Руководства"><span>На телефон</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
+</body></html>

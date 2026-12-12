@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="399" viewBox="0 0 840 399" role="img">
+  <title>Largest free memory block</title>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="0" y="0" width="840" height="399" rx="22" fill="#0b1b18"/>
+    <text x="36" y="46" font-size="17" text-anchor="start" font-weight="700" fill="#c0f481">ESP32 BENCH   /   11 DECEMBER 2026   /   BYTES</text>
+    <text x="36" y="91" font-size="32" text-anchor="start" font-weight="650" fill="#f2f5ec">Largest free memory block</text>
+    <text x="36" y="156" font-size="22" text-anchor="start" font-weight="500" fill="#f2f5ec">Before SD</text>
+    <rect x="232" y="137" width="427" height="24" rx="7" fill="#1b312b"/>
+    <rect x="232" y="137" width="335" height="24" rx="7" fill="#c0f481"/>
+    <text x="800" y="157" font-size="25" text-anchor="end" font-weight="700" fill="#c0f481">11 764</text>
+    <text x="36" y="234" font-size="22" text-anchor="start" font-weight="500" fill="#f2f5ec">SD mounted</text>
+    <rect x="232" y="215" width="427" height="24" rx="7" fill="#1b312b"/>
+    <rect x="232" y="215" width="113" height="24" rx="7" fill="#ffca83"/>
+    <text x="800" y="235" font-size="25" text-anchor="end" font-weight="700" fill="#ffca83">3 956</text>
+    <text x="36" y="312" font-size="22" text-anchor="start" font-weight="500" fill="#f2f5ec">SD unmounted</text>
+    <rect x="232" y="293" width="427" height="24" rx="7" fill="#1b312b"/>
+    <rect x="232" y="293" width="408" height="24" rx="7" fill="#86dcd6"/>
+    <text x="800" y="313" font-size="25" text-anchor="end" font-weight="700" fill="#86dcd6">14 324</text>
+    <text x="36" y="370" font-size="19" text-anchor="start" font-weight="500" fill="#b2c2bb">A client connected to the access point before SD started.</text>
+  </g>
+</svg>

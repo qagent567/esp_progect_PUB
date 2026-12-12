@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="478" viewBox="0 0 840 478" role="img">
+  <title>Where data lives</title>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="0" y="0" width="840" height="478" rx="22" fill="#0b1b18"/>
+    <text x="36" y="46" font-size="17" text-anchor="start" font-weight="700" fill="#c0f481">STORAGE AND PROCESSING</text>
+    <text x="36" y="91" font-size="32" text-anchor="start" font-weight="650" fill="#f2f5ec">Where data lives</text>
+    <rect x="34" y="124" width="6" height="65" rx="3" fill="#c0f481"/>
+    <text x="60" y="152" font-size="23" text-anchor="start" font-weight="650" fill="#f2f5ec">RAM</text>
+    <text x="60" y="182" font-size="19" text-anchor="start" font-weight="500" fill="#b2c2bb">Processing recent readings</text>
+    <text x="800" y="164" font-size="20" text-anchor="end" font-weight="600" fill="#c0f481">While powered</text>
+    <rect x="34" y="215" width="6" height="65" rx="3" fill="#c0f481"/>
+    <text x="60" y="243" font-size="23" text-anchor="start" font-weight="650" fill="#f2f5ec">Internal flash</text>
+    <text x="60" y="273" font-size="19" text-anchor="start" font-weight="500" fill="#b2c2bb">Configuration and rules</text>
+    <text x="800" y="255" font-size="20" text-anchor="end" font-weight="600" fill="#c0f481">After restart</text>
+    <rect x="34" y="306" width="6" height="65" rx="3" fill="#86dcd6"/>
+    <text x="60" y="334" font-size="23" text-anchor="start" font-weight="650" fill="#f2f5ec">SD card</text>
+    <text x="60" y="364" font-size="19" text-anchor="start" font-weight="500" fill="#b2c2bb">Recording logs</text>
+    <text x="800" y="346" font-size="20" text-anchor="end" font-weight="600" fill="#86dcd6">Optional</text>
+    <rect x="34" y="397" width="6" height="65" rx="3" fill="#ffca83"/>
+    <text x="60" y="425" font-size="23" text-anchor="start" font-weight="650" fill="#f2f5ec">External PSRAM</text>
+    <text x="60" y="455" font-size="19" text-anchor="start" font-weight="500" fill="#b2c2bb">More room for processing</text>
+    <text x="800" y="437" font-size="20" text-anchor="end" font-weight="600" fill="#ffca83">AEON plan</text>
+  </g>
+</svg>

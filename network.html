@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru" data-page="network">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Сеть · AgriSwarm</title>
+    <meta name="description" content="Отключите узел, чтобы увидеть, какие участки потеряют путь к контроллеру. Связи и расстояния условны.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="alternate" hreflang="en" href="network-en.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+        <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
+            <details id="more"><summary>Сеть</summary><div><a href="network.html" aria-current="page">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <a class="download" href="downloads.html">Прошивка ↓</a>
+        </nav>
+        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="network-en.html">EN</a></div>
+    </div>
+    </header>
+    <main id="main" class="wrap"><section class="intro"><p class="label">Mesh · Модель связи</p><h1>Участок как <em>сеть</em></h1>
+<p class="lead">Отключите узел, чтобы увидеть, какие участки потеряют путь к контроллеру. Связи и расстояния условны.</p></section>
+<section class="two-pane mesh-lab"><div class="farm" id="farm" aria-label="Схема хозяйства"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<aside class="panel"><p class="label">Доступность</p><h2 id="reachable"></h2><p id="mesh-status" role="status"></p><div class="pills"><button id="add-node">+ Узел</button><button id="remove-node">− Узел</button><button id="mesh-clear">Сброс ↺</button></div>
+<p class="note">Сплошная линия показывает связь с центром, пунктир — разрыв. Можно добавить два узла. Нажмите на отключённую точку ещё раз для восстановления.</p></aside></section>
+<section class="section"><h2>Три опыта со связью</h2><div class="columns">
+<article><h3>Между теплицами</h3><p>Отключите первую теплицу. Грядка сохранит путь через вторую.</p></article>
+<article><h3>Сведения о воде</h3><p>Отключите бочку. Насосная станция в этой схеме потеряет связь. По схеме нельзя судить о реальной работе насоса.</p></article>
+<article><h3>Проверка на стенде</h3><p>Схема показывает возможную топологию. Дальность, надёжность и совместная работа этих узлов в поле требуют испытаний.</p></article></div><a class="link" href="system.html#architecture">Заглянуть внутрь узла →</a></section></main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html" aria-current="page">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <a class="qr-link magnify" href="assets/qr-network.svg"><img src="assets/qr-network.svg" width="104" height="104" loading="lazy" alt="QR · Сеть"><span>На телефон</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
+</body></html>

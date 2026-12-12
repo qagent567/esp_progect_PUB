@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru" data-page="labs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Испытания · AgriSwarm</title>
+    <meta name="description" content="Что удалось воспроизвести на ESP32, что проверялось на компьютере и какие опыты остаются открытыми.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="alternate" hreflang="en" href="labs-en.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+        <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
+            <details id="more"><summary>Испытания</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html" aria-current="page">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <a class="download" href="downloads.html">Прошивка ↓</a>
+        </nav>
+        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="labs-en.html">EN</a></div>
+    </div>
+    </header>
+    <main id="main" class="wrap"><section class="intro"><p class="label">Инженерный журнал · 12 декабря 2026</p>
+<h1>AgriSwarm <em>Labs</em></h1><p class="lead">Что удалось воспроизвести на ESP32, что проверялось на компьютере и какие опыты остаются открытыми.</p></section>
+<section class="two-pane"><div class="panel"><p class="label">Стенд ESP32 · 11 декабря</p><h2>Влияние SD на память</h2>
+<p>Крупнейший непрерывный свободный блок в байтах, один опыт с подключённым клиентом.</p>
+<div class="bar"><span>До запуска SD</span><b>11 764</b><i style="--amount:82.13%"></i></div>
+<div class="bar"><span>С картой</span><b>3 956</b><i style="--amount:27.62%"></i></div>
+<div class="bar"><span>После отключения</span><b>14 324</b><i style="--amount:100%"></i></div></div>
+<div class="panel"><p class="label">Сравнение профилей</p><h2>Три сборки</h2>
+<table><thead><tr><th>Профиль</th><th>Роль</th></tr></thead><tbody><tr><td>Classic USB</td><td>Подключение к ПК</td></tr><tr><td>Classic HTTP</td><td>Android · Wi-Fi</td></tr><tr><td>AEON</td><td>Эксперимент</td></tr></tbody></table>
+<p>Три профиля собраны 12 декабря. Проверка сборки подтверждает компиляцию. Длительная работа в теплице проверяется отдельно.</p><a class="link" href="downloads.html">Статус выпусков →</a></div></section>
+<section class="section"><p class="label">Декабрь 2026</p><h2>Доказательства и ограничения</h2>
+<div class="pills filter"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="bench">На плате</button><button data-filter="software">Программно</button><button data-filter="trial">В работе</button><button data-filter="future">Планы</button></div>
+<div class="evidence">
+<article data-kind="bench"><small>09.12 · ESP32</small><h3>Резервная копия</h3><p>Сохранена и восстановлена конфигурация. Отключение питания во время записи в этот опыт не входило.</p></article>
+<article data-kind="bench"><small>09–10.12 · ESP32</small><h3>30 / 30 · Wi-Fi</h3><p>Повторные подключения в трёх сериях без перезапуска. Повтор с активной SD ещё впереди.</p></article>
+<article data-kind="bench"><small>11.12 · ESP32</small><h3>Запись и чтение SD</h3><p>С подключённым клиентом проверены запись, чтение и список файлов. Один опыт не даёт прогноза износа.</p></article>
+<article data-kind="software"><small>12.12 · ПК</small><h3>652 / 652</h3><p>Проверки прошивки, включая приём файлов и отложенный запуск SD. Без физической платы.</p></article>
+<article data-kind="software"><small>10.12 · Модель</small><h3>54 / 54</h3><p>Проверки логики правил с имитацией показаний и времени.</p></article>
+<article data-kind="software"><small>11.12 · Android JVM</small><h3>8 / 8</h3><p>Расчёт условий на JVM. Интерфейс на телефоне проверяется отдельно.</p></article>
+<article data-kind="trial"><small>12.12 · Classic</small><h3>Стабилизация</h3><p>Дорабатывается работа с журналами и хранением. Остаются испытания при потере питания.</p></article>
+<article data-kind="future"><small>Mesh · AEON</small><h3>Следующие опыты</h3><p>Совместная работа физических узлов, длительный прогон и проверка внешней памяти.</p></article></div>
+<p class="note">У групп разные условия. Сумма результатов не показывает общую надёжность.</p>
+<a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">Журнал проверок ↗</a></section></main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html" aria-current="page">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <a class="qr-link magnify" href="assets/qr-labs.svg"><img src="assets/qr-labs.svg" width="104" height="104" loading="lazy" alt="QR · Испытания"><span>На телефон</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
+</body></html>

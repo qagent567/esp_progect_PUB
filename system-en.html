@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-page="system">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>How the system works · AgriSwarm</title>
+    <meta name="description" content="Try two sensor inputs, explore separate start and stop thresholds and see what runs on board.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <link rel="alternate" hreflang="ru" href="system.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="luxury.css"><link rel="stylesheet" href="esp32.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
+    <script defer src="site.js"></script><script defer src="luxury.js"></script><script defer src="pages.js"></script><script defer src="garden.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
+        <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html" aria-current="page">System</a><a href="guide-en.html">Guides</a>
+            <details id="more"><summary>More</summary><div><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a></div></details>
+            <a class="download" href="downloads-en.html">Firmware ↓</a>
+        </nav>
+        <div class="prefs"><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="system.html">RU</a></div>
+    </div>
+    </header>
+    <main id="main">
+        <section class="wrap intro">
+            <p class="label">System · ESP32 Classic</p>
+            <h1>How the board <em>decides</em></h1>
+            <p class="lead">Change the readings and choose a rule. This browser model sends no commands to hardware.</p>
+        </section>
+        <section class="wrap lab" id="lab" aria-labelledby="lab-title">
+            <form id="greenhouse">
+                <h2 id="lab-title">Ventilation conditions</h2>
+                <fieldset>
+                    <legend>Which readings are required?</legend>
+                    <div class="switch">
+                        <label><input type="radio" name="logic" value="and" checked><span>Both · AND</span></label>
+                        <label><input type="radio" name="logic" value="or"><span>Either · OR</span></label>
+                    </div>
+                </fieldset>
+                <div class="sensor">
+                    <label for="temperature">Temperature <output for="temperature" id="temp-value">31 °C</output></label>
+                    <input type="range" min="15" max="40" value="31" id="temperature" aria-describedby="temp-test">
+                    <p id="temp-test"></p>
+                </div>
+                <div class="sensor">
+                    <label for="humidity">Air humidity <output for="humidity" id="hum-value">56 %</output></label>
+                    <input type="range" min="30" max="95" value="56" id="humidity" aria-describedby="hum-test">
+                    <p id="hum-test"></p>
+                </div>
+                <label class="check"><input type="checkbox" id="stale"> Humidity sensor stopped responding</label>
+                <details class="limits">
+                    <summary>Adjust thresholds</summary>
+                    <label for="threshold">Temperature above <output id="threshold-text" for="threshold">28 °C</output></label>
+                    <input id="threshold" type="range" min="20" max="35" value="28">
+                    <label for="humidity-limit">Humidity above <output id="humidity-text" for="humidity-limit">70 %</output></label>
+                    <input id="humidity-limit" type="range" min="35" max="90" value="70">
+                </details>
+                <button class="reset" type="reset">Reset values ↺</button>
+            </form>
+            <div class="decision" id="result" data-active="false">
+                <div class="rotor"><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3"></circle><path d="M16 13C13-1 31 0 27 9c-1 3-6 2-9 5M19 16C33 13 32 31 23 27c-3-1-2-6-5-9M16 19C19 33 1 32 5 23c1-3 6-2 9-5M13 16C-1 19 0 1 9 5c3 1 2 6 5 9"></path></svg></div>
+                <div role="status">
+                    <p class="label" id="matched">1 of 2 conditions met</p>
+                    <h3 id="verdict">Start condition not met</h3>
+                    <p id="reason">AND requires two recent readings above their thresholds.</p>
+                </div>
+            </div>
+        </section>
+        <p class="wrap note">This model shows a start decision. Real equipment also needs a separate stop rule. Thresholds are illustrative.</p>
+        <section class="wrap section split">
+            <div>
+                <p class="label">Two thresholds</p>
+                <h2>Why can 27 °C mean two things?</h2>
+                <p>On the way up the indicator turns on above 28 °C. On the way down it turns off below 26 °C. Between those points it keeps its previous state.</p>
+                <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/automation.md">Rules and algorithms →</a>
+            </div>
+            <a class="magnify" href="assets/thresholds-en.svg"><img class="chart" src="assets/thresholds-en.svg" alt="As temperature rises the indicator turns on at 29 °C and turns off at 25 °C as it drops."></a>
+        </section>
+        <section class="wrap section split">
+            <figure class="luxury-stage board-stage" aria-label="Illustrative 3D ESP32 board"><div class="stage-halo" aria-hidden="true"></div><div class="stage-stars" aria-hidden="true"></div><div class="stage-toolbar"><span>ESP32 · MODEL</span><button class="motion-toggle" type="button" aria-pressed="false">Pause ↙</button></div><div class="model-scene" aria-hidden="true"><div class="model-world"><div class="model-floor"></div><div class="esp-board"><div class="pcb-under"></div><div class="pcb-plane"></div><div class="pcb-antenna"></div><div class="rf-shield"><strong>ESP32</strong><small>RADIO + COMPUTE</small></div><div class="pcb-pins left"></div><div class="pcb-pins right"></div><div class="pcb-chip"></div><div class="pcb-led"></div><div class="pcb-button"></div><div class="pcb-button second"></div><div class="pcb-usb"></div><span class="board-label">AGRISWARM</span></div></div></div><figcaption class="board-caption">Concept board. Pin positions are illustrative.</figcaption></figure>
+            <div>
+                <p class="label">ESP32 controller</p>
+                <h2>What stays on the board</h2>
+                <p>The app configures a node. The board then reads sensors and evaluates local conditions independently.</p>
+                <p>Another ESP32 can serve a second zone. A rule using remote readings depends on connectivity and freshness.</p>
+                <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">First indicator experiment →</a>
+            </div>
+        </section>
+        <section class="wrap section split" id="memory">
+            <div>
+                <p class="label cyan">ESP32 AEON concept</p>
+                <h2>Why expand memory?</h2>
+                <p>Several zones may keep logs on SD. Analysing them together requires working memory. External PSRAM is a proposed extension.</p>
+                <p>AEON aims to offer a specialised FreeRTOS environment with service health reports and resource management.</p>
+                <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/editions.md">Compare editions →</a>
+            </div>
+            <a class="magnify" href="assets/memory-en.svg"><img class="chart" src="assets/memory-en.svg" alt="Working memory, internal flash, SD and planned PSRAM"></a>
+        </section>
+    <section class="wrap section" id="architecture">
+    <p class="label">System map</p>
+    <h2>What connects <em>to what</em></h2>
+    <p>Choose an edition, then select a component.</p>
+    <div class="pills" id="architecture-mode"><button aria-pressed="true" data-mode="classic">Classic</button><button aria-pressed="false" data-mode="aeon">AEON · Planned</button></div>
+    <div class="two-pane">
+      <div class="map-box" id="board-map">
+        <div><button data-block="phone">Android</button><button data-block="pc">Desktop</button></div>
+        <i></i><button aria-pressed="true" data-block="core">ESP32 Classic</button><i></i>
+        <div><button data-block="sensor">Sensors</button><button data-block="memory">Memory</button><button data-block="output">Outputs</button></div>
+        <div id="extra-nodes" hidden><button data-block="ram">PSRAM</button><button data-block="services">Services</button></div>
+      </div>
+      <aside class="panel" aria-live="polite"><span class="label" id="arch-type">Classic</span><h3 id="arch-title">ESP32</h3><p id="arch-note">Runs local rules.</p><a class="link" href="aeon-en.html">Explore AEON →</a></aside>
+    </div>
+</section>
+</main>
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html" aria-current="page">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div>
+    <a class="qr-link magnify" href="assets/qr-system-en.svg"><img src="assets/qr-system-en.svg" width="104" height="104" loading="lazy" alt="QR · System"><span>Open on phone</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>
+</body></html>

@@ -27,29 +27,29 @@ if (form) {
         paintScale(temperature, threshold);
         paintScale(humidity, humidityLimit);
         document.querySelector('#temp-value').value = temperature.value + ' °C';
-        document.querySelector('#hum-value').value = stale.checked ? 'Нет данных' : humidity.value + ' %';
+        document.querySelector('#hum-value').value = stale.checked ? tr('Нет данных','No data') : humidity.value + ' %';
         humidity.disabled = stale.checked;
         const degrees = threshold.value + ' °C';
         const percent = humidityLimit.value + ' %';
         document.querySelector('#threshold-text').value = degrees;
         document.querySelector('#humidity-text').value = percent;
-        tempTest.textContent = (hot ? 'Выше ' : 'Не выше ') + degrees;
+        tempTest.textContent = (hot ? tr('Выше ','Above ') : tr('Не выше ','Not above ')) + degrees;
         tempTest.dataset.pass = String(hot);
-        humTest.textContent = (humid ? 'Выше ' : 'Не выше ') + percent;
-        if (stale.checked) humTest.textContent = 'Прошло более 65 секунд с последнего показания';
+        humTest.textContent = (humid ? tr('Выше ','Above ') : tr('Не выше ','Not above ')) + percent;
+        if (stale.checked) humTest.textContent = tr('Прошло более 65 секунд с последнего показания','More than 65 seconds since the last reading');
         humTest.dataset.pass = String(humid);
         if (result.dataset.active !== String(allow)) {
             result.dataset.active = String(allow);
             updateRotation?.();
             markChange(result.querySelector('[role="status"]'));
         }
-        document.querySelector('#matched').textContent = 'Выполнено ' + (Number(hot) + Number(humid)) + ' из 2';
-        document.querySelector('#verdict').textContent = allow ? 'Условие запуска выполнено' : 'Условие запуска не выполнено';
+        document.querySelector('#matched').textContent = tr('Выполнено ','Conditions met — ') + (Number(hot) + Number(humid)) + tr(' из 2',' of 2');
+        document.querySelector('#verdict').textContent = allow ? tr('Условие запуска выполнено','Start condition met') : tr('Условие запуска не выполнено','Start condition not met');
         const explanation = both
-            ? 'Для связки «И» нужны два свежих показания выше порогов.'
-            : 'Для связки «ИЛИ» достаточно одного свежего показания выше порога.';
+            ? tr('Для связки «И» нужны два свежих показания выше порогов.','AND requires two recent readings above their thresholds.')
+            : tr('Для связки «ИЛИ» достаточно одного свежего показания выше порога.','OR requires at least one recent reading above its threshold.');
         document.querySelector('#reason').textContent = stale.checked
-            ? 'Старое значение влажности исключено. ' + explanation
+            ? tr('Старое значение влажности исключено. ','Stale humidity reading excluded. ') + explanation
             : explanation;
     }
 
@@ -96,9 +96,9 @@ if (form) {
 }
 
 const descriptions = {
-    cover: 'Через крышку видны растения. Механизм её открытия и расположение вентиляции пока проектируются.',
-    tray: 'Лоток отделяет грунт и корни от корпуса. При сборке предстоит продумать отвод воды и доступ к датчикам.',
-    service: 'В боковом отсеке запланировано место для ESP32 и подключений. Электроника требует защиты от влаги.'
+    cover: tr('Через крышку видны растения. Механизм её открытия и расположение вентиляции пока проектируются.','The plants are visible through the cover. The opening mechanism and vent positions are still being designed.'),
+    tray: tr('Лоток отделяет грунт и корни от корпуса. При сборке предстоит продумать отвод воды и доступ к датчикам.','The tray separates soil and roots from the enclosure. The design must allow drainage and sensor access.'),
+    service: tr('В боковом отсеке запланировано место для ESP32 и подключений. Электроника требует защиты от влаги.','The side bay is intended for an ESP32 and its connections. The electronics need moisture protection.')
 };
 const parts = document.querySelectorAll('[data-part]');
 parts.forEach(button => {
