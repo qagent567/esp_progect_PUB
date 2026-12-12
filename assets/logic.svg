@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="410" viewBox="0 0 840 410" role="img">
+  <title>Когда сработает правило?</title>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="0" y="0" width="840" height="410" rx="22" fill="#0b1b18"/>
+    <text x="36" y="46" font-size="17" text-anchor="start" font-weight="700" fill="#c0f481">ТЕМПЕРАТУРА ВЫШЕ 28 °C   /   ВЛАЖНОСТЬ ВЫШЕ 70 %</text>
+    <text x="36" y="91" font-size="32" text-anchor="start" font-weight="650" fill="#f2f5ec">Когда сработает правило?</text>
+    <text x="38" y="155" font-size="22" text-anchor="start" font-weight="600" fill="#b2c2bb">Температура</text>
+    <text x="246" y="155" font-size="22" text-anchor="start" font-weight="600" fill="#b2c2bb">Влажность</text>
+    <text x="541" y="155" font-size="22" text-anchor="start" font-weight="600" fill="#b2c2bb">И</text>
+    <text x="712" y="155" font-size="22" text-anchor="start" font-weight="600" fill="#b2c2bb">ИЛИ</text>
+    <rect x="30" y="173" width="780" height="60" rx="7" fill="#112821"/>
+    <text x="43" y="212" font-size="24" text-anchor="start" font-weight="600" fill="#f2f5ec">26 °C</text>
+    <text x="252" y="212" font-size="24" text-anchor="start" font-weight="600" fill="#f2f5ec">56 %</text>
+    <rect x="479" y="183" width="146" height="42" rx="21" fill="#20352f"/>
+    <text x="552" y="211" font-size="21" text-anchor="middle" font-weight="700" fill="#b2c2bb">Нет</text>
+    <rect x="656" y="183" width="146" height="42" rx="21" fill="#20352f"/>
+    <text x="729" y="211" font-size="21" text-anchor="middle" font-weight="700" fill="#b2c2bb">Нет</text>
+    <rect x="30" y="245" width="780" height="60" rx="7" fill="#112821"/>
+    <text x="43" y="284" font-size="24" text-anchor="start" font-weight="600" fill="#c0f481">31 °C</text>
+    <text x="252" y="284" font-size="24" text-anchor="start" font-weight="600" fill="#f2f5ec">56 %</text>
+    <rect x="479" y="255" width="146" height="42" rx="21" fill="#20352f"/>
+    <text x="552" y="283" font-size="21" text-anchor="middle" font-weight="700" fill="#b2c2bb">Нет</text>
+    <rect x="656" y="255" width="146" height="42" rx="21" fill="#284a2e"/>
+    <text x="729" y="283" font-size="21" text-anchor="middle" font-weight="700" fill="#c0f481">Да</text>
+    <rect x="30" y="317" width="780" height="60" rx="7" fill="#112821"/>
+    <text x="43" y="356" font-size="24" text-anchor="start" font-weight="600" fill="#c0f481">31 °C</text>
+    <text x="252" y="356" font-size="24" text-anchor="start" font-weight="600" fill="#c0f481">78 %</text>
+    <rect x="479" y="327" width="146" height="42" rx="21" fill="#284a2e"/>
+    <text x="552" y="355" font-size="21" text-anchor="middle" font-weight="700" fill="#c0f481">Да</text>
+    <rect x="656" y="327" width="146" height="42" rx="21" fill="#284a2e"/>
+    <text x="729" y="355" font-size="21" text-anchor="middle" font-weight="700" fill="#c0f481">Да</text>
+  </g>
+</svg>
