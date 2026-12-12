@@ -1,6 +1,29 @@
 document.documentElement.classList.add('js');
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Содержимое остаётся видимым даже без поддержки анимаций.
+function markChange(element) {
+    if (reducedMotion.matches || !element.animate) return;
+    element.animate([
+        {opacity: .65, transform: 'translateY(5px)'},
+        {opacity: 1, transform: 'translateY(0)'}
+    ], {duration: 260, easing: 'ease-out'});
+}
+
+if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting} of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add('in-view');
+            reveal.unobserve(target);
+        }
+    }, {rootMargin: '0px 0px -5% 0px'});
+    document.querySelectorAll('.flow, .editions, .columns, .section.split > *, .phones, .chooser').forEach(
+        element => reveal.observe(element)
+    );
+}
 
 function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
@@ -9,6 +32,13 @@ function setMenu(open) {
 
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', () => setMenu(false));
+document.addEventListener('click', event => {
+    if (nav.classList.contains('open') && !event.target.closest('header')) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+    if (nav.classList.contains('open') && !event.target.closest('header')) setMenu(false);
+});
+window.addEventListener('pageshow', () => setMenu(false));
 matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('open')) {
@@ -23,15 +53,60 @@ if (concept) {
         [concept.getAttribute('src'), 'Концепт · Устройство модуля', concept.alt],
         ['assets/modules-concept.webp', 'Концепт · Два мини-парника', 'Два закрытых парника на общем стенде']
     ];
+    const scene = concept.parentElement;
+    const caption = document.querySelector('#concept-name');
     let current = 0;
+    let request = 0;
+
+    // Дождаться загрузки нового изображения. При быстрых нажатиях побеждает последнее.
+    async function changeView(direction) {
+        const token = ++request;
+        current = (current + direction + views.length) % views.length;
+        const [src, title, alt] = views[current];
+        if (concept.getAttribute('src') === src) return;
+        const next = new Image();
+        next.src = src;
+        try {
+            await next.decode();
+        } catch {
+            if (token === request) {
+                current = views.findIndex(([path]) => path === concept.getAttribute('src'));
+                caption.textContent = 'Не удалось загрузить вид. Повторите попытку.';
+            }
+            return;
+        }
+        if (token !== request) return;
+        scene.querySelector('.previous-view')?.remove();
+        if (!reducedMotion.matches && concept.animate) {
+            const previous = concept.cloneNode();
+            previous.removeAttribute('id');
+            previous.alt = '';
+            previous.className = 'previous-view';
+            scene.append(previous);
+            const fade = previous.animate([{opacity: 1}, {opacity: 0}], {
+                duration: 480, easing: 'ease-in-out', fill: 'forwards'
+            });
+            fade.onfinish = () => previous.remove();
+        }
+        concept.src = src;
+        concept.alt = alt;
+        caption.textContent = title;
+        markChange(caption);
+    }
     document.querySelectorAll('[data-slide]').forEach(button => {
-        button.addEventListener('click', () => {
-            current = (current + Number(button.dataset.slide) + views.length) % views.length;
-            const [src, caption, alt] = views[current];
-            concept.src = src;
-            concept.alt = alt;
-            document.querySelector('#concept-name').textContent = caption;
-        });
+        button.addEventListener('click', () => changeView(Number(button.dataset.slide)));
+    });
+    let start;
+    scene.addEventListener('pointerdown', event => {
+        start = event.isPrimary && event.pointerType === 'touch' ? event : null;
+    });
+    scene.addEventListener('pointercancel', () => { start = null; });
+    scene.addEventListener('pointerup', event => {
+        if (!start || event.pointerId !== start.pointerId) return;
+        const dx = event.clientX - start.clientX;
+        const dy = event.clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) changeView(Math.sign(-dx));
     });
 }
 
@@ -51,7 +126,10 @@ if (profile) {
         link.href = 'https://github.com/qagent567/esp_progect_PUB/blob/main/docs/' + (aeon ? 'editions.md' : 'firmware.md');
         link.textContent = aeon ? 'Замысел AEON →' : 'Сверить совместимость →';
     }
-    profile.addEventListener('change', selectProfile);
+    profile.addEventListener('change', () => {
+        selectProfile();
+        markChange(link.parentElement);
+    });
     selectProfile();
 }
 

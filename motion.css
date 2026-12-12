@@ -1,0 +1,242 @@
+/* Навигация остаётся доступна у длинных схем и инструкций. */
+:root { --ease: cubic-bezier(.22,.8,.27,1); scroll-padding-top: 102px; }
+header { position: sticky; top: 0; z-index: 20; background: #0a1210f5; }
+@supports (backdrop-filter: blur(14px)) {
+    header { background: #0a1210e8; backdrop-filter: blur(14px); }
+}
+.skip { position: fixed; z-index: 21; }
+nav a { position: relative; }
+nav a:not(.download)::after {
+    content: ""; position: absolute; inset: auto 0 1px; height: 2px;
+    border-radius: 2px; background: var(--lime); transform: scaleX(0); transform-origin: left;
+}
+nav a:is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1); }
+.download[aria-current] { background: #25391f; }
+.scene { touch-action: pan-y pinch-zoom; }
+.previous-view { position: absolute; inset: 0; pointer-events: none; }
+.viewer button { width: 44px; height: 44px; }
+.viewer span { max-width: calc(90vw - 108px); }
+.button, .viewer button, .anatomy button, .motion-toggle { touch-action: manipulation; }
+.editions article { position: relative; overflow: hidden; }
+.editions .label { max-width: 72%; }
+.edition-trace {
+    position: absolute; top: 12px; right: -2px; width: min(33%, 175px);
+    opacity: .35; color: var(--lime); pointer-events: none;
+}
+.trace-light { stroke-width: 2.6; stroke-dasharray: 20 200; stroke-dashoffset: 21; }
+.editions article:focus-within { border-color: var(--lime); }
+.magnify { border-radius: 16px; }
+summary::after { line-height: 1.4; }
+details[open] summary::after { content: "+"; transform: rotate(45deg); }
+.library input:focus, select:focus { border-color: var(--lime); box-shadow: 0 0 0 5px #c0f4810d; }
+
+/* Дорожка соединяет центры трёх пиктограмм. */
+.flow { --gap: 4%; --center: 19.5px; position: relative; gap: var(--gap); padding: 30px 0 47px; }
+.flow article { position: relative; }
+.flow article + article { padding-left: 0; border: 0; }
+.flow article::before {
+    content: ""; position: absolute; left: var(--center); bottom: -22px;
+    width: 7px; height: 7px; transform: translate(-50%, 50%); border-radius: 50%;
+    background: #94bd70; box-shadow: 0 0 0 4px #203624;
+}
+.circuit {
+    position: absolute; left: var(--center); bottom: 24px; height: 2px;
+    width: calc((100% + var(--gap)) * 2 / 3); background: #334b39; overflow: hidden;
+}
+.circuit i {
+    display: block; width: 100%; height: 100%; opacity: 0;
+    background: linear-gradient(90deg, transparent 70%, #9bdb79 94%, #f1ffd4);
+}
+.flow article:nth-of-type(1) { --arrival: .15s; }
+.flow article:nth-of-type(2) { --arrival: 1.15s; }
+.flow article:nth-of-type(3) { --arrival: 2.15s; }
+
+/* Отметка порога и дорожка совпадают с доступным ходом бегунка. */
+.sensor input[type=range][style] {
+    --ink: var(--lime);
+    --track: linear-gradient(90deg, var(--ink) var(--reading), #3a4e42 var(--reading));
+    --tick: linear-gradient(90deg, transparent calc(var(--limit) - 1px),
+        #f5ffe2 calc(var(--limit) - 1px) calc(var(--limit) + 1px), transparent calc(var(--limit) + 1px));
+    appearance: none; height: 36px; margin: 0; border: none; padding: 0;
+    background: var(--tick) center / calc(100% - 18px) 17px no-repeat,
+                var(--track) center / calc(100% - 18px) 5px no-repeat;
+}
+.sensor input#humidity { --ink: #8ddbd5; }
+.sensor input[type=range]::-webkit-slider-thumb {
+    appearance: none; width: 18px; height: 18px; border: 3px solid var(--ink);
+    border-radius: 50%; background: #132219; box-shadow: 0 0 0 4px #bbf6b312;
+}
+.sensor input[type=range]::-moz-range-thumb {
+    box-sizing: border-box; width: 18px; height: 18px; border: 3px solid var(--ink);
+    border-radius: 50%; background: #132219; box-shadow: 0 0 0 4px #bbf6b312;
+}
+.sensor input[type=range]::-moz-range-track { background: transparent; }
+.sensor input[type=range]::-moz-range-progress { background: transparent; }
+.sensor input[type=range]:is(:hover,:focus-visible):enabled { filter: brightness(1.18); }
+.sensor:has([data-pass=true]) output { color: var(--lime); }
+.sensor:has(#hum-test[data-pass=true]) output { color: #8ddbd5; }
+.sensor :disabled { opacity: .26; }
+.switch, .decision { position: relative; isolation: isolate; }
+@supports selector(:has(*)) {
+    .switch input:checked + span { background: transparent; }
+    .switch::before {
+        content: ""; position: absolute; inset: 4px auto 4px 4px;
+        width: calc((100% - 13px)/2); border-radius: 8px; z-index: -1;
+        background: #30482f; box-shadow: inset 0 0 0 1px #b2e78b23;
+    }
+    .switch:has([value="or"]:checked)::before { transform: translateX(calc(100% + 5px)); }
+}
+.decision::before {
+    content: ""; position: absolute; inset: 0; opacity: 0; z-index: -1;
+    background: radial-gradient(ellipse at 50% 35%, #35582b, #0b1713 72%);
+}
+.decision[data-active=true]::before { opacity: 1; }
+.rotor { position: relative; }
+.rotor::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--lime); opacity: 0; }
+.decision[data-active=true] .rotor { border-color: #c0f481ac; }
+.rotor svg { display: block; }
+.part-list button { border-radius: 0 9px 9px 0; }
+.part-list [aria-pressed=true] { background: linear-gradient(90deg,#c0f48110,transparent); }
+.anatomy [aria-pressed=true] { box-shadow: 0 0 0 4px #10211ec9, 0 0 0 5px #c0f481bb; }
+
+@media (max-width: 1100px) {
+    .flow { --gap: 24px; }
+}
+@media (max-width: 900px) {
+    :root { scroll-padding-top: 84px; }
+    nav { max-height: calc(100dvh - 69px); overflow-y: auto; overscroll-behavior: contain; }
+    nav a:not(.download)::after { right: auto; width: 32px; }
+    #menu span { position: relative; width: 22px; height: 20px; }
+    #menu span::before, #menu span::after, #menu[aria-expanded=true] span::after {
+        content: ""; position: absolute; background: var(--lime); height: 2px; border-radius: 1px;
+        width: 22px; left: 0; top: 6px;
+    }
+    #menu span::after { top: 13px; }
+    #menu[aria-expanded=true] span::before { transform: translateY(3px) rotate(45deg); }
+    #menu[aria-expanded=true] span::after { transform: translateY(3px) rotate(-45deg); }
+    html:not(.js) header { position: relative; }
+    html:not(.js) #menu { display: none; }
+    html:not(.js) nav { display: flex; position: static; flex-wrap: wrap; padding: 0; background: none; gap: 0 14px; max-height: none; }
+    html:not(.js) nav a { padding: 8px; margin: 0; }
+}
+@media (max-width: 740px) {
+    .flow { --gap: 20px; --center: 15px; padding: 25px 0; grid-auto-rows: 1fr; }
+    .flow article::before { display: none; }
+    .flow svg { background: #101b16; box-shadow: 0 0 0 5px #101b16; }
+    .circuit {
+        left: calc(var(--center) - 1px); top: calc((100% - var(--gap)*2 - 50px)/6 + 25px);
+        height: calc((100% + var(--gap) - 50px)*2/3); width: 2px;
+    }
+    .circuit i { background: linear-gradient(transparent 70%, #9bdb79 94%, #f1ffd4); }
+    .edition-trace { width: min(31%, 135px); top: 5px; }
+}
+@media (forced-colors: active) {
+    .sensor input[type=range][style] { appearance: auto; }
+    .switch input:checked + span { outline: 2px solid Highlight; }
+}
+
+/* Короткое появление без блокировки чтения и без таймеров при прокрутке. */
+@keyframes arrive {
+    from { opacity: .34; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes illuminate { from { opacity: .5; } to { opacity: 1; } }
+@keyframes transmit {
+    from { transform: translateX(-100%); opacity: 1; }
+    88% { opacity: 1; }
+    to { transform: translateX(0); opacity: 0; }
+}
+@keyframes transmit-down {
+    from { transform: translateY(-100%); opacity: 1; }
+    88% { opacity: 1; }
+    to { transform: translateY(0); opacity: 0; }
+}
+@keyframes receive {
+    35% { filter: drop-shadow(0 0 7px #b8ff7699); }
+}
+@keyframes revolve { to { transform: rotate(360deg); } }
+@keyframes ripple {
+    from { transform: scale(.9); opacity: .8; }
+    to { transform: scale(1.55); opacity: 0; }
+}
+@keyframes trace { to { stroke-dashoffset: -192; } }
+@keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes menu-in { from { opacity: .2; translate: 0 -8px; } }
+@keyframes enlarge { from { opacity: .4; scale: .975; } }
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: .2s; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+    @supports (animation-timeline: scroll()) {
+        header::after {
+            content: ""; position: absolute; inset: auto 0 -1px; height: 2px;
+            background: linear-gradient(90deg,#719f65,var(--lime)); transform-origin: left;
+            animation: read linear both; animation-timeline: scroll(root);
+        }
+    }
+    .hero-copy > *, .intro > * { animation: arrive .54s var(--ease) backwards; }
+    :is(.intro, .hero-copy) h1 { animation-delay: 60ms; }
+    :is(.intro, .hero-copy) .lead { animation-delay: 110ms; }
+    :is(.intro, .hero-copy) .actions { animation-delay: 155ms; }
+    .scene, main > figure.wrap { animation: illuminate .75s ease-out; }
+    .signal::before { animation: receive 1.2s ease-out; }
+    .flow.in-view .circuit i { animation: transmit 2s .15s linear; }
+    .flow.in-view article svg { animation: receive .85s var(--arrival) ease-in-out; }
+    .flow.in-view article:last-child svg {
+        animation: receive .85s var(--arrival) ease-in-out, revolve 1.45s var(--arrival) var(--ease);
+    }
+    .in-view:is(.editions,.columns) article, .split > .in-view, .chooser.in-view {
+        animation: arrive .5s var(--ease) backwards;
+    }
+    .in-view:is(.editions,.columns) article:nth-child(2), .split > .in-view:nth-child(2) { animation-delay: 70ms; }
+    .columns.in-view article:nth-child(3) { animation-delay: 140ms; }
+    .editions.in-view .trace-light { animation: trace 1.4s .15s ease-out; }
+    .editions.in-view .aeon .trace-light { animation-delay: .4s; }
+    .edition-trace, .decision::before { transition: opacity .4s; }
+    .editions article, #catalog a, .button, .viewer button, .download {
+        transition: transform .28s var(--ease), color .22s, border-color .22s, background-color .22s, box-shadow .28s;
+    }
+    .switch::before, .button span, .download span, #catalog a::after, summary::after, nav a::after,
+    #menu span::before, #menu span::after { transition: transform .29s var(--ease); }
+    .preview img, .magnify img { transition: transform .45s var(--ease), box-shadow .4s; }
+    .part-list button { transition: padding .3s var(--ease), color .22s, box-shadow .22s; }
+    .sensor p, .sensor output, .rotor svg, .decision .label, .switch span { transition: color .28s; }
+    .sensor input, .library input, select, .rotor { transition: opacity .25s, border-color .25s, box-shadow .25s; }
+    .decision[data-active=true] .rotor::before { animation: ripple 1.3s ease-out; }
+    #catalog a:not([hidden]) { animation: illuminate .24s ease-out; }
+    .anatomy [aria-pressed=true] { animation: receive .75s ease-out; }
+    .button:active, .viewer button:active, .download:active { transform: scale(.97); }
+    dialog[open] { animation: enlarge .25s var(--ease); }
+    dialog[open]::backdrop { animation: illuminate .24s ease-out; }
+    nav.open { animation: menu-in .24s var(--ease); }
+    @supports (interpolate-size: allow-keywords) {
+        details { interpolate-size: allow-keywords; }
+        details::details-content {
+            block-size: 0; overflow: clip; opacity: 0;
+            transition: block-size .28s var(--ease), opacity .22s, content-visibility .28s allow-discrete;
+        }
+        details[open]::details-content { block-size: auto; opacity: 1; }
+    }
+}
+.luxury-stage[data-paused=true] .stage-halo::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    .luxury-stage .stage-halo::after { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 740px) {
+    .flow.in-view .circuit i { animation-name: transmit-down; }
+}
+@media (hover: hover) and (pointer: fine) {
+    .editions article:hover { border-color: color-mix(in srgb, var(--lime) 54%, transparent); }
+    .editions article:hover .edition-trace { opacity: .68; }
+    .viewer button:hover { background: #172d1f; }
+    summary:hover, .part-list button:hover, .reset:hover { color: var(--lime); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .button:hover:not(:active), .editions article:hover, #catalog a:hover { transform: translateY(-3px); }
+    .primary:hover { box-shadow: 0 8px 30px #bcf78224; }
+    .button:hover span, #catalog a:hover::after { transform: translate(2px,-2px); }
+    .download:hover span { transform: translateY(3px); }
+    .preview:hover img + img { transform: translateY(-6px); }
+    .magnify:hover img { transform: scale(1.012); box-shadow: 0 10px 28px #0004; }
+}

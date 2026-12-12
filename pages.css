@@ -45,16 +45,12 @@ input:disabled { cursor: default; opacity: .4; }
     text-align: center;
     background: radial-gradient(ellipse at 50% 35%, #233b32, #0b1713 72%);
 }
-.decision[data-active="true"] { --accent: var(--lime); background: radial-gradient(ellipse at 50% 35%, #32522c, #0b1713 72%); }
+.decision[data-active="true"] { --accent: var(--lime); }
 .decision h3 { max-width: 370px; margin: auto; font-size: clamp(1.7rem,2.6vw,2.6rem); }
 .decision .label { color: var(--accent); }
 #reason { max-width: 370px; margin: 18px auto 0; }
 .rotor { width: clamp(130px,13vw,190px); margin: 25px 0 54px; display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #ffffff33; border-radius: 50%; box-shadow: 0 0 0 14px #b6eeb407,0 0 0 15px #b6eeb414,0 0 0 31px #b6eeb409; }
 .rotor svg { width: 68%; color: var(--accent); stroke-width: 1; fill: #aef2801c; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: no-preference) {
-    [data-active="true"] .rotor svg { animation: spin 3.2s linear infinite; }
-}
 .chooser > div + div { border-left: 1px solid var(--line); }
 .chooser label { font-weight: 600; display: block; }
 .chooser p:not(.label) { margin-top: 14px; }
