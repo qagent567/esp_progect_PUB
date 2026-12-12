@@ -2,16 +2,23 @@
 <html lang="en" data-page="downloads">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Firmware and tests · AgriSwarm</title>
     <meta name="description" content="Check availability for your board, choose a profile and explore Classic and AEON test results.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Firmware and tests · AgriSwarm">
+    <meta property="og:description" content="Check availability for your board, choose a profile and explore Classic and AEON test results.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/downloads-en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="ru" href="downloads.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -20,17 +27,17 @@
         <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
         <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
-            <details id="more"><summary>More</summary><div><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a></div></details>
+            <details id="more"><summary>More</summary><div><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
             <a class="download" href="downloads-en.html" aria-current="page">Firmware ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="downloads.html">RU</a></div>
+        <div class="prefs"><button id="find" title="Search the site · Ctrl K" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="downloads.html">RU</a></div>
     </div>
     </header>
     <main id="main">
         <section class="wrap intro">
             <p class="label">Releases · 12 December 2026</p>
             <h1>Firmware <em>AgriSwarm</em></h1>
-            <p class="lead">The v4.0.6.0 package is in development. GitHub Releases currently lists three documentation releases. Archived images are listed separately below.</p>
+            <p class="lead">Classic v4.1.0-rc.1 passed software checks. Hardware validation is ongoing. GitHub Releases lists three documentation releases. Archived images are available below.</p>
             <div class="actions">
                 <a class="button primary" href="https://github.com/qagent567/esp_progect_PUB/releases">Check releases <span>↗</span></a>
                 <a class="button ghost" href="https://github.com/qagent567/esp_progect_PUB/blob/main/CHANGELOG.md">What's new ↗</a>
@@ -53,12 +60,12 @@
             </div>
         </section>
         <section id="archive" class="wrap section">
-<p class="label">Snapshot · 12 December 2026</p><h2>Versions and <em>archive</em></h2>
+<p class="label">Snapshot · 12 December 2026</p><h2 id="topic-2">Versions and <em>archive</em></h2>
 <div class="panel release-filter"><label>Board<select id="board"><option value="wemos">Wemos D1 mini32 · ESP32</option><option>ESP32-S3</option><option>ESP32-C3</option><option>Other board</option></select></label><p id="compat" role="status"></p></div>
 <div class="pills filter"><button data-filter="all" aria-pressed="true">All</button><button data-filter="stable">Stable</button><button data-filter="trial">Testing</button><button data-filter="experimental">Experimental</button><button data-filter="legacy">Archive</button></div>
 <p class="panel" id="empty-release" hidden>There is no verified stable install package yet. Classic is being refined.</p>
 <div class="evidence">
-<article data-kind="trial"><small>Stabilisation</small><h3>Classic v4.0.6.0</h3><p>USB and HTTP API profiles. Development and testing continue. No new install images have been released.</p><a href="labs-en.html">View results →</a></article>
+<article data-kind="trial"><small>Stabilisation</small><h3>Classic v4.1.0-rc.1</h3><p>Foundation · Release candidate. Testing continues on USB and HTTP API profiles. No new install images have been released.</p><a href="labs-en.html">View results →</a></article>
 <article data-kind="experimental"><small>Experimental</small><h3>AEON</h3><p>Compilation verified. The hardware platform is under review. No install package is available.</p><a href="aeon-en.html">Explore →</a></article>
 <article data-kind="legacy" class="archive"><small>Historical ESP32 files</small><h3>v4.0.4 · One image across two branches</h3>
 <p>The v4.0.4 and v4.0.5 branches share the same firmware.bin marked v4.0.4. Board compatibility and stability of this archive are unverified. For a new installation wait for a package with instructions and tested recovery.</p>
@@ -74,7 +81,7 @@
 <div class="pills"><a href="https://github.com/qagent567/esp_progect_PUB/releases/tag/v1.3-docx">v1.3-docx ↗</a><a href="https://github.com/qagent567/esp_progect_PUB/releases/tag/v1.1-docs">v1.1-docs ↗</a><a href="https://github.com/qagent567/esp_progect_PUB/releases/tag/Docx_update">Docx_update ↗</a></div><p>All three releases cover documentation and have no firmware attachments.</p></details>
 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/firmware.md">Installation checklist (RU) ↗</a></section>
 <section class="wrap section">
-            <h2>Before installing</h2>
+            <h2 id="topic-3">Before installing</h2>
             <div class="columns">
                 <article><h3>Board</h3><p>Match the exact board and flash capacity. ESP32, S3 and C3 require compatible images.</p></article>
                 <article><h3>Files</h3><p>Verify the files, SHA-256 digests and flash addresses against instructions for a single release.</p></article>
@@ -84,18 +91,18 @@
         </section>
         <section class="wrap section split" id="tests">
             <div>
-                <p class="label">ESP32 test · 11 December</p>
-                <h2>Why SD starts later</h2>
-                <p>Mounting the card reduced the largest contiguous memory block. The board now gives clients time to connect first.</p>
-                <p>The test covered writing, reading and listing files. Reconnecting Android with SD active remains to be tested.</p>
+                <p class="label">ESP32 tests · 11–12 December</p>
+                <h2 id="topic-4">Why the network profile uses manual SD mounting</h2>
+                <p>Mounting the SD card reduced the largest contiguous free memory block. On the bench, the tablet could not reconnect to Wi-Fi while the card was active.</p>
+                <p>The December network profiles for Classic and AEON use manual SD mounting. Classic USB keeps automatic mounting. Remounting without a reboot remains unreliable.</p>
             </div>
             <a class="magnify" href="assets/sd-study-en.svg"><img class="chart" src="assets/sd-study-en.svg" alt="Largest block before SD 11,764 bytes, mounted 3,956 bytes, unmounted 14,324 bytes"></a>
         </section>
         <section class="wrap section">
             <p class="label">Software checks · 10–12 December</p>
-            <h2>What has been checked</h2>
+            <h2 id="topic-5">What has been checked</h2>
             <div class="columns">
-                <article><h3><em>652 / 652</em></h3><p>Firmware tests on a computer</p></article>
+                <article><h3><em>705 / 705</em></h3><p>Firmware tests on a computer</p></article>
                 <article><h3><em>54 / 54</em></h3><p>Rules with simulated time and sensors</p></article>
                 <article><h3><em>8 / 8</em></h3><p>Android rule handling on the JVM</p></article>
             </div>
@@ -105,7 +112,7 @@
     </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html" aria-current="page">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html" aria-current="page">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a></div>
     <a class="qr-link magnify" href="assets/qr-downloads-en.svg"><img src="assets/qr-downloads-en.svg" width="104" height="104" loading="lazy" alt="QR · Firmware"><span>Open on phone</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>

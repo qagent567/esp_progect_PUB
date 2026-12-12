@@ -2,16 +2,23 @@
 <html lang="ru" data-page="interfaces">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Управление с ПК и Android · AgriSwarm</title>
     <meta name="description" content="Как настроить плату через USB, подключиться с телефона и проверить перенос карты между клиентами.">
     <meta name="theme-color" content="#0a1210">
-    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/desktop-overview.png">
+    <meta property="og:title" content="Управление с ПК и Android · AgriSwarm">
+    <meta property="og:description" content="Как настроить плату через USB, подключиться с телефона и проверить перенос карты между клиентами.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/interfaces.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="interfaces-en.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script><script defer src="scene.js"></script><script defer src="greenhouse.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,10 +27,10 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>Приложения</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html" aria-current="page">Приложения</a></div></details>
+            <details id="more"><summary>Приложения</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html" aria-current="page">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
             <a class="download" href="downloads.html">Прошивка ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="interfaces-en.html">EN</a></div>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="interfaces-en.html">EN</a></div>
     </div>
     </header>
     <main id="main">
@@ -32,10 +39,49 @@
             <h1>Установка <em>на экране</em></h1>
             <p class="lead">На компьютере удобно собрать схему, на телефоне — проверить показания возле грядки. Откройте любой снимок, чтобы рассмотреть детали.</p>
         </section>
-        <section class="wrap split">
+        <div class="wrap app-preview"><section id="demo" class="simulator" aria-label="Модель теплицы">
+<div class="sim-head"><div><span class="label">Модель</span> <strong id="clock">08:00</strong></div>
+<div class="sim-actions"><button id="play">▶ Старт</button>
+<select id="speed" aria-label="Скорость времени"><option value="1">1×</option><option value="10">10×</option><option value="100">100×</option><option value="1200" selected>1 200×</option><option value="3600">3 600×</option></select>
+<button id="exhibit">⛶ Показ</button></div></div>
+<div class="view-bar">
+<div class="pills"><button data-view="field">Теплица</button><button data-view="phone">Смартфон</button><button data-view="desktop">ПК</button></div>
+<select id="zone" aria-label="Активная зона"><option value="0">Зона 1 · Рассада</option><option value="1">Зона 2 · Зелень</option></select></div>
+<div id="mission" class="mission-strip" tabindex="-1" hidden><span id="target" role="status"></span><div id="repair" hidden><select id="fault-source" aria-label="Датчик"><option value="air">Воздух</option><option value="soil">Почва</option></select><button id="replace-sensor">Заменить датчик</button></div><button id="finish-task">Завершить</button></div>
+<p id="demo-note" class="growth-note"></p>
+<div class="sim-grid"><div class="landscape"><div id="drawing"></div>
+<div id="readings"><div>Воздух<strong id="air">—</strong></div><div>Влажность<strong id="rh">—</strong></div><div>Почва<strong id="soil">—</strong></div></div>
+<div class="outputs"><span id="cool">Вентиляция</span><span id="pump">Полив</span><span id="grow">Свет</span></div>
+</div>
+<aside class="setup"><label for="scenario">Сценарий</label><select id="scenario">
+<option value="day">Обычный день</option><option value="heat">Жаркий полдень</option><option value="night">Прохладная ночь</option><option value="dry">Сухая почва</option><option value="offline">Без интернета</option><option value="fault">Отказ датчика почвы</option><option value="power">Отключение питания</option></select>
+<p id="story" role="status"></p>
+<button class="link" id="restore-power" hidden>Вернуть питание ↺</button>
+<label for="vent">Вентиляция выше <output id="vent-val">28 °C</output></label><input type="range" id="vent" min="20" max="36" value="28">
+<label for="water">Полив ниже <output id="water-val">35%</output></label><input type="range" id="water" min="20" max="65" value="35">
+<label for="growth">Рост растений <output id="growth-val">—</output></label>
+<input id="growth" type="range" min="1" max="5" value="5" aria-describedby="growth-note">
+<button id="demo-reset" class="reset">Сбросить опыт ↺</button>
+</aside><aside class="remote" hidden>
+<div class="mock-device"><div class="display-bar">Agri<span>Swarm</span><small id="remote-zone"></small></div>
+<p class="label">Демонстрация · Без платы</p>
+<div class="remote-stats"><div>Воздух<strong id="remote-air"></strong></div><div>Почва<strong id="remote-soil"></strong></div></div>
+<div class="remote-map"><button data-pick="0">Зона 1</button><button data-pick="1">Зона 2</button></div>
+<label for="remote-rule">Вентиляция выше <output id="remote-val"></output></label><input id="remote-rule" type="range" min="20" max="36">
+<label for="remote-water">Полив ниже <output id="remote-water-val"></output></label><input id="remote-water" type="range" min="20" max="65">
+<div class="device-row"><button data-force="fan">Вентиляция</button><button data-force="pump">Полив</button><button data-force="lamp">Свет</button></div>
+<p class="note" id="manual-state" role="status"></p>
+<button class="reset" id="automatic">Вернуть автоматику ↺</button>
+</div></aside>
+</div>
+<div class="time-bar"><label for="time">Время суток</label><input type="range" id="time" min="0" max="1439" value="480"><span>24 h</span></div>
+<div class="trend"><div class="legend"><span>Температура, °C</span><span>Влажность почвы, %</span><small>Последние 3 часа модели</small></div>
+<svg viewbox="0 0 720 88" role="img" aria-label="История двух показаний" preserveaspectratio="none"><path d="M0 22H720M0 44H720M0 66H720" stroke="currentColor" opacity=".15"></path><path id="temp-line" stroke="#ce963e"></path><path id="soil-line" stroke="#43b7ae"></path></svg></div>
+<p id="growth-note" class="growth-note">Стадию роста выбираете вы. Она показана для сравнения и не зависит от времени суток.</p></section>
+</div><section class="wrap split">
             <div>
                 <p class="label">Android · Деморежим</p>
-                <h2>От обзора к карте зоны</h2>
+                <h2 id="topic-1">От обзора к карте зоны</h2>
                 <p>На главном экране видны показания и состояние платы. Карта помогает найти нужный датчик. Значения на этих снимках учебные.</p>
                 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8/android-first-steps.md">Пошаговый гид со снимками →</a>
             </div>
@@ -48,7 +94,7 @@
             <a class="magnify" href="assets/desktop-overview.png"><img class="photo" src="assets/desktop-overview.png" alt="Обзор на ПК. В момент снимка нет соседних узлов"></a>
             <div>
                 <p class="label">Приложение для ПК</p>
-                <h2>Настройки под рукой</h2>
+                <h2 id="topic-2">Настройки под рукой</h2>
                 <p>Подключитесь к выбранной ESP32, прочитайте её конфигурацию и сохраните локальную копию. После каждой записи заново прочитайте данные с платы и сравните результат.</p>
                 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/interfaces.md">Как перенести карту на телефон →</a>
             </div>
@@ -56,7 +102,7 @@
         <section class="wrap section split">
             <div>
                 <p class="label">Совместимость</p>
-                <h2>Как подключиться</h2>
+                <h2 id="topic-3">Как подключиться</h2>
                 <p>Базовая Classic поддерживает USB. Для Android по Wi-Fi выберите сборку с HTTP API. При открытии адреса платы в браузере возможен ответ 410. Встроенная страница в декабрьской версии отключена.</p>
                 <a class="link" href="downloads.html">Выбор сборки →</a>
             </div>
@@ -64,14 +110,14 @@
         </section>
         <section class="wrap section">
             <p class="label">Дисплей LCD 20 × 4</p>
-            <h2>Посмотреть показания у растений</h2>
+            <h2 id="topic-4">Посмотреть показания у растений</h2>
             <p>На небольшом символьном экране можно разместить важные для зоны показатели. При настройке проверьте содержимое всех четырёх строк на самом дисплее.</p>
             <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/display.md">Руководство по LCD →</a>
         </section>
     </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html" aria-current="page">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html" aria-current="page">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
     <a class="qr-link magnify" href="assets/qr-interfaces.svg"><img src="assets/qr-interfaces.svg" width="104" height="104" loading="lazy" alt="QR · Приложения"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>

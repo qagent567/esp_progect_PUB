@@ -16,6 +16,7 @@ document.addEventListener('focusin', event => {
 });
 $('#language').addEventListener('click', event => {
     event.currentTarget.hash = location.hash;
+    event.currentTarget.search = location.search;
 });
 function drawTheme() {
     applyTheme();
@@ -83,7 +84,7 @@ for (const button of all('.filter button')) {
         if ($('#empty-release')) $('#empty-release').hidden = filter !== 'stable';
     };
 }
-if ($('#board')) {
+if ($('select#board')) {
     const compatibility = () => {
         $('#compat').textContent = $('#board').value !== 'wemos'
             ? tr('Для этой платы проверенного образа нет. Не используйте образ Wemos.','No verified image for this board. Do not use a Wemos image.')
@@ -190,10 +191,13 @@ if ($('#stack')) {
     selectLayer(0);
 }
 if ($('#farm')) {
+    const rescue=new URLSearchParams(location.search).get('rescue')==='1';
+    $('#rescue').hidden=!rescue;
     const names = tr(['Центр','Парник 1','Парник 2','Грядка','Бочка','Насосная','Сад','Рассада'],['Hub','House 1','House 2','Bed','Tank','Pump','Garden','Nursery']);
     const coords = [[50,49],[19,24],[81,24],[50,10],[23,69],[23,90],[80,70],[79,90]];
     const links = [[0,1],[0,2],[1,3],[2,3],[0,4],[4,5],[0,6],[6,7],[7,2]];
     const off = new Set();
+    if(rescue)off.add(4);
     let count = 6;
     const buttons = coords.map(([x,y],i) => {
         const b = document.createElement('button');
@@ -202,11 +206,16 @@ if ($('#farm')) {
         b.onclick = () => {
             if (off.has(i)) off.delete(i); else off.add(i);
             drawNetwork();
+            if (rescue && off.size===0) {
+                workshop.earn(5);
+                $('#rescue-goal').textContent=tr('✓ Связь восстановлена. Значок получен.','✓ Network restored. Badge earned.');
+            }
         };
         $('#farm').append(b);
         return b;
     });
     function drawNetwork() {
+        $('#mesh-clear').disabled=rescue;
         const edges = links.filter(([a,b]) => a<count && b<count);
         const reached = new Set(off.has(0) ? [] : [0]);
         for (const key of reached) for (const [a,b] of edges) {
@@ -227,10 +236,21 @@ if ($('#farm')) {
             if (!b.hidden && !reached.has(i)) lost.push(names[i]);
         });
         $('#reachable').textContent = reached.size + ' / ' + count;
+        const snapshots = () => {
+            const zones=[0,1].map(i=>{
+                const state=workshop.zone(i);
+                const value=reached.has(i+1)&&state.scene!=='power'?state.temp.toFixed(1)+' °C':'—';
+                return names[i+1]+' · '+value;
+            });
+            $('#node-readings').textContent=tr('Последние данные модели. ','Last simulated readings. ')+zones.join(' / ');
+        };
+        snapshots();
         $('#mesh-status').textContent = lost.length ? tr('Без связи — ','Out of reach — ') + lost.join(', ') : tr('Все узлы связаны с центром.','All nodes can reach the hub.');
         $('#add-node').disabled = count===8;
         $('#remove-node').disabled = count===6;
     }
+    window.addEventListener('pageshow',drawNetwork);
+    window.addEventListener('storage',e=>{if(e.key?.startsWith('agrivisit:zone'))drawNetwork();});
     $('#add-node').onclick = () => { count++; drawNetwork(); };
     $('#remove-node').onclick = () => { off.delete(--count); drawNetwork(); };
     $('#mesh-clear').onclick = () => { count=6; off.clear(); drawNetwork(); };
@@ -246,6 +266,7 @@ if ($('#kit')) {
         const outputs = [];
         if (enabled('climate') || enabled('fan')) inputs.push(tr('DHT · температура и влажность','DHT · temperature and humidity'));
         if (enabled('soil') || enabled('water')) inputs.push(tr('Аналоговый датчик влажности почвы','Analogue soil moisture sensor'));
+        if (enabled('level')) inputs.push(tr('Контактный датчик уровня воды','Water level switch'));
         if (enabled('water')) outputs.push(tr('Канал полива с внешним управлением','Irrigation channel with external driver'));
         if (enabled('fan')) outputs.push(tr('Вентилятор с внешним управлением','Fan with external driver'));
         if (enabled('light')) outputs.push(tr('Канал управления светом','Lighting control channel'));
@@ -260,7 +281,7 @@ if ($('#kit')) {
         if (enabled('fan') && !enabled('climate') || enabled('water') && !enabled('soil')) {
             lines.push(tr('Учтены датчики, необходимые выбранной автоматике.','Includes the sensors needed by your automation.'));
         }
-        if ($('#space').selectedIndex===1) lines.push(tr('Для улицы проверьте защиту от воды и допустимую температуру.','Check weather protection and operating temperature.'));
+        if ([1,4,5].includes($('#space').selectedIndex)) lines.push(tr('Для улицы проверьте защиту от воды и допустимую температуру.','Check weather protection and operating temperature.'));
         const profile = enabled('phone') ? 'Classic · HTTP API' : 'Classic · USB';
         const title = document.createElement('h2');
         title.textContent = profile;
@@ -273,6 +294,18 @@ if ($('#kit')) {
         $('#estimate').replaceChildren(title,list);
     }
     kit.oninput = estimate;
+    const preset = new URLSearchParams(location.search).get('place');
+    const places = {
+        glass:[0,'climate soil fan water'], bed:[1,'soil water'], home:[3,'climate light'],
+        tank:[4,'level'], fruit:[5,'soil water'], coop:[6,'climate light fan'], pots:[7,'soil light']
+    };
+    if (Object.hasOwn(places,preset)) {
+        const [idx,fields]=places[preset];
+        $('#space').selectedIndex=idx;
+        for (const input of kit.querySelectorAll('input[type=checkbox]')) {
+            input.checked=fields.split(' ').includes(input.name);
+        }
+    }
     kit.onreset = () => requestAnimationFrame(estimate);
     $('#paper').onclick = () => window.print();
     $('#print-plan').onclick = () => {

@@ -2,16 +2,23 @@
 <html lang="ru" data-page="index">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Теплица по вашим правилам · AgriSwarm</title>
     <meta name="description" content="Датчики и локальная автоматика на ESP32. Настройте учебное правило, сравните Classic и AEON и проверьте доступность прошивки.">
     <meta name="theme-color" content="#0a1210">
-    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/module-exploded-concept.png">
+    <meta property="og:title" content="Теплица по вашим правилам · AgriSwarm">
+    <meta property="og:description" content="Датчики и локальная автоматика на ESP32. Настройте учебное правило, сравните Classic и AEON и проверьте доступность прошивки.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="index-en.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,10 +27,10 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html" aria-current="page">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>Ещё</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <details id="more"><summary>Ещё</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
             <a class="download" href="downloads.html">Прошивка ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="index-en.html">EN</a></div>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="index-en.html">EN</a></div>
     </div>
     </header>
     <main id="main">
@@ -36,7 +43,14 @@
                     <p class="label signal">Локальная автоматика на ESP32</p>
                     <h1 id="hero-title">Теплица по<br>вашим <em>правилам</em></h1>
                     <p class="lead">Задайте условия для полива, света и вентиляции. Плата следит за датчиками и выполняет локальные правила даже без интернета.</p>
-                    <div class="actions">
+                    <div class="frond" aria-hidden="true">
+<svg viewbox="0 0 270 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 37 Q4 9 44 5 Q43 38 9 36 M1 42 L33 13 M12 32 V20 M20 25 V15 M18 27 L32 27"></path>
+<path d="M32 27 H52 L62 17 H105 L117 29 H163 L171 21 H240 M35 34 H92 L99 41 H127 M47 11 H58 L65 4 H84"></path>
+<g fill="currentColor" stroke="none"><circle cx="84" cy="4" r="3"></circle><circle cx="127" cy="41" r="3"></circle><circle cx="240" cy="21" r="3"></circle></g>
+<path class="frond-signal" d="M1 42 L18 27 H52 L62 17 H105 L117 29 H163 L171 21 H240"></path>
+</svg></div>
+<div class="actions"><a class="button tour-start" href="tour.html#player"><span aria-hidden="true">▷</span>Знакомство за 60 секунд</a>
                         <a class="button primary" href="system.html#lab">Попробовать правило <span>↗</span></a>
                         <a class="button ghost" href="#editions">Сравнить редакции</a>
                     </div>
@@ -51,25 +65,25 @@
         <section class="how" id="principle" aria-label="От измерения к действию">
             <div class="wrap flow">
                 <div class="circuit" aria-hidden="true"><i></i></div>
-                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6a3 3 0 0 1 6 0v12a6 6 0 1 1-6 0ZM12 13v9M20 7h5m-5 5h3m-3 5h5"></path><circle cx="12" cy="23" r="1.6"></circle></svg><div><h2>Датчики</h2><p>Измеряют температуру и влажность</p></div></article>
-                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4"></rect><path d="M11 1v5m5-5v5m5-5v5M11 26v5m5-5v5m5-5v5M1 11h5m-5 5h5m-5 5h5m20-10h5m-5 5h5m-5 5h5"></path><rect x="12" y="12" width="8" height="8" rx="1"></rect></svg><div><h2>Контроллер ESP32</h2><p>Проверяет до четырёх условий</p></div></article>
-                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3"></circle><path d="M16 13C13-1 31 0 27 9c-1 3-6 2-9 5M19 16C33 13 32 31 23 27c-3-1-2-6-5-9M16 19C19 33 1 32 5 23c1-3 6-2 9-5M13 16C-1 19 0 1 9 5c3 1 2 6 5 9"></path></svg><div><h2>Оборудование</h2><p>Получает команду с платы</p></div></article>
+                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6a3 3 0 0 1 6 0v12a6 6 0 1 1-6 0ZM12 13v9M20 7h5m-5 5h3m-3 5h5"></path><circle cx="12" cy="23" r="1.6"></circle></svg><div><h2 id="topic-1">Датчики</h2><p>Измеряют температуру и влажность</p></div></article>
+                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4"></rect><path d="M11 1v5m5-5v5m5-5v5M11 26v5m5-5v5m5-5v5M1 11h5m-5 5h5m-5 5h5m20-10h5m-5 5h5m-5 5h5"></path><rect x="12" y="12" width="8" height="8" rx="1"></rect></svg><div><h2 id="topic-2">Контроллер ESP32</h2><p>Проверяет до четырёх условий</p></div></article>
+                <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3"></circle><path d="M16 13C13-1 31 0 27 9c-1 3-6 2-9 5M19 16C33 13 32 31 23 27c-3-1-2-6-5-9M16 19C19 33 1 32 5 23c1-3 6-2 9-5M13 16C-1 19 0 1 9 5c3 1 2 6 5 9"></path></svg><div><h2 id="topic-3">Оборудование</h2><p>Получает команду с платы</p></div></article>
             </div>
         </section>
         <section class="wrap section" id="explore">
     <p class="label">Интерактивная площадка</p>
-    <h2>От одной грядки до <em>целой теплицы</em></h2>
+    <h2 id="topic-4">От одной грядки до <em>целой теплицы</em></h2>
     <div class="hub">
         <a href="greenhouse.html" class="day-card"><span class="label">01 / Демонстрация</span><strong>Сутки в теплице ↗</strong>
         <span>Ускорьте время, устройте жару и посмотрите, как меняются показания.</span><i aria-hidden="true"></i></a>
-        <a href="builder.html"><span class="label">02 / Конструктор</span><strong>Собрать комплект ↗</strong><span>Датчики, входы и выходы, памятка в PDF.</span></a>
+        <a href="estate.html"><span class="label">02 / Интерактивная карта</span><strong>Что автоматизировать? ↗</strong><span>Выберите объект на участке и соберите комплект.</span></a>
         <a href="network.html"><span class="label">03 / Mesh</span><strong>Связать участки ↗</strong><span>Проверьте, что произойдёт при потере связи.</span></a>
     </div>
-    <div class="actions"><a class="link" href="labs.html">AgriSwarm Labs →</a><a class="link" href="history.html">История разработки →</a><a class="link" href="system.html#architecture">Схема системы →</a></div>
+    <div class="actions"><a class="link" href="#editions">Сравнить редакции →</a><a class="link" href="builder.html">Собрать комплект →</a><a class="link" href="greenhouse.html#challenges">Шесть заданий →</a><a class="link" href="labs.html">AgriSwarm Labs →</a><a class="link" href="history.html">История разработки →</a><a class="link" href="system.html#architecture">Схема системы →</a></div>
 </section>
 <section id="editions" class="wrap section">
             <p class="label">Редакции AgriSwarm</p>
-            <h2>Одна платформа, два направления</h2>
+            <h2 id="topic-5">Одна платформа, два направления</h2>
             <div class="editions">
                 <article>
                     <p class="label">Основная прошивка</p>
@@ -102,7 +116,7 @@
         <section class="wrap section split" id="demonstration">
             <div>
                 <p class="label">Учебная теплица</p>
-                <h2>В парнике жарко. Включать вентиляцию?</h2>
+                <h2 id="topic-6">В парнике жарко. Включать вентиляцию?</h2>
                 <p>При 31 °C первое условие выполнено. Но влажность всего 56 %. Сравните связки «И» и «ИЛИ» и посмотрите, как изменится решение, если один датчик перестанет отвечать.</p>
                 <a class="button primary" href="system.html#lab">Открыть модель <span>↗</span></a>
             </div>
@@ -112,7 +126,7 @@
             <a href="prototype.html"><img class="photo" src="assets/modules-concept.webp" alt="Иллюстрация двух мини-парников" loading="lazy"></a>
             <div>
                 <p class="label">Концепт стенда</p>
-                <h2>У каждой зоны свои условия</h2>
+                <h2 id="topic-7">У каждой зоны свои условия</h2>
                 <p>Один мини-парник можно отвести под рассаду, второй — под зелень. У каждого своя плата и свои пороги. Совместную работу двух узлов предстоит проверить на стенде.</p>
                 <a class="link" href="prototype.html">Разобрать модуль по частям →</a>
             </div>
@@ -120,7 +134,7 @@
         <section class="wrap section split" id="interfaces">
             <div>
                 <p class="label">Управление</p>
-                <h2>От экрана к грядке</h2>
+                <h2 id="topic-8">От экрана к грядке</h2>
                 <p>Настройте устройства на ПК, посмотрите показания с телефона или выведите их на дисплей рядом с растениями. После настройки локальное правило выполняет сама ESP32.</p>
                 <a class="link" href="interfaces.html">Посмотреть интерфейсы →</a>
             </div>
@@ -128,16 +142,16 @@
         </section>
         <section id="development" class="wrap section">
             <p class="label">Декабрь 2026 · Инженерный прототип</p>
-            <h2>Что проверили на стенде</h2>
+            <h2 id="topic-9">Что проверили на стенде</h2>
             <div class="columns">
-                <article><h3>Подключение</h3><p>В трёх сериях прошли 30 повторных подключений Wi-Fi. Следующий опыт — с активной картой SD.</p></article>
+                <article><h3>Подключение</h3><p>В новом опыте планшет подключился повторно три раза из трёх при отключённом автозапуске SD.</p></article>
                 <article><h3>Журналы на SD</h3><p>На ESP32 записали и прочитали файл. По диагностике можно узнать, сколько записей пропущено.</p></article>
                 <article><h3>Восстановление</h3><p>Проверили создание и чтение резервной копии настроек. Обрыв питания во время записи ещё предстоит испытать.</p></article>
             </div>
             <a class="link" href="downloads.html#tests">Результаты и границы испытаний →</a>
         </section>
         <section id="faq" class="wrap section split start">
-            <div><p class="label">Вопросы и ответы</p><h2>Перед первым запуском</h2></div>
+            <div><p class="label">Вопросы и ответы</p><h2 id="topic-10">Перед первым запуском</h2></div>
             <div>
                 <details><summary>Что можно попробовать без ESP32?</summary><p>Откройте <a href="system.html#lab">модель датчиков</a> или пройдите <a href="https://github.com/qagent567/esp_progect_PUB/tree/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8">демо Android по снимкам</a>. Модель работает прямо в браузере.</p></details>
                 <details><summary>Нужно ли уметь программировать?</summary><p>Пороги и действия задаются в интерфейсе готовой сборки. Начните с <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">инструкции для одного узла</a>.</p></details>
@@ -149,7 +163,7 @@
     </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html" aria-current="page">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <div class="directory-links"><a href="index.html" aria-current="page">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
     <a class="qr-link magnify" href="assets/qr-index.svg"><img src="assets/qr-index.svg" width="104" height="104" loading="lazy" alt="QR · Обзор"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>

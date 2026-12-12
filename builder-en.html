@@ -2,16 +2,23 @@
 <html lang="en" data-page="builder">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Planner · AgriSwarm</title>
     <meta name="description" content="Pick tasks for one zone. Get an estimate of signal lines and a compatibility checklist.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Planner · AgriSwarm">
+    <meta property="og:description" content="Pick tasks for one zone. Get an estimate of signal lines and a compatibility checklist.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/builder-en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="ru" href="builder.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -20,18 +27,19 @@
         <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
         <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
-            <details id="more"><summary>Planner</summary><div><a href="network-en.html">Network</a><a href="builder-en.html" aria-current="page">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a></div></details>
+            <details id="more"><summary>Planner</summary><div><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="builder-en.html" aria-current="page">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
             <a class="download" href="downloads-en.html">Firmware ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="builder.html">RU</a></div>
+        <div class="prefs"><button id="find" title="Search the site · Ctrl K" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="builder.html">RU</a></div>
     </div>
     </header>
     <main class="wrap" id="main"><section class="intro"><p class="label">Planner · Initial estimate</p><h1>Plan <em>your setup</em></h1><p class="lead">Pick tasks for one zone. Get an estimate of signal lines and a compatibility checklist.</p></section>
-<section class="two-pane planner"><form class="panel" id="kit"><h2>What do you need?</h2>
-<label>Location<select id="space"><option>Greenhouse</option><option>Outdoor bed</option><option>Teaching bench</option></select></label>
+<section class="two-pane planner"><form class="panel" id="kit"><h2 id="topic-1">What do you need?</h2>
+<label>Location<select id="space"><option>Greenhouse</option><option>Outdoor bed</option><option>Teaching bench</option><option>House</option><option>Tank</option><option>Orchard</option><option>Coop</option><option>Houseplants</option></select></label>
 <label>Identical zones<select id="zones"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
 <label><input type="checkbox" name="climate" checked> Air temperature and humidity</label>
 <label><input type="checkbox" name="soil" checked> Soil moisture</label>
+<label><input type="checkbox" name="level"> Water level switch</label>
 <label><input type="checkbox" name="water"> Automatic watering</label>
 <label><input type="checkbox" name="fan" checked> Temperature-controlled fan</label>
 <label><input type="checkbox" name="light"> Timed lighting</label>
@@ -41,12 +49,12 @@
 <p class="note">Before buying, check board, pins, sensor ranges and power. This estimate does not assign GPIOs or validate wiring.</p>
 <div class="actions"><button class="button primary" id="print-plan">Save PDF ↓</button><button class="button ghost" id="paper">Print</button></div>
 <a class="link" href="downloads-en.html">Check profile →</a><br><a href="guide-en.html#quick" class="link">Prepare the bench →</a></aside></section>
-<section class="section"><h2>Before you build</h2><p>Use an indicator for the first test. Unattended pump operation and switching loads require separate validation and independent shutdown.</p>
+<section class="section"><h2 id="topic-2">Before you build</h2><p>Use an indicator for the first test. Unattended pump operation and switching loads require separate validation and independent shutdown.</p>
 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/features.md">Feature guide (RU) ↗</a></section></main>
 
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html" aria-current="page">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html" aria-current="page">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a></div>
     <a class="qr-link magnify" href="assets/qr-builder-en.svg"><img src="assets/qr-builder-en.svg" width="104" height="104" loading="lazy" alt="QR · Planner"><span>Open on phone</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>

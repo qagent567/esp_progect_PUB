@@ -2,16 +2,23 @@
 <html lang="ru" data-page="system">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Как работает система · AgriSwarm</title>
     <meta name="description" content="Проверьте логику двух датчиков, посмотрите, зачем нужны два порога и как различаются память и хранилище ESP32.">
     <meta name="theme-color" content="#0a1210">
-    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/module-exploded-concept.png">
+    <meta property="og:title" content="Как работает система · AgriSwarm">
+    <meta property="og:description" content="Проверьте логику двух датчиков, посмотрите, зачем нужны два порога и как различаются память и хранилище ESP32.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/system.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="system-en.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="luxury.css"><link rel="stylesheet" href="esp32.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="luxury.js"></script><script defer src="pages.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="luxury.css"><link rel="stylesheet" href="esp32.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="luxury.js"></script><script defer src="pages.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,10 +27,10 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html" aria-current="page">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>Ещё</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <details id="more"><summary>Ещё</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
             <a class="download" href="downloads.html">Прошивка ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="system-en.html">EN</a></div>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="system-en.html">EN</a></div>
     </div>
     </header>
     <main id="main">
@@ -31,7 +38,7 @@
             <p class="label">Система · ESP32 Classic</p>
             <h1>Как плата принимает <em>решение</em></h1>
             <p class="lead">Выберите правило и измените показания двух датчиков. Учебная модель работает в браузере и не отправляет команд оборудованию.</p>
-        </section>
+        <div class="pills"><a href="#lab">Правило ↓</a><a href="#board">Плата ESP32 в 3D ↓</a><a href="#architecture">Схема системы ↓</a></div></section>
         <section class="wrap lab" id="lab" aria-labelledby="lab-title">
             <form id="greenhouse">
                 <h2 id="lab-title">Условия вентиляции</h2>
@@ -75,17 +82,27 @@
         <section class="wrap section split">
             <div>
                 <p class="label">Два порога</p>
-                <h2>Почему при 27 °C возможны два ответа?</h2>
+                <h2 id="topic-2">Почему при 27 °C возможны два ответа?</h2>
                 <p>При нагреве индикатор включается выше 28 °C. При охлаждении он горит, пока температура не опустится ниже 26 °C. Между порогами сохраняется прежнее состояние. Такой приём называется гистерезисом.</p>
                 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/automation.md">Правила и алгоритмы →</a>
             </div>
             <a class="magnify" href="assets/thresholds.svg"><img class="chart" src="assets/thresholds.svg" alt="При росте температуры индикатор выключен до 29 °C. На обратном пути он гаснет при 25 °C."></a>
         </section>
         <section class="wrap section split">
-            <figure class="luxury-stage board-stage" aria-label="Схематичная объёмная модель ESP32"><div class="stage-halo" aria-hidden="true"></div><div class="stage-stars" aria-hidden="true"></div><div class="stage-toolbar"><span>ESP32 · СХЕМА</span><button class="motion-toggle" type="button" aria-pressed="false">Пауза ↙</button></div><div class="model-scene" aria-hidden="true"><div class="model-world"><div class="model-floor"></div><div class="esp-board"><div class="pcb-under"></div><div class="pcb-plane"></div><div class="pcb-antenna"></div><div class="rf-shield"><strong>ESP32</strong><small>RADIO + COMPUTE</small></div><div class="pcb-pins left"></div><div class="pcb-pins right"></div><div class="pcb-chip"></div><div class="pcb-led"></div><div class="pcb-button"></div><div class="pcb-button second"></div><div class="pcb-usb"></div><span class="board-label">AGRISWARM</span></div></div></div><figcaption class="board-caption">Концепт платы. Расположение контактов условное.</figcaption></figure>
+            <div class="board-work"><figure id="board" class="luxury-stage board-stage" aria-label="Схематичная объёмная модель ESP32"><div class="stage-halo" aria-hidden="true"></div><div class="stage-stars" aria-hidden="true"></div><div class="stage-toolbar"><span>ESP32 · СХЕМА</span><button class="motion-toggle" type="button" aria-pressed="false">Пауза ↙</button></div><div class="model-scene" aria-hidden="true"><div class="model-world"><div class="model-floor"></div><div class="esp-board"><div class="pcb-under"></div><div class="pcb-plane"></div><div class="pcb-antenna"></div><div class="rf-shield"><strong>ESP32</strong><small>RADIO + COMPUTE</small></div><div class="pcb-pins left"></div><div class="pcb-pins right"></div><div class="pcb-chip"></div><div class="pcb-led"></div><div class="pcb-button"></div><div class="pcb-button second"></div><div class="pcb-usb"></div><span class="board-label">AGRISWARM</span></div></div></div><figcaption class="board-caption">Концепт платы. Расположение контактов условное.</figcaption></figure><div class="board-controls">
+    <label for="yaw">Поворот <output id="yaw-text">−24°</output></label>
+    <input id="yaw" type="range" min="-180" max="180" value="-24">
+    <label for="zoom">Масштаб <output id="zoom-text">100%</output></label>
+    <input id="zoom" type="range" min="75" max="165" value="100">
+    <div class="pills" id="board-pick"><button data-focus="rf-shield">ESP32</button><button data-focus="pcb-pins">GPIO</button><button data-focus="pcb-usb">USB</button><button data-focus="pcb-antenna">Антенна</button></div>
+    <label>Виртуальное подключение<select id="sample-device"><option value="none">Без устройства</option><option value="probe">Датчик климата</option><option value="led">Индикатор</option></select></label>
+    <p class="note" id="board-info" role="status">Поверните плату пальцем или ползунком. Подсветка показывает группы контактов, без назначения выводов.</p>
+    <button class="reset" id="board-reset">Вернуть исходный вид ↺</button>
+</div>
+</div>
             <div>
                 <p class="label">Контроллер ESP32</p>
-                <h2>Что остаётся на плате</h2>
+                <h2 id="topic-3">Что остаётся на плате</h2>
                 <p>Приложение помогает настроить узел. Затем плата сама получает локальные показания, сравнивает их с условиями и управляет выходом.</p>
                 <p>Для второй зоны можно использовать другую ESP32. Правило с удалённым датчиком зависит от свежести сообщений и радиосвязи.</p>
                 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">Первый опыт с индикатором →</a>
@@ -94,7 +111,7 @@
         <section class="wrap section split" id="memory">
             <div>
                 <p class="label cyan">Проект ESP32 AEON</p>
-                <h2>Для чего расширять память?</h2>
+                <h2 id="topic-4">Для чего расширять память?</h2>
                 <p>Когда нужно сравнить историю нескольких зон, записи можно держать на SD, а вычислениям нужна оперативная память. Для AEON изучается внешняя PSRAM.</p>
                 <p>Цель — специализированная среда на FreeRTOS, где можно узнать состояние каждой службы и восстановить её отдельно. Сейчас подтверждена сборка профиля. Выбор платы и реализация служб впереди.</p>
                 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/editions.md">Сравнение редакций →</a>
@@ -103,7 +120,7 @@
         </section>
     <section class="wrap section" id="architecture">
     <p class="label">Карта системы</p>
-    <h2>Что с чем <em>связано</em></h2>
+    <h2 id="topic-5">Что с чем <em>связано</em></h2>
     <p>Выберите редакцию и нажмите на блок схемы.</p>
     <div class="pills" id="architecture-mode"><button aria-pressed="true" data-mode="classic">Classic</button><button aria-pressed="false" data-mode="aeon">AEON · План</button></div>
     <div class="two-pane">
@@ -119,7 +136,7 @@
 </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html" aria-current="page">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html" aria-current="page">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
     <a class="qr-link magnify" href="assets/qr-system.svg"><img src="assets/qr-system.svg" width="104" height="104" loading="lazy" alt="QR · Система"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>

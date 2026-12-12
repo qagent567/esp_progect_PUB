@@ -2,16 +2,23 @@
 <html lang="ru" data-page="prototype">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Концепт стенда · AgriSwarm</title>
     <meta name="description" content="Два мини-парника и объёмная модель будущего модуля. Изучите крышку, лоток и отсек контроллера.">
     <meta name="theme-color" content="#0a1210">
-    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/prototype-design-board.png">
+    <meta property="og:title" content="Концепт стенда · AgriSwarm">
+    <meta property="og:description" content="Два мини-парника и объёмная модель будущего модуля. Изучите крышку, лоток и отсек контроллера.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/prototype.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="prototype-en.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="luxury.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="luxury.js"></script><script defer src="pages.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="luxury.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="luxury.js"></script><script defer src="pages.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,10 +27,10 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>Стенд</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html" aria-current="page">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <details id="more"><summary>Стенд</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html" aria-current="page">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
             <a class="download" href="downloads.html">Прошивка ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="prototype-en.html">EN</a></div>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="prototype-en.html">EN</a></div>
     </div>
     </header>
     <main id="main">
@@ -45,7 +52,7 @@
             </div>
             <div>
                 <p class="label">Конструкция</p>
-                <h2>Внутри модуля</h2>
+                <h2 id="topic-1">Внутри модуля</h2>
                 <div class="part-list">
                     <button type="button" data-part="cover" aria-pressed="true">1 · Прозрачная крышка</button>
                     <button type="button" data-part="tray" aria-pressed="false">2 · Лоток с растениями</button>
@@ -57,13 +64,13 @@
         <section class="wrap section split">
             <div>
                 <p class="label">Проверка идеи</p>
-                <h2>Начать с одного индикатора</h2>
+                <h2 id="topic-2">Начать с одного индикатора</h2>
                 <p>На первом стенде достаточно изменить показание, увидеть реакцию индикатора, закрыть приложение и повторить опыт. Следом можно проверить, что будет, когда датчик замолчит.</p>
                 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/demonstration.md">План демонстрации →</a>
             </div>
             <figure class="luxury-stage greenhouse-stage" aria-label="Стилизованная объёмная модель будущего модуля AgriSwarm">
         <div class="stage-halo" aria-hidden="true"></div><div class="stage-stars" aria-hidden="true"></div>
-        <div class="model-scene" aria-hidden="true"><div class="model-world">
+        <button class="x-ray" aria-pressed="false">Показать электронику</button><div class="model-scene" aria-hidden="true"><div class="model-world">
           <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="model-floor"></div>
           <div class="greenhouse-model">
             <div class="glass-house"><div class="glass-pane glass-front"></div><div class="glass-pane glass-back"></div><div class="glass-pane glass-left"></div><div class="glass-pane glass-right"></div><div class="glass-pane glass-top"><div class="grow-bar"></div></div>
@@ -79,14 +86,14 @@
         </section>
         <section class="wrap section">
             <p class="label">Эскиз корпуса</p>
-            <h2>Доступ к электронике</h2>
+            <h2 id="topic-3">Доступ к электронике</h2>
             <p>В проекте отсека важно отделить влажную часть от электроники и оставить доступ к разъёмам. Изображения показывают идею компоновки. Для сборки нужна проверенная схема конкретной платы.</p>
             <a class="magnify" href="assets/prototype-design-board.png"><img class="photo" loading="lazy" src="assets/prototype-design-board.webp" alt="Эскизы модулей и расположения отсеков"></a>
         </section>
     </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html" aria-current="page">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html" aria-current="page">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
     <a class="qr-link magnify" href="assets/qr-prototype.svg"><img src="assets/qr-prototype.svg" width="104" height="104" loading="lazy" alt="QR · Стенд"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>

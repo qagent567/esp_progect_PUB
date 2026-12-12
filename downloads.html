@@ -2,16 +2,23 @@
 <html lang="ru" data-page="downloads">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Прошивка и испытания · AgriSwarm</title>
     <meta name="description" content="Узнайте статус установочного комплекта ESP32, выберите профиль и посмотрите результаты проверок Classic и AEON.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Прошивка и испытания · AgriSwarm">
+    <meta property="og:description" content="Узнайте статус установочного комплекта ESP32, выберите профиль и посмотрите результаты проверок Classic и AEON.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/downloads.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="downloads-en.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,17 +27,17 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>Ещё</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <details id="more"><summary>Ещё</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
             <a class="download" href="downloads.html" aria-current="page">Прошивка ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="downloads-en.html">EN</a></div>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="downloads-en.html">EN</a></div>
     </div>
     </header>
     <main id="main">
         <section class="wrap intro">
             <p class="label">Выпуски · 12 декабря 2026</p>
             <h1>Прошивка <em>AgriSwarm</em></h1>
-            <p class="lead">Установочный комплект v4.0.6.0 готовится. Пока в GitHub Releases доступны три выпуска документации. Готовые образы для ESP32 будут во вложениях отдельных выпусков.</p>
+            <p class="lead">Classic v4.1.0-rc.1 прошёл программные проверки. Испытания на оборудовании продолжаются. В GitHub Releases пока три выпуска документации. Ниже доступны архивные образы.</p>
             <div class="actions">
                 <a class="button primary" href="https://github.com/qagent567/esp_progect_PUB/releases">Проверить выпуски <span>↗</span></a>
                 <a class="button ghost" href="https://github.com/qagent567/esp_progect_PUB/blob/main/CHANGELOG.md">Что нового ↗</a>
@@ -53,12 +60,12 @@
             </div>
         </section>
         <section id="archive" class="wrap section">
-<p class="label">Срез на 12 декабря 2026</p><h2>Версии и <em>архив</em></h2>
+<p class="label">Срез на 12 декабря 2026</p><h2 id="topic-2">Версии и <em>архив</em></h2>
 <div class="panel release-filter"><label>Модель платы<select id="board"><option value="wemos">Wemos D1 mini32 · ESP32</option><option>ESP32-S3</option><option>ESP32-C3</option><option>Другая плата</option></select></label><p id="compat" role="status"></p></div>
 <div class="pills filter"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="stable">Стабильные</button><button data-filter="trial">В работе</button><button data-filter="experimental">Экспериментальные</button><button data-filter="legacy">Архив</button></div>
 <p class="panel" id="empty-release" hidden>Подтверждённого стабильного комплекта для установки пока нет. Classic проходит доработку.</p>
 <div class="evidence">
-<article data-kind="trial"><small>Стабилизация</small><h3>Classic v4.0.6.0</h3><p>Профили USB и HTTP API. Разработка и испытания продолжаются. Новые образы для установки не опубликованы.</p><a href="labs.html">Посмотреть результаты →</a></article>
+<article data-kind="trial"><small>Стабилизация</small><h3>Classic v4.1.0-rc.1</h3><p>Foundation · Кандидат на выпуск. Профили USB и HTTP API проходят испытания. Новые образы для установки не опубликованы.</p><a href="labs.html">Посмотреть результаты →</a></article>
 <article data-kind="experimental"><small>Эксперимент</small><h3>AEON</h3><p>Проверена компиляция. Аппаратная платформа уточняется. Установочного пакета нет.</p><a href="aeon.html">Подробнее →</a></article>
 <article data-kind="legacy" class="archive"><small>Исторические файлы ESP32</small><h3>v4.0.4 · Один образ в двух ветках</h3>
 <p>В ветках v4.0.4 и v4.0.5 один и тот же firmware.bin с маркировкой v4.0.4. Ни совместимость с вашей платой, ни стабильность архива не подтверждены. Для новой установки дождитесь комплекта с инструкцией и проверенным восстановлением.</p>
@@ -74,7 +81,7 @@
 <div class="pills"><a href="https://github.com/qagent567/esp_progect_PUB/releases/tag/v1.3-docx">v1.3-docx ↗</a><a href="https://github.com/qagent567/esp_progect_PUB/releases/tag/v1.1-docs">v1.1-docs ↗</a><a href="https://github.com/qagent567/esp_progect_PUB/releases/tag/Docx_update">Docx_update ↗</a></div><p>Эти три выпуска содержат документацию. Вложений с прошивкой в них нет.</p></details>
 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/firmware.md">Порядок проверки и установки ↗</a></section>
 <section class="wrap section">
-            <h2>Что проверить до установки</h2>
+            <h2 id="topic-3">Что проверить до установки</h2>
             <div class="columns">
                 <article><h3>Плата</h3><p>Сверьте конкретную модель и объём Flash. ESP32, S3 и C3 требуют совместимых образов.</p></article>
                 <article><h3>Файлы</h3><p>Проверьте состав, контрольные суммы SHA-256 и адреса записи по инструкции одного выпуска.</p></article>
@@ -84,18 +91,18 @@
         </section>
         <section class="wrap section split" id="tests">
             <div>
-                <p class="label">Опыт на ESP32 · 11 декабря</p>
-                <h2>Почему карта SD запускается позже</h2>
-                <p>При подключении карты крупнейший свободный участок памяти стал заметно меньше. Теперь плата даёт клиенту время подключиться до запуска SD.</p>
-                <p>В опыте проверили запись, чтение и список файлов. Переподключение Android с активной картой ещё предстоит проверить.</p>
+                <p class="label">Опыты на ESP32 · 11–12 декабря</p>
+                <h2 id="topic-4">Почему в сетевом профиле SD подключают вручную</h2>
+                <p>При подключении карты крупнейший непрерывный блок памяти уменьшился. На стенде планшет не смог повторно подключиться к Wi-Fi с активной картой.</p>
+                <p>В декабрьской разработке сетевые профили Classic и AEON оставляют запуск SD пользователю. В Classic USB автоматическое подключение сохранено. Повторное подключение карты без перезагрузки остаётся ненадёжным.</p>
             </div>
             <a class="magnify" href="assets/sd-study.svg"><img class="chart" src="assets/sd-study.svg" alt="Крупнейший свободный блок до запуска SD — 11 764 байта, при работе — 3 956 байт, после отключения — 14 324 байта"></a>
         </section>
         <section class="wrap section">
             <p class="label">Программные проверки · 10–12 декабря</p>
-            <h2>Что уже проверено</h2>
+            <h2 id="topic-5">Что уже проверено</h2>
             <div class="columns">
-                <article><h3><em>652 / 652</em></h3><p>Проверки прошивки на ПК</p></article>
+                <article><h3><em>705 / 705</em></h3><p>Проверки прошивки на ПК</p></article>
                 <article><h3><em>54 / 54</em></h3><p>Логика правил с имитацией времени и датчиков</p></article>
                 <article><h3><em>8 / 8</em></h3><p>Обработка правил в Android на JVM</p></article>
             </div>
@@ -105,7 +112,7 @@
     </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html" aria-current="page">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html" aria-current="page">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
     <a class="qr-link magnify" href="assets/qr-downloads.svg"><img src="assets/qr-downloads.svg" width="104" height="104" loading="lazy" alt="QR · Прошивка"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>

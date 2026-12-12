@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" data-page="tour">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Экскурсия · AgriSwarm</title>
+    <meta name="description" content="Посмотрите, как ESP32 замечает жару. Попробуйте изменить порог вентиляции на пятом шаге. Все показания учебные.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Экскурсия · AgriSwarm">
+    <meta property="og:description" content="Посмотрите, как ESP32 замечает жару. Попробуйте изменить порог вентиляции на пятом шаге. Все показания учебные.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/tour.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="tour-en.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script><script defer src="scene.js"></script><script defer src="tour.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+        <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
+            <details id="more"><summary>Экскурсия</summary><div><a href="tour.html" aria-current="page">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
+            <a class="download" href="downloads.html">Прошивка ↓</a>
+        </nav>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="tour-en.html">EN</a></div>
+    </div>
+    </header>
+    <main class="wrap" id="main">
+<section class="intro tour-intro"><p class="label signal">Знакомство за минуту · Без платы</p><h1>От датчика до <em>действия</em></h1>
+<p class="lead">Посмотрите, как ESP32 замечает жару. Попробуйте изменить порог вентиляции на пятом шаге. Все показания учебные.</p></section>
+<section id="player" aria-label="Экскурсия">
+<div class="film-bar"><span id="shot-number"></span><div id="chapters"></div><button id="cinema">⛶ Выставка</button></div>
+<div class="film-frame">
+<div class="film-art landscape running"><div id="drawing"></div>
+<div class="film-values"><strong id="film-temp"></strong><span id="film-output"></span></div>
+<svg id="callouts" viewbox="0 0 800 436" aria-hidden="true" fill="none" stroke-linecap="round">
+<g id="probe-mark"><path d="M202 254v-60h37" stroke="#f3ffd0" stroke-width="3"></path><circle cx="202" cy="254" r="12" fill="#f4ffd8"></circle><circle cx="202" cy="254" r="22" stroke="#f4ffd8" stroke-width="2"></circle></g>
+<path id="film-wire" d="M202 254V296H620V211" stroke="#c7ff87" stroke-width="4" stroke-dasharray="8 10"></path>
+<circle id="core-mark" cx="622" cy="300" r="57" stroke="#ddffb0" stroke-width="3"></circle>
+</svg>
+<div id="film-phone" hidden><small>AgriSwarm</small><strong>34 °C</strong><span id="film-setting"></span><i></i></div>
+<div id="film-special" hidden></div>
+</div>
+<div class="film-copy"><p id="chapter-kind" class="label"></p><h2 id="chapter-title"></h2><p id="chapter-text"></p>
+<div id="adjust" hidden><label for="tour-limit">Выше <output for="tour-limit" id="tour-value">28 °C</output></label><input id="tour-limit" type="range" min="20" max="36" value="28"><p id="tour-result" role="status"></p></div>
+<a class="link" id="tour-next" href="greenhouse.html#demo">Применить в теплице →</a>
+</div>
+</div>
+<div class="film-progress"><i></i></div>
+<div class="film-bottom">
+    <div><button id="prev-step" aria-label="Предыдущий шаг">←</button><button id="film-play">Пауза</button><button id="next-step" aria-label="Следующий шаг">→</button></div>
+    <button id="replay">Сначала ↺</button>
+    <a id="skip-film" href="greenhouse.html#demo">Пропустить →</a>
+    <label id="idle-select" hidden>Повтор после паузы <select id="idle"><option value="15">15 с</option><option selected value="30">30 с</option><option value="60">60 с</option><option value="120">120 с</option></select></label>
+</div>
+<div id="scan" hidden><img src="assets/qr-tour.svg" width="106" height="106" alt="QR AgriSwarm"><span>Смотрите на телефоне</span></div>
+</section>
+<p class="note">Нажмите на иллюстрацию для паузы. В режиме «Выставка» дополнительные сцены знакомят со стендом, приложениями и испытаниями. После бездействия показ начинается сначала.</p>
+<section class="section"><h2 id="topic-1">Попробуйте сами</h2>
+<div class="actions"><a class="button primary" href="greenhouse.html#challenges">Спасти рассаду →</a><a class="button ghost" href="estate.html">Выбрать объект →</a></div></section></main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html" aria-current="page">Экскурсия</a><a href="estate.html">Участок</a></div>
+    <a class="qr-link magnify" href="assets/qr-tour.svg"><img src="assets/qr-tour.svg" width="104" height="104" loading="lazy" alt="QR · Экскурсия"><span>На телефон</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
+</body></html>

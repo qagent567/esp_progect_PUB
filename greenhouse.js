@@ -11,66 +11,23 @@
     const play = $('#play');
     const vent = $('#vent');
     const water = $('#water');
+    let zone = workshop.current();
+    let manual = {};
+    let task = -1;
+    let lastView = sitePage === 'interfaces' ? 'phone' : 'field';
+    let lastSaved = 0;
+    const zones = $('#zone');
+    const setup = shell.querySelector('.setup');
+    const remote = shell.querySelector('.remote');
+    const mission = $('#mission');
+    const states = {};
     const readout = (name, on) => {
         const el = $('#'+name);
         el.classList.toggle('on',on);
         el.dataset.state = on ? tr('Вкл','On') : tr('Выкл','Off');
+        states[name] = on;
     };
-    const series = (n,render) => Array.from({length:n},(_,i)=>render(i)).join('');
-    // Несколько ярусов листьев на стебле, общая точка крепления каждой пары.
-    function plant(i, stage=5) {
-        const height = [88,117,97,122,91][i]*(.18+.82*stage/5);
-        const tiers = Math.min(4,stage);
-        const step = (height-20)/tiers;
-        return '<g transform="translate('+(187+i*89)+' 341)"><g class="sprout" style="--delay:-'+i*.72+'s">'+
-          '<path d="M0 0Q-5 -'+height*.5+' 1 -'+height+'" fill="none" stroke="#6da754" stroke-width="5"/>'+
-          series(tiers,j => '<g transform="translate(-1 -'+(22+j*step)+') scale('+((1-j*.13)*(.37+stage*.126))+')">'+
-          '<path d="M0 0 Q-28 0 -38 -28 Q-5 -30 0 0" fill="url(#leaf)"/><path d="M0 0L-28 -21" stroke="#d9fa80" opacity=".53"/>'+
-          '<path d="M0 -5 Q28 -5 37 -34 Q7 -36 0 -5" fill="url(#leaf2)"/><path d="M0 -5L28 -27" stroke="#edf9ab" opacity=".6"/></g>')+
-          '<path d="M1 -'+(height-4)+' q-17 -13 3 -31 q12 14 -3 31" fill="#b0dc67"/>'+
-          (i%2 && stage===5 ? '<g fill="#f2a24a"><circle cx="-8" cy="-51" r="7"/><circle cx="7" cy="-58" r="9"/></g>':'')+
-          '</g></g>';
-    }
-    sky.innerHTML = `<svg viewBox="0 0 800 436" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#58a69f"/><stop offset=".72" stop-color="#f8e4ae"/></linearGradient>
-        <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#b6f3f8" stop-opacity=".23"/><stop offset=".55" stop-color="#235950" stop-opacity=".25"/><stop offset="1" stop-color="#153437" stop-opacity=".65"/></linearGradient>
-        <linearGradient id="leaf" x2="1" y2=".7"><stop stop-color="#d5f279"/><stop offset="1" stop-color="#407e3d"/></linearGradient>
-        <linearGradient id="leaf2" x2=".95" y2=".6"><stop stop-color="#458f4f"/><stop offset="1" stop-color="#bdea6d"/></linearGradient>
-        <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#fff4aa" stop-opacity=".77"/><stop offset="1" stop-color="#ffd364" stop-opacity="0"/></linearGradient>
-        <radialGradient id="aura"><stop stop-color="#ffea9d" stop-opacity=".75"/><stop offset="1" stop-color="#ffe781" stop-opacity="0"/></radialGradient>
-        <pattern id="soilPattern" width="19" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#ad7b49"/><circle cx="15" cy="11" r="1" fill="#edbc86"/></pattern>
-      </defs>
-      <rect width="800" height="436" fill="#102437"/>
-      ${series(56,i=>'<circle cx="'+(i*181%800)+'" cy="'+(i*41%196)+'" r="'+(i%3*.45+.5)+'" fill="#ebffef" opacity=".8"/>')}
-      <path d="M684 41a30 30 0 1 0 30 43 36 36 0 0 1-30-43" fill="#fff8cd"/>
-      <rect id="daylight" width="800" height="436" fill="url(#dawn)"/>
-      <g id="sun"><circle r="119" fill="url(#aura)"/><circle r="30" fill="#fff4ad"/></g>
-      <g id="valley"><path d="M0 195L107 142 231 221 398 168 451 193 614 130 800 203V436H0" fill="#56897b"/>
-      <path d="M0 210 Q140 115 360 280 Q620 184 800 169V436H0" fill="#3b7763"/>
-      <path d="M0 226 Q370 301 800 216V436H0" fill="#326048"/>
-      ${series(19,i=>'<path transform="translate('+(i*49-26)+' '+(231+33*Math.sin(i)+i%4*8)+') scale('+(1+i%4*.31)+')" d="M0 0l-18 38h8l-15 25h50L10 38h8Z" fill="#214e3f"/>')}
-      <path d="M0 310 Q378 270 800 323V436H0" fill="#224637"/>
-      <path d="M0 355 Q160 379 800 338V436H0" fill="#193e31"/></g>
-      <ellipse cx="408" cy="390" rx="344" ry="26" fill="#081b19" opacity=".5"/>
-      <path d="M116 368V157L335 57H474L682 157V368Z" fill="url(#glass)" stroke="#94c3b0" stroke-width="5"/>
-      <path d="M335 57L116 157H566L682 157 474 57ZM570 157L335 57M566 157V372M116 157V368M172 132H610M405 57L628 157V369M225 107H576" stroke="#d7eee1" stroke-opacity=".75" stroke-width="3" fill="none"/>
-      <path d="M116 157L216 109H322L217 157L116 263Z" fill="#e0f5d7" opacity=".12"/>
-      <g stroke="#1a3834" stroke-width="6"><path d="M154 174H531M178 157V174M504 157V174"/></g>
-      <g id="sunlamp"><path d="M169 177H521L580 341H115Z" fill="url(#beam)"/><path d="M169 175H521" stroke="#fff6af" stroke-width="6" stroke-linecap="round"/></g>
-      <g transform="translate(623 207)"><circle r="39" fill="#16382f" stroke="#94bcad" stroke-width="5"/>
-        <g id="blades" fill="#c6e8df">${series(5,i=>'<path transform="rotate('+i*72+')" d="M0 2Q-21 -28 2 -32Q16 -30 0 2"/>')}</g><circle r="6" fill="#86ab95"/></g>
-      <g class="airflow" stroke="#ccfff8" stroke-linecap="round" stroke-width="3" fill="none"><path d="M572 191Q415 235 242 194M567 207Q390 264 296 220M570 223Q501 272 347 238"/></g>
-      <rect x="150" y="331" width="404" height="44" rx="9" fill="#684934"/><path d="M152 334H550V362H152Z" fill="url(#soilPattern)"/>
-      <g id="plants">${series(5,plant)}</g>
-      <path d="M135 316H535Q550 316 550 330V360H613" stroke="#153233" stroke-width="9" fill="none"/>
-      <g id="rain">${series(11,i=>'<path d="M'+(158+i*37)+' 318v32" stroke="#70edfa" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 10"/>')}</g>
-      <path d="M116 353H566L682 353V383L566 392H116Z" fill="#18332e" stroke="#88a999" stroke-width="3"/>
-      <path d="M566 356V390" stroke="#6b8e85" stroke-width="3"/>
-      <g transform="translate(584 268)"><rect width="76" height="65" rx="8" fill="#14312a" stroke="#99c1ad" stroke-width="3"/>
-        <text x="38" y="26" text-anchor="middle" fill="#e9ffed" font-size="15">ESP32</text><circle id="power-dot" cx="38" cy="46" r="6" fill="#c0ff79"/></g>
-      <path d="M116 157V355M566 157V353M682 157V353" stroke="#bad6c9" stroke-width="6"/>
-    </svg>`;
+    const art=greenhouseScene(sky,landscape);
     const initial = {
         day: [480,23,49], heat: [780,35,40], night: [1380,15,60],
         dry: [920,27,23], offline: [815,32,32], fault: [630,30,24], power: [850,34,24]
@@ -93,6 +50,8 @@
     function decide() {
         fan = powered() && (temp>+vent.value || (fan && temp>=vent.valueAsNumber-2));
         watering = fresh() && (soil<+water.value || (watering && soil<=water.valueAsNumber+10));
+        if ('fan' in manual) fan = powered() && manual.fan;
+        if ('pump' in manual) watering = fresh() && manual.pump;
     }
     function step(dt) {
         minute += dt;
@@ -116,7 +75,7 @@
     }
     function render(force=false) {
         const sun=light(), t=day();
-        const lit = powered() && (t>=360 && t<540 || t>=1020 && t<1260);
+        const lit = powered() && (manual.lamp ?? (t>=360 && t<540 || t>=1020 && t<1260));
         clock.textContent = [Math.floor(t/60),Math.floor(t%60)].map(v=>String(v).padStart(2,'0')).join(':');
         timer.value=Math.floor(t);
         timer.setAttribute('aria-valuetext',clock.textContent);
@@ -125,22 +84,26 @@
         $('#air').textContent=powered()?temp.toFixed(1)+' °C':'—';
         $('#rh').textContent=powered()?Math.round(clamp(77-(temp-18)*1.8+(soil-40)*.3,24,96))+'%':'—';
         $('#soil').textContent=fresh()?Math.round(soil)+'%':'—';
-        $('#daylight').style.opacity=clamp(sun*3,0,1);
-        $('#sun').setAttribute('transform','translate('+(70+660*(t-360)/720)+' '+(184-sun*137)+')');
-        $('#sun').style.opacity=clamp(sun*6,0,1);
-        $('#valley').style.opacity=.23+.77*sun;
-        $('#plants').style.opacity=lit?1:.45+sun*.55;
-        $('#sunlamp').style.opacity=Number(lit);
-        $('#power-dot').style.opacity=Number(powered());
-        landscape.classList.toggle('breeze',fan);
-        landscape.classList.toggle('watering',watering);
+        art.paint({t,sun,lit,fan,watering,online:powered()});
         readout('cool',fan); readout('pump',watering); readout('grow',lit);
+        if (!remote.hidden) {
+            $('#remote-air').textContent=$('#air').textContent;
+            $('#remote-soil').textContent=$('#soil').textContent;
+            $('#remote-val').value=$('#vent-val').value;
+            $('#remote-water-val').value=$('#water-val').value;
+            for (const b of all('[data-force]')) {
+                const key=b.dataset.force;
+                b.setAttribute('aria-pressed',String(states[key==='fan'?'cool':key==='lamp'?'grow':key]));
+                b.disabled=!powered() || key==='pump' && !fresh();
+            }
+        }
         if (force || minute-lastSample>=1) {
             log.push({time:minute,air:powered()?temp:null,soil:fresh()?soil:null});
             lastSample=minute;
             log=log.filter(point=>point.time>=minute-180);
             trend();
         }
+        if (running && performance.now()-lastSaved>1000) persist();
     }
     function resetTrace() {
         log=[];
@@ -149,6 +112,7 @@
         render(true);
     }
     function startScenario() {
+        manual={};
         [minute,temp,soil]=initial[scene.value];
         power.hidden=powered();
         legend.textContent=notes[scene.value];
@@ -175,32 +139,32 @@
     }
     play.onclick=()=>run(!running);
     document.addEventListener('visibilitychange',()=>run(running));
-    scene.onchange=startScenario;
+    scene.onchange=()=>{ cancelMission(); startScenario(); persist(); };
     power.onclick=()=>{
         scene.value='day';
         power.hidden=true;
         legend.textContent=tr('Питание восстановлено. Модель заново сверила текущие показания с порогами.','Power restored. The model checked fresh readings against the thresholds.');
-        decide(); render(true);
+        decide(); render(true); persist();
     };
     timer.oninput=()=>{
         minute=timer.valueAsNumber;
         temp=17+light()*17+(scene.value==='heat'?6:0)-(scene.value==='night'?3:0);
         resetTrace();
     };
-    water.oninput=vent.oninput=()=>{decide();render();};
     const growth=$('#growth');
     function growPlants() {
         const stage=growth.valueAsNumber;
         const name=tr(['Всходы','Рассада','Листья','Куст','Плоды'],['Sprouts','Seedlings','Leaves','Mature','Fruit'])[stage-1];
         $('#growth-val').value=name;
         growth.setAttribute('aria-valuetext',name);
-        $('#plants').innerHTML=series(5,i=>plant(i,stage));
+        art.stage(stage);
     }
     growth.oninput=growPlants;
-    growPlants();
     $('#demo-reset').onclick=()=>{
+        cancelMission();
         growth.value='5'; growPlants();
         run(false); scene.value='day'; vent.value=28; water.value=35; $('#speed').value='1200'; startScenario();
+        persist();
     };
     const exhibit=$('#exhibit');
     function fullMode() {
@@ -223,5 +187,149 @@
     document.addEventListener('keydown',e=>{
         if (e.key==='Escape') { shell.classList.remove('stage-full'); fullMode(); }
     });
-    startScenario();
+    function persist() {
+        lastSaved=performance.now();
+        workshop.write('zone'+zone,{
+            scene:scene.value, minute:day(), temp, soil, fan, watering,
+            growth:+growth.value, vent:+vent.value, water:+water.value
+        });
+    }
+    function syncControls() {
+        $('#remote-rule').value=vent.value;
+        $('#remote-water').value=water.value;
+        $('#remote-zone').textContent=zones.selectedOptions[0].textContent;
+        pressed(all('[data-pick]'),all('[data-pick]')[zone]);
+        $('#manual-state').textContent=Object.keys(manual).length ?
+            tr('Ручной режим до выхода из макета.','Manual mode until you leave this mockup.') :
+            tr('Автоматика. Нажмите на устройство для ручного управления.','Automatic. Tap a device for manual control.');
+        $('#demo-note').textContent=tr('Обе зоны общие для теплицы и макетов приложений. Управление только в браузере.',
+            'Both zones are shared by the greenhouse and app mockups. Controls only affect this browser.');
+    }
+    function view(mode) {
+        lastView=mode;
+        shell.dataset.view=mode;
+        setup.hidden=mode!=='field';
+        remote.hidden=mode==='field';
+        pressed(all('[data-view]'),all('[data-view]').find(b=>b.dataset.view===mode));
+        if (remote.hidden) manual={};
+        syncControls(); decide(); render();
+    }
+    function loadZone(index) {
+        run(false);
+        zone=index;
+        zones.value=String(zone);
+        const saved=workshop.zone(zone);
+        vent.value=saved.vent;
+        water.value=saved.water;
+        growth.value=saved.growth;
+        growPlants();
+        scene.value=saved.scene;
+        manual={};
+        ({minute,temp,soil,fan,watering}=saved);
+        power.hidden=powered();
+        legend.textContent=notes[scene.value];
+        log=[];lastSample=-1;
+        view(lastView);
+    }
+    function pickZone(index) {
+        if (task!==4) cancelMission();
+        persist();
+        workshop.write('active',index);
+        loadZone(index);
+    }
+    zones.onchange=()=>pickZone(+zones.value);
+    all('[data-pick]').forEach(b=>b.onclick=()=>pickZone(+b.dataset.pick));
+    all('[data-view]').forEach(b=>b.onclick=()=>{
+        if(task!==-1 && b.dataset.view!=='field') cancelMission();
+        view(b.dataset.view); persist();
+    });
+    all('[data-force]').forEach(b=>b.onclick=()=>{
+        manual[b.dataset.force]=b.getAttribute('aria-pressed')!=='true';
+        syncControls(); decide(); render(); persist();
+    });
+    $('#automatic').onclick=()=>{ manual={};syncControls();decide();render();persist(); };
+    $('#remote-rule').oninput=e=>{vent.value=e.target.value;delete manual.fan;};
+    $('#remote-water').oninput=e=>{water.value=e.target.value;delete manual.pump;};
+    shell.addEventListener('input',event=>{
+        if (!event.target.matches('input[type=range]')) return;
+        syncControls();decide();render();persist();
+        if (task===0 && event.target===vent && fan && +vent.value<34) award();
+        if (task===1 && event.target===water && watering) award();
+        if (task===4 && zone===1 && event.target===vent && +vent.value!==workshop.zone(0).vent) award();
+    });
+    play.addEventListener('click',()=>{
+        if(task===2 && running && scene.value==='offline' && fan) award();
+        persist();
+    });
+    const objectives=tr([
+        'Рассада перегревается. Задайте порог вентиляции ниже 34 °C.',
+        'Почва высохла до 23 %. Поднимите порог полива выше этого значения.',
+        'Интернет отключён. Запустите время и проверьте, работает ли местная вентиляция.',
+        'Влажность почвы недоступна. Найдите неисправный датчик и замените его.',
+        'Перейдите в зону 2. Задайте для зелени порог вентиляции, отличный от первой зоны.'
+    ],[
+        'Save the seedlings. Set the fan threshold below 34 °C.',
+        'Soil moisture is 23%. Raise the watering threshold above this value.',
+        'The internet is down. Start the clock and check local ventilation.',
+        'Soil moisture is missing. Identify and replace the faulty sensor.',
+        'Switch to zone 2 and set a fan threshold different from zone 1.'
+    ]);
+    function showBadges() {
+        if(!$('#score'))return;
+        const won=workshop.badges();
+        $('#wins').value=won.length;
+        $('#score').textContent=won.length+' / 6';
+        all('[data-task]').forEach(b=>b.classList.toggle('won',won.includes(+b.dataset.task)));
+    }
+    function cancelMission() {
+        task=-1;
+        mission.hidden=true;
+        $('#repair').hidden=true;
+    }
+    function award() {
+        workshop.earn(task);
+        task=-1;
+        $('#repair').hidden=true;
+        $('#target').textContent=tr('✓ Задание выполнено. Значок получен.','✓ Challenge complete. Badge earned.');
+        showBadges();
+    }
+    $('#replace-sensor').onclick=()=>{
+        if (task!==3) return;
+        if ($('#fault-source').value!=='soil') {
+            $('#target').textContent=tr('Показания воздуха видны. Проверьте строку почвы.','Air readings are present. Check the soil reading.');
+            return;
+        }
+        scene.value='day';startScenario();persist();award();
+    };
+    $('#finish-task').onclick=()=>{cancelMission();$('#challenges')?.scrollIntoView();};
+    all('button[data-task]').forEach(b=>b.onclick=()=>{
+        const requested=+b.dataset.task;
+        run(false);
+        if(requested===4) pickZone(0);
+        task=requested;
+        view('field');
+        scene.value=['heat','dry','offline','fault','day'][task];
+        vent.value=task===0?36:28;
+        water.value=task===1?20:35;
+        startScenario();
+        persist();
+        $('#target').textContent=objectives[task];
+        mission.hidden=false;
+        $('#repair').hidden=task!==3;
+        $('#fault-source').value='air';
+        shell.scrollIntoView({block:'start'});
+        mission.focus({preventScroll:true});
+    });
+    if ($('#clear-badges')) $('#clear-badges').onclick=()=>{
+        workshop.write('badges',[]);showBadges();
+    };
+    loadZone(zone);showBadges();
+    window.addEventListener('pageshow', e=>{
+        if(e.persisted) {cancelMission();loadZone(workshop.current());showBadges();}
+    });
+    window.addEventListener('pagehide',()=>{ if(running)persist(); });
+    window.addEventListener('storage', e=>{
+        if(e.key==='agrivisit:zone'+zone && !running && task<0) loadZone(zone);
+        if(e.key==='agrivisit:badges')showBadges();
+    });
 })();

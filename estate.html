@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru" data-page="estate">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Участок · AgriSwarm</title>
+    <meta name="description" content="Нажмите на объект. Посмотрите, что можно измерять, и перенесите выбранные задачи в конструктор.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Участок · AgriSwarm">
+    <meta property="og:description" content="Нажмите на объект. Посмотрите, что можно измерять, и перенесите выбранные задачи в конструктор.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/estate.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="estate-en.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script><script defer src="estate.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+        <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
+            <details id="more"><summary>Участок</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html" aria-current="page">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
+            <a class="download" href="downloads.html">Прошивка ↓</a>
+        </nav>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="estate-en.html">EN</a></div>
+    </div>
+    </header>
+    <main id="main" class="wrap estate">
+<section class="intro"><p class="label">Интерактивная карта · Семь сценариев</p>
+<h1>Что можно <em>автоматизировать?</em></h1>
+<p class="lead">Нажмите на объект. Посмотрите, что можно измерять, и перенесите выбранные задачи в конструктор.</p></section>
+<section class="estate-view">
+<div class="homestead" id="plot">
+<svg viewbox="0 0 860 695" fill="none" role="img" aria-label="Условный план участка, дом, огород, теплица, бочка и сад" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="land" x2=".45" y2="1"><stop stop-color="#95b862"></stop><stop offset=".62" stop-color="#6d9c57"></stop><stop offset="1" stop-color="#447a55"></stop></lineargradient>
+<lineargradient id="forest" x2=".6" y2="1"><stop stop-color="#2c634d"></stop><stop offset="1" stop-color="#0d342e"></stop></lineargradient>
+<lineargradient id="leaf" x2=".7" y2=".8"><stop stop-color="#afd36a"></stop><stop offset="1" stop-color="#34794c"></stop></lineargradient>
+<lineargradient id="sheet" x2=".7" y2="1"><stop stop-color="#d2f6eb" stop-opacity=".95"></stop><stop offset="1" stop-color="#5da48c" stop-opacity=".46"></stop></lineargradient>
+<lineargradient id="brick" x2=".4" y2="1"><stop stop-color="#fdba71"></stop><stop offset="1" stop-color="#b15536"></stop></lineargradient>
+<lineargradient id="water-tank"><stop stop-color="#80d8ca"></stop><stop offset=".5" stop-color="#50a5a7"></stop><stop offset="1" stop-color="#206a79"></stop></lineargradient>
+<g id="apple"><ellipse cx="9" cy="25" rx="40" ry="13" fill="#103223" opacity=".28"></ellipse><path d="M0 23v-37" stroke="#594433" stroke-width="9"></path><circle cy="-21" r="33" fill="#285f40"></circle><circle cx="-12" cy="-24" r="27" fill="url(#leaf)"></circle><circle cx="12" cy="-35" r="25" fill="url(#leaf)"></circle><circle cx="-5" cy="-48" r="25" fill="url(#leaf)"></circle><circle cx="17" cy="-41" r="4.5" fill="#fd9b49"></circle><circle cx="-20" cy="-32" r="4" fill="#f9c368"></circle><circle cx="7" cy="-14" r="4" fill="#fc9d46"></circle></g>
+<g id="fir"><ellipse cy="10" rx="26" ry="10" fill="#0f2d24" opacity=".3"></ellipse><path d="M0 -86L-28 1Q-5 16 28 1Z" fill="#215440"></path><path d="M0 -86L-28 1L0 6Z" fill="#39845a"></path><path d="M0 -100L-24 -22 Q0 -10 24 -22Z" fill="#25684d"></path><path d="M0 -100L-24 -22L0 -19Z" fill="#499664"></path></g>
+<pattern id="woods" width="100" height="93" patternunits="userSpaceOnUse"><circle cx="22" cy="32" r="27" fill="#396e4b"></circle><circle cx="75" cy="14" r="31" fill="#255842"></circle><circle cx="57" cy="65" r="32" fill="#32694a"></circle><circle cx="19" cy="24" r="19" fill="#487d50"></circle></pattern>
+<pattern id="crops" width="28" height="34" patternunits="userSpaceOnUse" patterntransform="rotate(-18)"><path d="M-2 17H30" stroke="#714d2f" stroke-width="24"></path><circle cx="8" cy="17" r="9" fill="#a6c951"></circle><ellipse cx="10" cy="19" rx="6" ry="4" fill="#47834a"></ellipse></pattern>
+<g id="house"><path d="M0 -47l155 -14 52 43-14 40-68 27L-5 9Z" fill="#16392c" opacity=".36"></path>
+<path d="M0 -93l118 22v103L0 5Z" fill="#fff1c3"></path><path d="M118 -71l36 -43 35 62v54l-71 30Z" fill="#d8ac81"></path><path d="M-12 -76l40 -67 130 20-36 71Z" fill="url(#brick)"></path>
+<path d="M158 -123l48 58-14 6-37 -42-33 49-13 -4Z" fill="#844335"></path>
+<path d="M12 -66L42 -130m-4 68l32-64m-4 70l32-64M-12 -77l133 24" stroke="#ffdb99" opacity=".45" stroke-width="3"></path>
+<path d="M48 -115v-40l15 2v39" fill="#874333"></path><path d="M43 -154l24 3" stroke="#fff0cb" stroke-width="7"></path>
+<path d="M15 -52l31 6v32l-31 -6zm51 9l31 6v59l-31-7zm72 7l28-10v33l-28 12z" fill="#205254" stroke="#fffbe3" stroke-width="5"></path>
+<path d="M32 -49v30m119-21v32" stroke="#cce0c8" stroke-width="3"></path></g>
+</defs>
+<path fill="url(#forest)" d="M0 0H860V695H0Z"></path><rect width="860" height="695" fill="url(#woods)" opacity=".65"></rect>
+<path d="M-32 233L162 77 424 44 772 103 893 405 730 590 324 714 -16 551Z" fill="url(#land)"></path>
+<path d="M38 604Q145 440 357 343Q440 302 442 48 M363 345Q546 338 832 473 M408 268L119 205 M520 360l-78 320 M512 356L782 171" stroke="#9b803f" stroke-width="34" opacity=".55"></path>
+<path d="M38 604Q145 440 357 343Q440 302 442 48 M363 345Q546 338 832 473 M408 268L119 205 M520 360l-78 320 M512 356L782 171" stroke="#dfc487" stroke-width="26"></path>
+<g opacity=".7" stroke="#f6da99" stroke-width="4" stroke-dasharray="4 17"><path d="M126 394L376 282M524 377L818 495 M207 564L449 643"></path></g>
+<g data-land="fruit"><use href="#apple" x="541" y="133"></use><use href="#apple" x="637" y="150"></use><use href="#apple" x="738" y="168"></use><use href="#apple" x="496" y="211"></use><use href="#apple" x="590" y="229"></use><use href="#apple" x="679" y="240"></use><use href="#apple" x="542" y="305"></use><use href="#apple" x="638" y="309"></use></g>
+<use href="#fir" x="176" y="117"></use><use href="#fir" x="94" y="164"></use><use href="#fir" x="124" y="187"></use><use href="#fir" x="57" y="203"></use>
+<g data-land="home"><use href="#house" x="184" y="228"></use></g>
+<g data-land="pots"><path d="M109 287l91 -17 33 41-99 20Z" fill="#885539"></path><path d="M132 323l93 -17" stroke="#f4b478" stroke-width="7"></path>
+<g fill="#cd6c44"><path d="M125 279h25l-4 26h-19zm30 -4h25l-3 25h-18zm30-7h22l-2 27h-17z"></path></g>
+<path d="M137 280q-30-24-11-31l10 16q9-39 19-21t-17 36 M169 274q-34-19-14-23l10 10q14-32 21-19t-17 32 M197 269q-28-28-9-34l9 18q8-31 16-18t-16 34" fill="#98e378" stroke="#3e8154" stroke-width="2"></path></g>
+<g data-land="glass"><path d="M180 521L246 424 431 428 416 543 361 583Z" fill="#254f3b" opacity=".6"></path>
+<path d="M162 506V431L220 359 376 386 413 442V519L346 558Z" fill="#427d6a"></path>
+<path d="M172 495L214 457 396 489 344 541Z" fill="url(#crops)"></path>
+<path d="M162 506V431L220 359 376 386 413 442V519L346 558Z M162 430L346 470 413 442M346 470L376 386M346 470V558" fill="url(#sheet)" stroke="#dff1d4" stroke-width="6" stroke-linejoin="round"></path>
+<path d="M203 517V440L253 365M248 530V449L293 372M296 544V459L333 379M376 542V461l-31-34" stroke="#dcf1e4" stroke-width="4"></path>
+<path d="M176 426L221 366 244 370 205 432Z" fill="#fef9e5" opacity=".48"></path></g>
+<g data-land="tank"><ellipse cx="98" cy="451" rx="57" ry="22" fill="#275339"></ellipse><path d="M50 359H132V435C132 457 50 457 50 435Z" fill="url(#water-tank)"></path><ellipse cx="91" cy="359" rx="41" ry="15" stroke="#c6f6ef" stroke-width="4" fill="#227480"></ellipse><path d="M50 383c0 18 82 18 82 0M50 418c0 18 82 18 82 0" stroke="#194d55" stroke-width="5"></path></g>
+<g data-land="coop" transform="translate(693 403) scale(.67)"><use href="#house"></use><path d="M14 -18L47 58H72L39 -18Z" fill="#764c42"></path><path d="M20 -3h25M26 9h24m-19 12h24m-18 12h23" stroke="#ffcf86" stroke-width="4"></path></g>
+<g data-land="bed" transform="translate(534 412) rotate(16)"><rect width="209" height="146" rx="12" fill="#bf8a55"></rect><rect x="7" y="7" width="195" height="132" rx="9" fill="url(#crops)"></rect></g>
+<use href="#fir" x="54" y="562"></use><use href="#fir" x="789" y="578"></use><use href="#fir" x="818" y="551"></use><use href="#fir" x="127" y="640"></use><use href="#apple" x="290" y="664"></use><use href="#apple" x="203" y="635"></use><use href="#fir" x="496" y="666"></use>
+</svg>
+</div>
+<aside class="panel" id="place-card"><div id="place-list"></div><div aria-live="polite"><p id="place-status" class="label"></p><h2 id="place-title"></h2><p id="place-desc"></p><p id="place-parts"></p></div>
+<a class="button primary" href="builder.html" id="configure-place">Подобрать комплект →</a>
+<a class="link" href="greenhouse.html#challenges">Перейти к заданиям →</a></aside>
+</section><p class="note">План нарисован для знакомства с идеями. Реальное размещение, защита от влаги и управление нагрузкой требуют отдельной проверки.</p>
+<section class="section"><h2 id="topic-1">Как связать зоны?</h2><p>Посмотрите, как меняется доступность узлов при потере связи и какие показания остались в двух учебных парниках.</p><a class="link" href="network.html">Карта сети →</a></section></main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html" aria-current="page">Участок</a></div>
+    <a class="qr-link magnify" href="assets/qr-estate.svg"><img src="assets/qr-estate.svg" width="104" height="104" loading="lazy" alt="QR · Участок"><span>На телефон</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
+</body></html>

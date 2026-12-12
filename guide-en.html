@@ -2,16 +2,23 @@
 <html lang="en" data-page="guide">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Guides · AgriSwarm</title>
     <meta name="description" content="Search user guides by topic and open detailed examples.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Guides · AgriSwarm">
+    <meta property="og:description" content="Search user guides by topic and open detailed examples.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/guide-en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="ru" href="guide.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -20,10 +27,10 @@
         <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
         <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html" aria-current="page">Guides</a>
-            <details id="more"><summary>More</summary><div><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a></div></details>
+            <details id="more"><summary>More</summary><div><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
             <a class="download" href="downloads-en.html">Firmware ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="guide.html">RU</a></div>
+        <div class="prefs"><button id="find" title="Search the site · Ctrl K" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="guide.html">RU</a></div>
     </div>
     </header>
     <main id="main">
@@ -32,84 +39,94 @@
             <h1>What would you like <em>to set up?</em></h1>
             <p class="lead">Pick a topic. Detailed guides on GitHub are in Russian. The quick reference below is also available in English.</p>
         </section>
-        <section class="wrap library" aria-label="Guide library">
+        <section class="wrap handbook" id="notebook">
+<div class="shelf"><div><p class="label">Your path</p><h2 id="topic-1">First five steps</h2></div>
+<a class="button primary" href="#quick" id="resume">Start →</a></div>
+<div class="read-progress"><progress id="read-progress" max="5" value="0"></progress><span id="read-count">0 / 5</span></div>
+<div class="personal"><details><summary>Bookmarks <span id="saved-count"></span></summary><div id="saved-list"></div></details>
+<details><summary>Recently visited</summary><div id="recent"></div></details></div>
+<p class="note">Bookmarks and progress stay in this browser. Use Ctrl + K to search the entire site.</p>
+<div class="shelf terms"><h2 id="topic-2">Key terms</h2><div class="pills" id="level"><button data-level="beginner" aria-pressed="true">Basics</button><button data-level="engineer" aria-pressed="false">Technical</button></div></div>
+<div id="vocabulary" class="pills"></div><p id="definition" aria-live="polite"></p>
+</section>
+<section class="wrap library" aria-label="Guide library">
             <label for="search">Search topics</label>
             <input type="search" id="search" placeholder="Try sensor, Wi-Fi or Android">
             <p id="found" role="status"></p>
             <div id="catalog">
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-overview.md">
                     <span class="label">Start</span>
-                    <h2>How AgriSwarm works</h2>
+                    <h2 id="topic-3">How AgriSwarm works</h2>
                     <p>One node, a local rule and shared readings.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/firmware.md">
                     <span class="label">Start</span>
-                    <h2>Choosing firmware</h2>
+                    <h2 id="topic-4">Choosing firmware</h2>
                     <p>ESP32, USB and Android compatibility.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">
                     <span class="label">Start</span>
-                    <h2>First ESP32 experiment</h2>
+                    <h2 id="topic-5">First ESP32 experiment</h2>
                     <p>Prepare the board and check an indicator.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/hardware-safety.md">
                     <span class="label">Equipment</span>
-                    <h2>Power and shutdown</h2>
+                    <h2 id="topic-6">Power and shutdown</h2>
                     <p>Low-voltage bench, software E-STOP and recovery.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/features.md">
                     <span class="label">Equipment</span>
-                    <h2>Sensors and devices</h2>
+                    <h2 id="topic-7">Sensors and devices</h2>
                     <p>Buttons, analogue sensors, DHT, relays and servos.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/display.md">
                     <span class="label">Equipment</span>
-                    <h2>20 × 4 LCD</h2>
+                    <h2 id="topic-8">20 × 4 LCD</h2>
                     <p>View readings locally and check display pages.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/automation.md">
                     <span class="label">Setup</span>
-                    <h2>Rules and algorithms</h2>
+                    <h2 id="topic-9">Rules and algorithms</h2>
                     <p>AND and OR, dual thresholds and scheduled tasks.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/advanced-settings.md">
                     <span class="label">Setup</span>
-                    <h2>Intervals and signals</h2>
+                    <h2 id="topic-10">Intervals and signals</h2>
                     <p>Device names, polling and missing data.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/use-cases.md">
                     <span class="label">Setup</span>
-                    <h2>Greenhouse scenarios</h2>
+                    <h2 id="topic-11">Greenhouse scenarios</h2>
                     <p>Ventilation, lighting and soil moisture.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8/android-first-steps.md">
                     <span class="label">Apps</span>
-                    <h2>Android in pictures</h2>
+                    <h2 id="topic-12">Android in pictures</h2>
                     <p>First launch and demo overview.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8/android-first-rule.md">
                     <span class="label">Apps</span>
-                    <h2>First rule on your phone</h2>
+                    <h2 id="topic-13">First rule on your phone</h2>
                     <p>Complete the form with sample readings.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/interfaces.md">
                     <span class="label">Apps</span>
-                    <h2>Maps on PC and Android</h2>
+                    <h2 id="topic-14">Maps on PC and Android</h2>
                     <p>Transfer zones through the controller and verify the save.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8/android-help.md">
                     <span class="label">Diagnostics</span>
-                    <h2>Phone cannot find the board</h2>
+                    <h2 id="topic-15">Phone cannot find the board</h2>
                     <p>Check Wi-Fi and firmware profile.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/diagnostics.md">
                     <span class="label">Diagnostics</span>
-                    <h2>Logs and BlackBox</h2>
+                    <h2 id="topic-16">Logs and BlackBox</h2>
                     <p>SD status, missed records and event recovery.</p>
                 </a>
                 <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">
                     <span class="label">Diagnostics</span>
-                    <h2>ESP32 experiments</h2>
+                    <h2 id="topic-17">ESP32 experiments</h2>
                     <p>What was measured and what still needs testing.</p>
                 </a>
             </div>
@@ -118,7 +135,7 @@
                 <a class="button ghost" href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Ask a question ↗</a>
             </div>
         </section>
-    <section class="wrap section" id="quick"><p class="label">Field reference</p><h2>When the internet is down</h2><p>Save the site in advance using the footer button. These notes, diagrams and models work from browser storage. GitHub links require a connection.</p>
+    <section class="wrap section" id="quick"><p class="label">Field reference</p><h2 id="topic-18">When the internet is down</h2><p>Save the site in advance using the footer button. These notes, diagrams and models work from browser storage. GitHub links require a connection.</p>
 <details><summary>01 · Board and profile</summary><p>Record the exact board and memory size. Use the matching Classic profile for desktop USB or the HTTP API profile for a phone. Check app version and release instructions. The ESP32 label alone is insufficient.</p></details>
 <details><summary>02 · First experiment</summary><p>Start with a sensor, rule and indicator. First check that readings change. Compare them with the threshold and observe the indicator. Leave actuators disconnected for the first test.</p><a class="link" href="system-en.html#lab">Try a rule →</a></details>
 <details><summary>03 · Ventilation basics</summary><p>In our example start above 28 °C and stop below 26 °C. The previous state persists in between. Check both directions and define the response to a missing reading separately.</p></details>
@@ -127,7 +144,7 @@
 </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html" aria-current="page">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html" aria-current="page">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a></div>
     <a class="qr-link magnify" href="assets/qr-guide-en.svg"><img src="assets/qr-guide-en.svg" width="104" height="104" loading="lazy" alt="QR · Guides"><span>Open on phone</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>

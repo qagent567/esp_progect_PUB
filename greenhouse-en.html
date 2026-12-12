@@ -2,16 +2,23 @@
 <html lang="en" data-page="greenhouse">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Greenhouse · AgriSwarm</title>
     <meta name="description" content="Change the weather and see how sensor readings affect irrigation, lighting and airflow. All readings are simulated.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Greenhouse · AgriSwarm">
+    <meta property="og:description" content="Change the weather and see how sensor readings affect irrigation, lighting and airflow. All readings are simulated.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/greenhouse-en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="ru" href="greenhouse.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="greenhouse.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script><script defer src="scene.js"></script><script defer src="greenhouse.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -20,10 +27,10 @@
         <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
         <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html" aria-current="page">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
-            <details id="more"><summary>More</summary><div><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a></div></details>
+            <details id="more"><summary>More</summary><div><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
             <a class="download" href="downloads-en.html">Firmware ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="greenhouse.html">RU</a></div>
+        <div class="prefs"><button id="find" title="Search the site · Ctrl K" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="greenhouse.html">RU</a></div>
     </div>
     </header>
     <main id="main" class="wrap experiment">
@@ -35,11 +42,16 @@
 <div class="sim-actions"><button id="play">▶ Play</button>
 <select id="speed" aria-label="Time scale"><option value="1">1×</option><option value="10">10×</option><option value="100">100×</option><option value="1200" selected>1 200×</option><option value="3600">3 600×</option></select>
 <button id="exhibit">⛶ Present</button></div></div>
+<div class="view-bar">
+<div class="pills"><button data-view="field">Greenhouse</button><button data-view="phone">Phone</button><button data-view="desktop">Desktop</button></div>
+<select id="zone" aria-label="Active zone"><option value="0">Zone 1 · Seedlings</option><option value="1">Zone 2 · Herbs</option></select></div>
+<div id="mission" class="mission-strip" tabindex="-1" hidden><span id="target" role="status"></span><div id="repair" hidden><select id="fault-source" aria-label="Sensor"><option value="air">Air</option><option value="soil">Soil</option></select><button id="replace-sensor">Replace sensor</button></div><button id="finish-task">Finish</button></div>
+<p id="demo-note" class="growth-note"></p>
 <div class="sim-grid"><div class="landscape"><div id="drawing"></div>
 <div id="readings"><div>Air<strong id="air">—</strong></div><div>Humidity<strong id="rh">—</strong></div><div>Soil<strong id="soil">—</strong></div></div>
 <div class="outputs"><span id="cool">Fan</span><span id="pump">Water</span><span id="grow">Light</span></div>
 </div>
-<aside><label for="scenario">Scenario</label><select id="scenario">
+<aside class="setup"><label for="scenario">Scenario</label><select id="scenario">
 <option value="day">Typical day</option><option value="heat">Heatwave</option><option value="night">Cold night</option><option value="dry">Dry soil</option><option value="offline">Internet outage</option><option value="fault">Soil sensor fault</option><option value="power">Power failure</option></select>
 <p id="story" role="status"></p>
 <button class="link" id="restore-power" hidden>Restore power ↺</button>
@@ -48,12 +60,32 @@
 <label for="growth">Plant growth <output id="growth-val">—</output></label>
 <input id="growth" type="range" min="1" max="5" value="5" aria-describedby="growth-note">
 <button id="demo-reset" class="reset">Reset experiment ↺</button>
-</aside></div>
+</aside><aside class="remote" hidden>
+<div class="mock-device"><div class="display-bar">Agri<span>Swarm</span><small id="remote-zone"></small></div>
+<p class="label">Demo · No board</p>
+<div class="remote-stats"><div>Air<strong id="remote-air"></strong></div><div>Soil<strong id="remote-soil"></strong></div></div>
+<div class="remote-map"><button data-pick="0">Zone 1</button><button data-pick="1">Zone 2</button></div>
+<label for="remote-rule">Fan above <output id="remote-val"></output></label><input id="remote-rule" type="range" min="20" max="36">
+<label for="remote-water">Water below <output id="remote-water-val"></output></label><input id="remote-water" type="range" min="20" max="65">
+<div class="device-row"><button data-force="fan">Fan</button><button data-force="pump">Water</button><button data-force="lamp">Light</button></div>
+<p class="note" id="manual-state" role="status"></p>
+<button class="reset" id="automatic">Return to auto ↺</button>
+</div></aside>
+</div>
 <div class="time-bar"><label for="time">Time of day</label><input type="range" id="time" min="0" max="1439" value="480"><span>24 h</span></div>
 <div class="trend"><div class="legend"><span>Temperature, °C</span><span>Soil moisture, %</span><small>Last 3 simulated hours</small></div>
-<svg viewBox="0 0 720 88" role="img" aria-label="History of both readings" preserveAspectRatio="none"><path d="M0 22H720M0 44H720M0 66H720" stroke="currentColor" opacity=".15"/><path id="temp-line" stroke="#ce963e"/><path id="soil-line" stroke="#43b7ae"/></svg></div>
+<svg viewbox="0 0 720 88" role="img" aria-label="History of both readings" preserveaspectratio="none"><path d="M0 22H720M0 44H720M0 66H720" stroke="currentColor" opacity=".15"></path><path id="temp-line" stroke="#ce963e"></path><path id="soil-line" stroke="#43b7ae"></path></svg></div>
 <p id="growth-note" class="growth-note">Choose a growth stage to compare plants. It is independent of the daily clock.</p></section>
-<section class="section"><h2>Reading the experiment</h2>
+<section class="section missions" id="challenges"><p class="label">Hands-on · No hardware needed</p><h2 id="topic-1">Six challenges for <em>your garden</em></h2>
+<p>Pick a challenge to load a preset in the selected zone. Earned badges stay in this browser.</p>
+<div class="read-progress"><progress id="wins" value="0" max="6"></progress><span id="score">0 / 6</span></div>
+<div class="challenge-grid">
+<button data-task="0">Save the seedlings</button><button data-task="1">Water the bed</button>
+<button data-task="2">Internet outage</button><button data-task="3">Find the sensor fault</button>
+<button data-task="4">Separate thresholds</button>
+<a data-task="5" href="network-en.html?rescue=1#rescue">Restore the network</a>
+</div><button class="reset" id="clear-badges">Reset badges</button></section>
+<section class="section"><h2 id="topic-2">Reading the experiment</h2>
 <div class="columns"><article><h3>24 hours in 72 seconds</h3><p>Press Play at 1,200×. Seeking starts a new trace. A power cut hides readings.</p></article>
 <article><h3>Why watering continues</h3><p>In this model watering stops 10 points above its threshold, the fan stops 2 °C below its threshold. Lighting runs 06–09 and 17–21.</p></article>
 <article><h3>Model limits</h3><p>The behaviour is illustrative. It does not predict fault recovery on hardware or control actual equipment.</p></article></div>
@@ -61,7 +93,7 @@
 
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html" aria-current="page">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html" aria-current="page">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a></div>
     <a class="qr-link magnify" href="assets/qr-greenhouse-en.svg"><img src="assets/qr-greenhouse-en.svg" width="104" height="104" loading="lazy" alt="QR · Greenhouse"><span>Open on phone</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>

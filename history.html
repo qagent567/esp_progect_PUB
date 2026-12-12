@@ -2,16 +2,23 @@
 <html lang="ru" data-page="history">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>История · AgriSwarm</title>
     <meta name="description" content="Путь от первых открытых руководств до двух направлений разработки. Дата записи не означает выпуск прошивки.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="История · AgriSwarm">
+    <meta property="og:description" content="Путь от первых открытых руководств до двух направлений разработки. Дата записи не означает выпуск прошивки.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/history.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="history-en.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,25 +27,34 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>История</summary><div><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html" aria-current="page">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <details id="more"><summary>История</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html" aria-current="page">История</a></div></details>
             <a class="download" href="downloads.html">Прошивка ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="history-en.html">EN</a></div>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="history-en.html">EN</a></div>
     </div>
     </header>
     <main id="main" class="wrap"><section class="intro"><p class="label">Избранные этапы</p><h1>Как растёт <em>AgriSwarm</em></h1><p class="lead">Путь от первых открытых руководств до двух направлений разработки. Дата записи не означает выпуск прошивки.</p></section>
+<section class="story-panel">
+<div><p class="label">История проекта</p><h2 id="topic-1">Что останется в теплице, если унести телефон?</h2>
+<p>В AgriSwarm мы оставляем решение на месте. Датчик передаёт показание плате, а та сверяет его с заданным условием. Телефон нужен для настройки и наблюдения. Начать можно с одной платы и индикатора.</p>
+<p>На стенде проявилась неожиданная связь. После запуска карты памяти планшету стало сложнее повторно подключиться к Wi-Fi. В декабрьской разработке сетевых профилей мы оставили выбор момента подключения SD пользователю.</p>
+<p>Classic остаётся основой для одного узла. С AEON мы исследуем следующий вопрос — как дать журналам и службам больше места и следить за состоянием каждой из них.</p>
+<a class="link" href="labs.html">Открыть журнал опытов →</a></div>
+<figure><img class="photo" src="assets/module-exploded-concept.webp" alt="Замысел корпуса мини-парника" loading="lazy"><figcaption>Визуализация концепта. Измерения получены на стенде с ESP32.</figcaption></figure>
+</section>
 <div class="pills filter"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="fw">Прошивка</button><button data-filter="phone">Android</button><button data-filter="pc">ПК</button><button data-filter="hw">Оборудование</button><button data-filter="test">Испытания</button><button data-filter="aeon">AEON</button></div>
 <section class="timeline">
-<article data-kind="docs"><small>10.2025</small><h2>Первые гиды</h2><p>В GitHub Releases появились три выпуска документации 1.1–1.3. Вместе они описывали проект на раннем этапе.</p><a href="downloads.html#archive">Архив →</a></article>
-<article data-kind="fw"><small>v4.0.4 · ESP32</small><h2>Архивный образ</h2><p>В двух публичных ветках сохранился одинаковый файл приложения с маркировкой 4.0.4. Для различения образов теперь можно сверить SHA-256.</p></article>
-<article data-kind="pc phone"><small>Осень 2026</small><h2>От рабочего стола к телефону</h2><p>В публичной демонстрации появились обзоры на ПК, карта устройств и деморежим Android.</p><a href="interfaces.html">Снимки интерфейса →</a></article>
-<article data-kind="hw test"><small>09–11.12.2026</small><h2>ESP32 на стенде</h2><p>Проверили восстановление конфигурации, повторные подключения Wi-Fi и операции с картой памяти.</p><a href="labs.html">AgriSwarm Labs →</a></article>
-<article data-kind="fw phone test"><small>10–12.12.2026</small><h2>Classic и несколько условий</h2><p>До четырёх условий в одном правиле, проверка свежести данных, отображение групп условий на Android. Разработка продолжается.</p><a href="system.html#lab">Попробовать правило →</a></article>
-<article data-kind="aeon fw"><small>12.12.2026 · В работе</small><h2>Отдельный профиль AEON</h2><p>Проверена сборка экспериментального профиля. В планах внешняя оперативная память и наблюдение за службами.</p><a href="aeon.html">Изучить слои →</a></article></section></main>
+<article data-kind="docs"><small>10.2025</small><h2 id="topic-2">Первые гиды</h2><p>В GitHub Releases появились три выпуска документации 1.1–1.3. Вместе они описывали проект на раннем этапе.</p><a href="downloads.html#archive">Архив →</a></article>
+<article data-kind="fw"><small>v4.0.4 · ESP32</small><h2 id="topic-3">Архивный образ</h2><p>В двух публичных ветках сохранился одинаковый файл приложения с маркировкой 4.0.4. Для различения образов теперь можно сверить SHA-256.</p></article>
+<article data-kind="pc phone"><small>Осень 2026</small><h2 id="topic-4">От рабочего стола к телефону</h2><p>В публичной демонстрации появились обзоры на ПК, карта устройств и деморежим Android.</p><a href="interfaces.html">Снимки интерфейса →</a></article>
+<article data-kind="hw test"><small>09–11.12.2026</small><h2 id="topic-5">ESP32 на стенде</h2><p>Проверили восстановление конфигурации, повторные подключения Wi-Fi и операции с картой памяти.</p><a href="labs.html">AgriSwarm Labs →</a></article>
+<article data-kind="fw phone test"><small>10–12.12.2026</small><h2 id="topic-6">Classic и несколько условий</h2><p>До четырёх условий в одном правиле, проверка свежести данных, отображение групп условий на Android. Разработка продолжается.</p><a href="system.html#lab">Попробовать правило →</a></article>
+<article data-kind="fw test"><small>12.12.2026 · Classic</small><h2 id="topic-7">v4.1.0-rc.1 · Foundation</h2><p>Проверили сохранение настроек и приём файлов при разных вариантах входных данных. Для выпуска остаются проверки на реальном оборудовании, включая отключение питания. Сборка пока недоступна для установки.</p><a href="labs.html">Какие проверки пройдены →</a></article>
+<article data-kind="aeon fw"><small>12.12.2026 · В работе</small><h2 id="topic-8">Отдельный профиль AEON</h2><p>Проверена сборка экспериментального профиля. В планах внешняя оперативная память и наблюдение за службами.</p><a href="aeon.html">Изучить слои →</a></article></section></main>
 
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html" aria-current="page">История</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html" aria-current="page">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
     <a class="qr-link magnify" href="assets/qr-history.svg"><img src="assets/qr-history.svg" width="104" height="104" loading="lazy" alt="QR · История"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>

@@ -2,16 +2,23 @@
 <html lang="ru" data-page="builder">
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Конструктор · AgriSwarm</title>
     <meta name="description" content="Отметьте задачи для одной зоны. Мы посчитаем сигналы и подготовим список для проверки совместимости.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Конструктор · AgriSwarm">
+    <meta property="og:description" content="Отметьте задачи для одной зоны. Мы посчитаем сигналы и подготовим список для проверки совместимости.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/builder.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="builder-en.html">
     <link rel="icon" href="assets/icon-144.png">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,18 +27,19 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>Конструктор</summary><div><a href="network.html">Сеть</a><a href="builder.html" aria-current="page">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a></div></details>
+            <details id="more"><summary>Конструктор</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html" aria-current="page">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
             <a class="download" href="downloads.html">Прошивка ↓</a>
         </nav>
-        <div class="prefs"><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="builder-en.html">EN</a></div>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="builder-en.html">EN</a></div>
     </div>
     </header>
     <main class="wrap" id="main"><section class="intro"><p class="label">Конструктор · Предварительная оценка</p><h1>Соберите <em>свой стенд</em></h1><p class="lead">Отметьте задачи для одной зоны. Мы посчитаем сигналы и подготовим список для проверки совместимости.</p></section>
-<section class="two-pane planner"><form class="panel" id="kit"><h2>Какая задача?</h2>
-<label>Место установки<select id="space"><option>Теплица</option><option>Открытая грядка</option><option>Учебный стенд</option></select></label>
+<section class="two-pane planner"><form class="panel" id="kit"><h2 id="topic-1">Какая задача?</h2>
+<label>Место установки<select id="space"><option>Теплица</option><option>Открытая грядка</option><option>Учебный стенд</option><option>Дом</option><option>Бочка</option><option>Сад</option><option>Птичник</option><option>Комнатные растения</option></select></label>
 <label>Одинаковых зон<select id="zones"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
 <label><input type="checkbox" name="climate" checked> Температура и влажность воздуха</label>
 <label><input type="checkbox" name="soil" checked> Влажность почвы</label>
+<label><input type="checkbox" name="level"> Сигнал уровня воды</label>
 <label><input type="checkbox" name="water"> Автоматический полив</label>
 <label><input type="checkbox" name="fan" checked> Вентиляция по температуре</label>
 <label><input type="checkbox" name="light"> Освещение по расписанию</label>
@@ -41,12 +49,12 @@
 <p class="note">Проверьте модель платы, доступные контакты, диапазоны датчиков и питание до покупки. Подбор не назначает GPIO и не подтверждает пригодность к монтажу.</p>
 <div class="actions"><button class="button primary" id="print-plan">Памятка в PDF ↓</button><button class="button ghost" id="paper">Печать</button></div>
 <a class="link" href="downloads.html">Сверить профиль →</a><br><a href="guide.html#quick" class="link">Подготовить стенд →</a></aside></section>
-<section class="section"><h2>Что проверить дальше</h2><p>Для первого опыта используйте индикатор. Автономная работа с насосом и переключение нагрузки требуют отдельной проверки и независимого отключения.</p>
+<section class="section"><h2 id="topic-2">Что проверить дальше</h2><p>Для первого опыта используйте индикатор. Автономная работа с насосом и переключение нагрузки требуют отдельной проверки и независимого отключения.</p>
 <a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/features.md">Каталог возможностей ↗</a></section></main>
 
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html" aria-current="page">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html" aria-current="page">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
     <a class="qr-link magnify" href="assets/qr-builder.svg"><img src="assets/qr-builder.svg" width="104" height="104" loading="lazy" alt="QR · Конструктор"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
