@@ -64,10 +64,15 @@
 .study-explain { margin-top:clamp(40px,6vw,94px); padding-top:clamp(40px,5vw,64px); border-top:1px solid var(--line); align-items:start; }
 .study-explain .link { display:inline-block; margin:18px 16px 0 0; }
 @media (prefers-reduced-motion:no-preference) {
-    .passes .flash { opacity:1; animation:wire-pulse 2.5s linear infinite; }
+    /* Один проход при появлении сигнала. Итог по-прежнему виден по лампе, рамке и подписи. */
+    .duet.in-view .passes .flash { stroke-dasharray:16 252; animation:wire-pulse .94s ease-in-out; }
     .house,.bulb,.shine { transition:fill .25s,border-color .25s,opacity .25s; }
 }
-@keyframes wire-pulse { to { stroke-dashoffset:-218; } }
+@keyframes wire-pulse {
+    from { stroke-dashoffset:16; opacity:0; }
+    15%,80% { opacity:1; }
+    to { stroke-dashoffset:-234; opacity:0; }
+}
 @media (max-width:1080px) {
     .workbench { grid-template-columns:minmax(0,1.25fr) minmax(338px,1fr); }
     .entry-main { grid-template-columns:minmax(0,1fr) 52px 76px; gap:8px; }

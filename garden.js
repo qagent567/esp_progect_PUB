@@ -18,14 +18,26 @@ $('#language').addEventListener('click', event => {
     event.currentTarget.hash = location.hash;
     event.currentTarget.search = location.search;
 });
+// Один векторный значок для ручного и автоматического выбора темы.
+const themeButton = $('#theme');
+themeButton.innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <g class="sun"><circle cx="12" cy="12" r="4.8"/>
+        <path d="M12 1.6v2M12 20.4v2M1.6 12h2M20.4 12h2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/>
+    </g>
+    <path class="moon" d="M20.7 14.8A9 9 0 0 1 9.1 3.4a9 9 0 1 0 11.6 11.4Z"/>
+    <g class="auto"><circle cx="12" cy="12" r="9"/>
+        <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+    </g>
+</svg>`;
 function drawTheme() {
     applyTheme();
     const label = {dark: tr('Тёмная','Dark'), light: tr('Светлая','Light'), auto: tr('По времени суток, 07–19','Local time, 07–19')}[colorMode];
-    $('#theme').textContent = {dark:'☾', light:'☀', auto:'◐'}[colorMode];
-    $('#theme').title = tr('Тема — ','Theme — ') + label + tr('. Переключить','. Change theme');
-    $('#theme').setAttribute('aria-label', $('#theme').title);
+    themeButton.dataset.mode = colorMode;
+    themeButton.title = tr('Тема — ','Theme — ') + label + tr('. Переключить','. Change theme');
+    themeButton.setAttribute('aria-label', themeButton.title);
 }
-$('#theme').onclick = () => {
+themeButton.onclick = () => {
     colorMode = {dark:'light',light:'auto',auto:'dark'}[colorMode];
     try { localStorage.setItem('agri-site-theme', colorMode); } catch {}
     drawTheme();

@@ -9,28 +9,31 @@ html[data-page=prototype][data-theme=light] { --lime:#81511c; --bg:#fff9ee; }
 .frond { width:154px; margin-top:20px; color:#bcf7a4; }
 .frond svg { display:block; }
 .frond path:not(.frond-signal), .frond g { opacity:.57; }
-.frond-signal { stroke:#d5ffb0; stroke-width:3; stroke-dasharray:11 265; filter:drop-shadow(0 0 4px #cfff8e); }
+.frond-signal { stroke:#d5ffb0; stroke-width:3; stroke-dasharray:11 265; stroke-dashoffset:-266; filter:drop-shadow(0 0 4px #cfff8e); }
 .hero .actions { margin-top:19px; gap:10px; }
 .hero .tour-start { background:#c0f481; color:#122713; font-weight:700; box-shadow:0 12px 50px #adff631a; }
-.hero .tour-start:hover { background:#d6ffa5; }
 .hero .primary { color:#eff9ea; background:#192920ba; border:1px solid #afdf9666; box-shadow:none; }
 .hero .primary:hover { background:#26432d; color:#fff; }
 .hero .primary::after,.hero .ghost { display:none; }
-.hero .scene::before { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
+.hero .scene::before { opacity:.66; content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
     background:radial-gradient(ellipse 36% 58% at 67% 26%,var(--daylight,#e7ca6c25),transparent),
         linear-gradient(116deg,transparent 46%,#fbffd812 49%,transparent 56%,#fbffd809 57%,transparent 61%); }
 html[data-period=night] .scene { --daylight:#859ffe2b; }
 html[data-period=evening] .scene { --daylight:#ff985c45; }
 @media (prefers-reduced-motion:no-preference) {
     .first-arrival img { animation:germinate .9s cubic-bezier(.2,.9,.3,1.2); }
-    .frond-signal { animation:send-signal 4.6s ease-in-out infinite; }
-    .hero .scene::before { animation:sunshine 12s ease-in-out infinite alternate; }
+    .frond-signal { animation:send-signal 1.55s .18s var(--ease) backwards; }
+    .hero .scene::before { animation:sunshine 1.85s cubic-bezier(.2,.58,.32,1); }
     .film-art.running #film-wire { animation:send-signal 9s linear infinite; }
-    .plot-pin[aria-pressed=true]::before { animation:ripple 2.8s ease-out infinite; }
+    .plot-pin[aria-pressed=true]::before { animation:ripple 1.15s ease-out both; }
 }
 @keyframes germinate { from { opacity:.1; transform:rotate(-24deg) scale(.6); } }
 @keyframes send-signal { from { stroke-dashoffset:10; } to { stroke-dashoffset:-266; } }
-@keyframes sunshine { from { opacity:.32; transform:translateX(-3%); } to { opacity:1; transform:translateX(3%); } }
+@keyframes sunshine {
+    from { opacity:0; transform:translateX(-6%); }
+    55% { opacity:1; }
+    to { opacity:.66; transform:translateX(0); }
+}
 @keyframes ripple { from { transform:scale(1); opacity:1; } to { transform:scale(1.7); opacity:0; } }
 
 /* Общий поиск, словарь и закладки. */

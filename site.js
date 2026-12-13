@@ -20,9 +20,27 @@ if ('IntersectionObserver' in window) {
             reveal.unobserve(target);
         }
     }, {rootMargin: '0px 0px -5% 0px'});
-    document.querySelectorAll('.flow, .editions, .columns, .section.split > *, .phones, .chooser').forEach(
+    document.querySelectorAll('.flow, .editions, .columns, .section.split > *, .phones, .chooser, .duet').forEach(
         element => reveal.observe(element)
     );
+}
+
+// Мягкая кромка только у интерактивных карточек. Кадры запрашиваются при движении мыши.
+const preciseLight = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+for (const card of document.querySelectorAll('.hub a, #catalog a, .editions article, .results > a')) {
+    let frame = 0;
+    let x, y;
+    card.addEventListener('pointermove', event => {
+        if (!preciseLight.matches || event.pointerType === 'touch') return;
+        x = event.clientX;
+        y = event.clientY;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--spot', Math.round(x - rect.left) + 'px ' + Math.round(y - rect.top) + 'px');
+        });
+    }, {passive: true});
 }
 
 function setMenu(open) {
@@ -55,6 +73,12 @@ if (concept) {
         ['assets/modules-concept.webp', tr('Концепт · Два мини-парника','Concept · Two greenhouses'), tr('Два закрытых парника на общем стенде','Two closed greenhouses on a shared stand')]
     ];
     const scene = concept.parentElement;
+    for (const pin of scene.querySelectorAll('.pin')) {
+        const light = document.createElement('i');
+        light.className = 'part-light';
+        light.setAttribute('aria-hidden', 'true');
+        pin.after(light);
+    }
     const caption = document.querySelector('#concept-name');
     let current = 0;
     let request = 0;
