@@ -77,9 +77,25 @@
                 else items[Math.min(items.length-1,i+(e.key==='ArrowUp'?-1:1))].focus();
             }
         });
-        dialog.querySelector('button').onclick=()=>dialog.close();
+        const dismiss=dialog.querySelector('button');
+        dismiss.setAttribute('aria-label',tr('Закрыть поиск','Close search'));
+        dismiss.onclick=()=>dialog.close();
         dialog.onclick=e=>{ if(e.target===dialog)dialog.close(); };
-        dialog.onclose=()=>dialog.remove();
+        // Экранная клавиатура уменьшает видимую область без изменения высоты страницы.
+        const viewport=window.visualViewport;
+        function fitKeyboard() {
+            if (!viewport) return;
+            dialog.style.setProperty('--view-height', viewport.height+'px');
+            dialog.style.setProperty('--view-top', viewport.offsetTop+'px');
+        }
+        fitKeyboard();
+        viewport?.addEventListener('resize', fitKeyboard);
+        viewport?.addEventListener('scroll', fitKeyboard);
+        dialog.onclose=()=>{
+            viewport?.removeEventListener('resize', fitKeyboard);
+            viewport?.removeEventListener('scroll', fitKeyboard);
+            dialog.remove();
+        };
         document.body.append(dialog);
         find();
         dialog.showModal();

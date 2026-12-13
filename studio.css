@@ -126,3 +126,51 @@
     .entry,.house { transition:none; }
 }
 html:not(.js) :is(.work-tools,.conditions,.answer,.scenarios,#open-workshop) { display:none; }
+
+/* Ползунки и состояние правила остаются доступны при работе пальцами. */
+@media (max-width:900px), (pointer:coarse) and (max-width:1366px) {
+    .entry-main input[type=range], .age input[type=range] { min-height:40px; }
+    .entry-main select, .entry-main .limit, #lesson-url { font-size:16px; min-height:44px; }
+    .drop-line { width:42px; height:42px; }
+    .work-tools .pills { gap:7px; }
+    .entry { padding-block:11px; }
+}
+@media (max-width:880px) {
+    .live-check { top:calc(var(--bar-height,64px) + 1px); padding-block:7px; }
+    .conditions :is(input,select,button) { scroll-margin-top:59px; }
+    .work-tools { margin:16px 0; }
+}
+@media (max-width:559px) {
+    .work-tools .pills { width:100%; display:grid; grid-template-columns:1fr 1.32fr; }
+    .work-tools .pills button { padding:7px 6px; line-height:1.3; }
+    .work-tools { gap:0; }
+    .scenarios { width:100%; }
+    .scenarios [data-run] { flex:1; padding:8px 5px; }
+    .house-name,.answer { font-size:clamp(.76rem,3.6vw,.95rem); }
+    .answer small { font-size:.78rem; }
+    .entry-main { grid-template-columns:minmax(0,1fr) 48px 74px; }
+    .entry-main input[type=range] { flex:1 0 100%; }
+    .entry-main .measure { line-height:1.12; }
+    .entry-main>div { gap:0; }
+}
+@media (min-width:640px) and (max-width:880px) {
+    .workbench { grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr); gap:14px; }
+    .outcome { position:sticky; top:calc(var(--bar-height,64px) + 13px); }
+    .live-check { display:none; }
+    .outcome,.conditions { padding:14px; }
+    .house-name,.answer { padding:10px 7px; font-size:.81rem; }
+    .entry-main { grid-template-columns:minmax(0,1fr) 48px 72px; gap:6px; }
+    .entry-main>div { flex-wrap:wrap; gap:0; }
+    .entry-main input[type=range] { flex:1 0 100%; }
+    .entry-main .limit,.entry-main select { padding-inline:5px; }
+    .condition-read { line-height:1.38; }
+    .entry-name { font-size:.9rem; gap:6px; }
+    .work-tools .pills button { padding:8px 11px; }
+}
+@media (min-width:640px) and (max-width:960px) and (max-height:520px) {
+    .outcome { top:62px; }
+    .work-tools { margin:8px 0; }
+    .work-tools button { font-size:.86rem; }
+    .house-name,.answer { padding-block:7px; }
+    .flow-caption p { line-height:1.38; font-size:.91rem; }
+}

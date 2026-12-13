@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const more = $('#more');
 document.addEventListener('click', event => {
-    if (!more.contains(event.target)) more.open = false;
+    if (!nav.classList.contains('open') && !more.contains(event.target)) more.open = false;
 });
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && more.open) {
@@ -12,7 +12,7 @@ document.addEventListener('keydown', event => {
     }
 });
 document.addEventListener('focusin', event => {
-    if (!more.contains(event.target)) more.open = false;
+    if (!nav.classList.contains('open') && !more.contains(event.target)) more.open = false;
 });
 $('#language').addEventListener('click', event => {
     event.currentTarget.hash = location.hash;

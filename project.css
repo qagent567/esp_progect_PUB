@@ -198,3 +198,84 @@
         transition:background-position .65s var(--ease), background-color .25s, box-shadow .3s, transform .26s var(--ease);
     }
 }
+
+/* Телефон. Фотография и перелистывание остаются рядом, даже если текст переносится. */
+@media (max-width:740px) and (orientation:portrait), (max-width:559px) {
+    .hero { display:flex; flex-direction:column; align-items:stretch; padding:0 0 22px; }
+    .hero .hero-inner, .hero .hero-copy { display:contents; }
+    .hero .hero-copy > *, .hero .viewer { width:min(89%,520px); align-self:center; pointer-events:auto; }
+    .hero .hero-copy .label { order:0; margin:clamp(22px,6vw,34px) 0 0; font-size:clamp(.61rem,2.7vw,.74rem); gap:11px; }
+    .hero h1 { order:1; margin:12px 0 0; font-size:clamp(2rem,10.35vw,3.75rem); line-height:1.01; }
+    .hero .scene { order:2; width:min(100%,610px); height:auto; aspect-ratio:3/2; align-self:center; margin:4px 0 0; }
+    .hero .scene img { mask-image:linear-gradient(transparent,#000 7%,#000 86%,transparent); }
+    .hero .scene::after { background:linear-gradient(0deg,#0a12104d,transparent 21%); }
+    .hero .viewer { order:3; position:relative; inset:auto; margin:-8px 0 0; gap:9px; }
+    .hero .viewer span {
+        display:flex; flex-direction:column; align-items:flex-start; gap:7px;
+        margin:0 auto 0 0; color:#d1dcd5; font-size:.79rem; line-height:1.25; text-shadow:none;
+    }
+    .hero .viewer span::before {
+        content:""; width:40px; height:3px; border-radius:2px;
+        background:linear-gradient(90deg,#c0f481 44%, transparent 44% 56%, #537061 56%);
+    }
+    .hero:has(#concept[src*="modules-concept"]) .viewer span::before { transform:scaleX(-1); }
+    .hero .viewer button { flex:none; background:#14221cb8; border-color:#465d4b; }
+    .hero .hero-copy .lead { order:4; max-width:520px; margin:15px 0 0; font-size:1rem; line-height:1.48; }
+    .hero .frond { display:none; }
+    .hero .hero-copy .actions { order:5; margin-top:18px; display:grid; grid-template-columns:1fr; gap:9px; justify-items:stretch; }
+    .hero .actions .button:not(.ghost) { padding:10px 12px; min-height:48px; font-size:.95rem; gap:14px; }
+    .hero .actions .primary { background:#13241d; border:1px solid #486349; color:#f1f9ed; }
+    .hero .actions .primary:is(:active,:hover) { background:#23422e; color:#f1f9ed; }
+    .hero .hero-copy .current { order:6; line-height:1.32; margin:6px 0 0; padding:12px 0; text-align:center; font-size:.84rem; }
+    .pin[data-part-id="0"][aria-expanded=true] ~ #piece { bottom:14px; }
+    .pin[data-part-id="1"][aria-expanded=true] ~ #piece { top:5px; }
+    .pin[data-part-id="2"][aria-expanded=true] ~ #piece { top:8px; }
+}
+@media (min-width:520px) and (max-width:740px) and (orientation:portrait) {
+    .hero .hero-copy .actions { grid-template-columns:1.14fr 1fr; }
+    .hero .actions .button:not(.ghost) { gap:8px; font-size:.9rem; }
+}
+@media (max-width:359px) {
+    .hero .hero-copy .label { margin-top:17px; }
+    .hero .viewer { margin-top:-3px; }
+    .hero .viewer span { font-size:.72rem; }
+    .hero .hero-copy .lead { margin-top:10px; font-size:.95rem; }
+    .hero .hero-copy .current { font-size:.76rem; }
+}
+/* Альбомная ориентация. Переход к знакомству и сама модель рядом с заголовком. */
+@media (min-width:560px) and (max-width:740px) and (orientation:landscape),
+       (min-width:741px) and (max-width:960px) and (max-height:520px) {
+    .hero {
+        display:grid; grid-template-columns:46% 54%; grid-template-rows:auto auto auto auto auto;
+        padding:20px 0 14px max(4vw,env(safe-area-inset-left)); align-items:center;
+    }
+    .hero .hero-inner, .hero .hero-copy { display:contents; }
+    .hero .hero-copy > * { grid-column:1; pointer-events:auto; }
+    .hero .label { grid-row:1; font-size:clamp(.56rem,1.35vw,.67rem); margin:0; gap:9px; letter-spacing:.1em; }
+    .hero h1 { grid-row:2; font-size:4.95vw; margin:10px 0; line-height:1.05; }
+    .hero .hero-copy .lead { grid-row:3; font-size:clamp(.88rem,1.82vw,1rem); margin:0; line-height:1.42; max-width:none; }
+    .hero .frond { display:none; }
+    .hero .hero-copy .actions { grid-row:4; margin:12px 0 0; gap:0; max-width:none; }
+    .hero .actions .button:not(.ghost) { min-height:44px; padding:9px 15px; font-size:.88rem; gap:11px; }
+    .hero .actions .primary, .hero .actions .primary:hover { border:0; background:none; color:#f1f9ed; }
+    .hero .hero-copy .current { grid-row:5; font-size:.77rem; margin:0; padding:6px 0; }
+    .hero .scene {
+        grid-column:2; grid-row:1/5; position:relative; inset:auto; translate:none; width:100%; height:auto;
+        aspect-ratio:3/2; margin:0; align-self:center;
+    }
+    .hero .scene img { mask-image:linear-gradient(transparent,#000 8%,#000 84%,transparent); }
+    .hero .scene::after { background:linear-gradient(90deg,#0a1210,transparent 15%); }
+    .hero .hero-inner .viewer {
+        grid-column:2; grid-row:5; position:static; justify-self:center; align-self:start;
+        gap:6px; margin:-10px max(8px,env(safe-area-inset-right)) 0 0;
+    }
+    .hero .viewer span { font-size:.76rem; line-height:1.22; margin-right:4px; }
+    #piece { padding:12px; font-size:.85rem; width:90%; right:5%; top:8%; }
+    .pin[data-part-id="0"][aria-expanded=true] ~ #piece { top:auto; bottom:3%; }
+}
+@media (min-width:901px) and (max-width:1160px) and (pointer:coarse) and (min-height:521px) {
+    .hero .hero-copy .actions { max-width:41vw; }
+    .hero .hero-copy .lead { max-width:40vw; }
+    .hero-inner { padding-block:46px 58px; }
+    .hero .hero-copy .button { min-height:48px; }
+}

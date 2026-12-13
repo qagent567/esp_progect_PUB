@@ -46,7 +46,9 @@ for (const card of document.querySelectorAll('.hub a, #catalog a, .editions arti
 function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
-    if (!open) document.querySelector('#more').open = false;
+    // На узком экране вложенные ссылки видны сразу, в том числе без ::details-content.
+    document.querySelector('#more').open = open && matchMedia('(max-width:900px)').matches;
+    if (open) nav.scrollTop = 0;
 }
 
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));

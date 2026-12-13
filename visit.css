@@ -278,13 +278,12 @@ body.is-show { overflow:hidden; }
 @media(max-width:430px) {
     .top .brand { font-size:1.08rem; }
     .brand img { margin-right:6px; width:28px; }
-    .top .prefs > * { width:32px; }
-    .top #menu { font-size:.81rem; }
+    .top .prefs > * { width:40px; }
 }
 @media(max-width:365px) {
     .top .brand { font-size:1rem; }
     .top .brand img { width:22px; margin-right:4px; }
-    .top .prefs > * { width:29px; }
+    .top .prefs > * { width:38px; }
     .view-bar .pills button { font-size:.78rem; padding:8px; }
     .device-row { grid-template-columns:1fr 1fr; }
     .device-row button:first-child { grid-column:1/-1; }
@@ -292,4 +291,191 @@ body.is-show { overflow:hidden; }
 }
 @media print {
     .board-controls,.x-ray,.bookmark,#notebook,.done-step,.quick-find,.definition-popup { display:none; }
+}
+
+/* Телефон и сенсорный планшет. На широком экране с мышью остаётся исходная шапка. */
+@media (max-width:900px), (pointer:coarse) and (max-width:1366px) {
+    .prefs > *, #menu, .brand { min-height:44px; }
+    .prefs > * { width:44px; }
+    .prefs > :focus-visible { outline-offset:-3px; }
+    :is(.pills,.sim-head,.view-bar,.film-bottom,.board-controls) :is(button,a,select),
+    #cinema, #clear-badges, .quick-find button, #share-run, .rule-actions button { min-height:44px; }
+    input[type=range] { min-height:40px; touch-action:pan-y pinch-zoom; }
+    :is(input:not([type]),input[type=search],input[type=text],input[type=number],select),
+    .quick-find input, .library input, .sim-head select, .sim-grid select, #kit select { font-size:16px; }
+    .quick-find[open] {
+        --edge:clamp(8px,2vw,16px);
+        position:fixed; inset:calc(var(--view-top,0px) + var(--edge)) 0 auto; margin:0 auto;
+        display:flex; flex-direction:column; padding:14px;
+        max-height:calc(var(--view-height,100dvh) - 2 * var(--edge)); overflow:hidden;
+    }
+    .quick-find > div { flex-shrink:0; gap:10px; }
+    .quick-find input { padding:11px; }
+    .quick-find input:focus-visible { outline-width:2px; outline-offset:2px; }
+    .quick-find p { margin:10px 4px 5px; }
+    .quick-find > div button { width:44px; height:44px; padding:0; font-size:0; }
+    .quick-find > div button::after { content:'×'; font-size:1.45rem; line-height:1; }
+    .quick-find ul { max-height:min(65dvh,590px); min-height:0; }
+    .quick-find li + li { border-top:1px solid var(--line); }
+    .quick-find li a { padding:10px 5px; min-height:44px; line-height:1.35; }
+    .quick-find li a:focus-visible { outline-offset:-2px; }
+    .quick-find small { font-size:.87rem; }
+    :is(a,button,summary,select,input[type=range]) { -webkit-tap-highlight-color:transparent; }
+    :is(.prefs > *,#menu,.film-bottom a,.film-bottom button,.viewer button,#nav a):active { background-color:var(--quiet); }
+    .hero .viewer button:active { background:#213729; }
+}
+@media (max-width:900px) {
+    :root { --bar-height:64px; scroll-padding-top:calc(var(--bar-height) + 13px); }
+    .top { min-height:var(--bar-height); width:92%; gap:6px; }
+    .brand { margin-right:auto; }
+    .prefs { margin-left:0; gap:0; }
+    #menu { justify-content:center; padding-inline:4px; }
+    #nav.open {
+        --cols:2; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:5px 9px;
+        max-height:calc(100dvh - var(--bar-height) - 1px);
+        padding:12px max(4vw,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));
+        border-radius:0 0 22px 22px; box-shadow:0 20px 36px #0004,0 55vh 0 55vh #040d092e;
+        background:var(--bg); border-top:1px solid var(--line);
+    }
+    #nav.open #more > div { grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:5px 9px; }
+    #nav.open a:not(.download) {
+        display:flex; align-items:center; justify-content:space-between; min-height:45px;
+        font-size:.95rem; line-height:1.25; padding:9px 12px;
+        border-radius:12px; background:var(--panel);
+    }
+    #nav.open a:not(.download)::after { display:none; }
+    #nav.open a[aria-current]:not(.download) { background:var(--quiet); box-shadow:inset 3px 0 var(--lime); }
+    #nav.open a:not(.download):active { background:var(--quiet); }
+    #nav.open .download { min-height:46px; margin-top:6px; }
+    #nav.open a:focus-visible { outline-offset:-3px; }
+}
+@media (max-width:410px) {
+    .top { width:94%; gap:3px; }
+    #menu { font-size:.88rem; padding-inline:2px; }
+}
+@media (max-width:359px) {
+    #menu { font-size:0; gap:0; width:44px; }
+    #nav.open a:not(.download) { font-size:.88rem; padding-inline:10px; }
+}
+@media (min-width:560px) and (max-width:900px) {
+    #nav.open { --cols:4; }
+    #nav.open a:not(.download) { padding-inline:10px; font-size:clamp(.85rem,2vw,.97rem); }
+}
+@media (max-height:520px) and (max-width:960px) {
+    :root { --bar-height:52px; scroll-padding-top:62px; }
+    .top { min-height:52px; }
+    .brand img { width:30px; margin-right:7px; }
+    .brand { font-size:1.18rem; }
+    #nav.open { padding-block:7px max(8px,env(safe-area-inset-bottom)); gap:4px 7px; }
+    #nav.open #more > div { gap:4px 7px; }
+    #nav.open a:not(.download), #nav.open .download { min-height:42px; padding-block:7px; }
+    #nav.open .download { margin-top:2px; }
+    .quick-find[open] { padding:10px 14px; }
+    .quick-find input { padding-block:8px; }
+    .quick-find p { margin:5px 0 2px; }
+}
+@media (min-width:901px) and (max-width:1366px) and (pointer:coarse) {
+    .top { width:94%; min-height:72px; }
+    nav > a:not(.download), #more summary { padding-block:12px; }
+    #more > div { max-height:calc(100dvh - 88px); overflow:auto; overscroll-behavior:contain; }
+    #more a { display:flex; align-items:center; min-height:44px; }
+    .prefs { gap:0; }
+    .prefs > * { width:40px; }
+}
+
+/* В экскурсии оставляем рядом кадр и управление. */
+@media (max-width:900px), (pointer:coarse) and (max-width:1366px) {
+    .film-bottom > div { gap:7px; }
+    .film-bottom :is(#prev-step,#next-step) { width:44px; padding-inline:0; font-size:1.1rem; }
+    #chapters button { height:36px; }
+    .film-copy .label { margin-bottom:8px; }
+    .film-copy { min-height:0; }
+    .film-copy h2 { margin:8px 0 12px; }
+    .film-bar, .film-bottom { padding-block:9px; }
+    .film-art { min-height:0; }
+    #adjust input { margin-block:0; }
+    .film-frame .film-copy { align-self:center; }
+    #demo .setup input[type=range] { margin-block:2px 8px; }
+    .device-row button, .lcd-actions button, #demo-reset { min-height:44px; }
+}
+@media (max-width:560px) {
+    .film-copy, .cinema .film-copy { padding:17px; }
+    .film-bar { gap:2px 6px; }
+    #chapters button { height:32px; }
+    .film-bottom { gap:5px; }
+    .film-bottom #replay,.film-bottom #skip-film { font-size:.85rem; padding-inline:10px; }
+    .film-copy h2,.cinema .film-copy h2 { font-size:clamp(1.38rem,6.25vw,1.7rem); }
+    #chapter-text { line-height:1.45; }
+    .sim-head { padding:10px 12px; gap:6px; }
+    .sim-head .sim-actions { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+    .sim-head .sim-actions > * { min-width:0; width:100%; padding-inline:6px; }
+    .sim-head #play { min-width:0; }
+    #clock { font-size:1.45rem; }
+    .view-bar { padding:10px 12px; }
+    .view-bar .pills { width:100%; display:grid; grid-template-columns:1.16fr 1.34fr .65fr .72fr; gap:5px; }
+    .view-bar .pills button { padding:7px 3px; }
+    #zone { padding-block:9px; }
+    #demo-note { margin:0 14px 12px; font-size:.85rem; line-height:1.4; }
+    #readings { padding:9px 5px; gap:6px; }
+    .outputs { padding:10px 6px; }
+    .outputs span { gap:2px; }
+    .sim-grid .setup { padding:17px; }
+    #story { margin:12px 0; }
+    .time-bar { gap:8px; }
+    .time-bar input { min-width:64px; }
+}
+@media (max-width:359px) {
+    .sim-head .sim-actions { grid-template-columns:1fr 1.08fr 1fr; }
+    .sim-head .sim-actions button { font-size:.8rem; padding-inline:2px; }
+    .sim-head #speed { padding-inline:1px; }
+    .view-bar .pills { grid-template-columns:1fr 1fr; }
+}
+@media (min-width:680px) and (max-width:900px) {
+    .film-frame { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+    .film-copy { padding:20px; }
+    .film-copy h2 { font-size:1.65rem; }
+    .film-art .film-values { padding:6px 10px; }
+    .film-values strong { font-size:1.2rem; }
+    .film-values span { font-size:.8rem; }
+    #demo[data-view=field] .sim-grid { grid-template-columns:minmax(0,1.42fr) minmax(255px,1fr); }
+    #demo .sim-grid .setup { padding:14px; }
+    #demo .sim-grid .setup #story { margin-block:10px; line-height:1.42; }
+    #demo .outputs, #demo #readings {
+        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); flex:1;
+        align-items:center; gap:5px; padding:10px 7px; font-size:.82rem;
+    }
+    #demo .outputs span + span { border-left:1px solid #cee6d92b; }
+    #demo .outputs span { display:flex; flex-direction:column; gap:3px; text-align:center; overflow-wrap:anywhere; }
+    #demo .outputs span::before { display:none; }
+    #demo .outputs span::after { content:attr(data-state); }
+    .sim-head,.view-bar { padding:10px 16px; }
+}
+@media (min-width:560px) and (max-width:960px) and (max-height:520px) {
+    .experiment { width:95%; }
+    .film-frame { grid-template-columns:clamp(40%,calc((100dvh - 184px) * 1.83),54%) minmax(0,1fr); }
+    .film-copy, .cinema .film-copy { padding:12px 14px; }
+    .film-copy .label { margin-bottom:4px; font-size:.65rem; }
+    .film-copy h2, .cinema .film-copy h2 { font-size:clamp(1.2rem,2.8vw,1.6rem); margin:4px 0 8px; }
+    #chapter-text, .cinema #chapter-text { font-size:.91rem; line-height:1.4; }
+    .film-art .film-values { padding:5px 9px; border-radius:9px; }
+    .film-values strong { font-size:1.1rem; }
+    .film-values span { font-size:.73rem; }
+    .film-bar, .film-bottom { gap:6px; padding:4px 10px; }
+    #chapters { order:0; flex:1; max-width:55%; gap:4px; }
+    .film-bottom > div { width:auto; }
+    #cinema,.film-bottom button,.film-bottom #skip-film { font-size:.83rem; padding:7px 10px; }
+    #player #film-play { min-width:104px; }
+    .film-bottom > div { gap:5px; }
+    #adjust { margin-top:8px; }
+    .sim-head { display:flex; justify-content:space-between; padding:6px 13px; }
+    .sim-head > div { width:auto; }
+    #clock { font-size:1.3rem; }
+    .view-bar { gap:8px; padding:6px 12px; }
+    .view-bar .pills button { font-size:.85rem; padding:7px 10px; }
+    #zone { width:auto; padding:8px; }
+    #demo-note { margin:0 12px 8px; }
+    #demo .sim-grid .setup { padding:13px; }
+    #demo .sim-grid .setup #story { margin:8px 0; line-height:1.35; }
+    .study-explain { margin-top:32px; }
+    #demo:is(:fullscreen,.stage-full) .sim-head { padding-block:4px; }
 }
