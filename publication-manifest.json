@@ -1,7 +1,7 @@
 {
-  "edition": "2026-12-12-public-guide",
-  "reviewed_on": "2026-12-12",
-  "reviewed_development_version": "v4.0.6.0",
+  "edition": "2026-12-13-public-guide",
+  "reviewed_on": "2026-12-13",
+  "reviewed_development_version": "v4.1.0-rc.1",
   "repository": "https://github.com/qagent567/esp_progect_PUB",
   "purpose": "Публичная пользовательская документация; текущая разработка отделена от доступных выпусков. В эту редакцию не входят исходники прошивки и бинарники.",
   "files": [

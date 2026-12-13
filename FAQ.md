@@ -12,7 +12,7 @@
 
 ## Где скачать прошивку?
 
-В [официальных выпусках](https://github.com/qagent567/esp_progect_PUB/releases). На 12 декабря там опубликована документация. Установочный комплект v4.0.6.0 ещё готовится. [Как распознать подходящий образ](docs/firmware.md).
+В [официальных выпусках](https://github.com/qagent567/esp_progect_PUB/releases). На 13 декабря там опубликована документация. Установочный комплект Classic v4.1.0-rc.1 ещё не выпущен. [Профили и архив](https://qagent567.github.io/esp_progect_PUB/downloads.html#archive). [Как распознать подходящий образ](docs/firmware.md).
 
 ## Как выбрать между Classic и AEON?
 

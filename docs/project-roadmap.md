@@ -2,6 +2,8 @@
 
 [Главная](../README.md) · [Редакции](editions.md) · [Полученные результаты](project-status.md)
 
+[Этапы разработки на сайте AgriSwarm](https://qagent567.github.io/esp_progect_PUB/labs.html#roadmap) · [Проверки после RC1](https://qagent567.github.io/esp_progect_PUB/labs.html#core-sd)
+
 ## Classic · от стенда к воспроизводимому комплекту
 
 | Следующий опыт | Критерий готовности |

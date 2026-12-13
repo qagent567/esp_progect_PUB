@@ -2,9 +2,11 @@
 
 **Задайте условия на телефоне или ПК. Измерения и локальные решения остаются на плате.** AgriSwarm — инженерный прототип VIS-COMPANY для мини-парников, участков и учебных стендов.
 
-[Сайт проекта](https://qagent567.github.io/esp_progect_PUB/) · [Попробовать правило](https://qagent567.github.io/esp_progect_PUB/system.html#lab) · [Прошивка и совместимость](docs/firmware.md) · [Все инструкции](00_Master_Index.md)
+**[Открыть сайт AgriSwarm →](https://qagent567.github.io/esp_progect_PUB/)** · [Экскурсия за минуту](https://qagent567.github.io/esp_progect_PUB/tour.html#player) · [Мастерская правил](https://qagent567.github.io/esp_progect_PUB/studio.html) · [Испытания](https://qagent567.github.io/esp_progect_PUB/labs.html)
 
-![Два мини-парника с собственной электроникой, визуализация концепта](assets/modules-concept.png)
+**Classic v4.1.0-rc.1 Foundation** проходит испытания. Установочный комплект этой версии ещё не выпущен. [Проверить доступность прошивок](https://qagent567.github.io/esp_progect_PUB/downloads.html#archive) · [Все инструкции](00_Master_Index.md)
+
+[![Два мини-парника, визуализация концепта. Перейти на сайт AgriSwarm](assets/modules-concept.png)](https://qagent567.github.io/esp_progect_PUB/)
 
 *Концепт будущего стенда. На изображении показан замысел корпуса. Результаты работы оборудования приведены [в журнале испытаний](docs/project-status.md).*
 
@@ -12,8 +14,9 @@
 
 | Хочу | Первый шаг |
 |---|---|
-| Разобраться за минуту | [Поменять температуру и влажность в виртуальной теплице](https://qagent567.github.io/esp_progect_PUB/system.html#lab) |
-| Попробовать без платы | [Демо Android со снимками экрана](инструкции/README.md) |
+| Разобраться за минуту | [Пройти экскурсию от датчика до действия](https://qagent567.github.io/esp_progect_PUB/tour.html#player) |
+| Попробовать без платы | [Сравнить две теплицы](https://qagent567.github.io/esp_progect_PUB/studio.html#compare) · [Шесть заданий](https://qagent567.github.io/esp_progect_PUB/greenhouse.html#challenges) · [Демо Android](инструкции/README.md) |
+| Подобрать комплект | [Выбрать объект на карте участка](https://qagent567.github.io/esp_progect_PUB/estate.html) → [Подготовить список оборудования](https://qagent567.github.io/esp_progect_PUB/builder.html) |
 | Подключить ESP32 | [Выбор комплекта](docs/firmware.md) → [питание и выходы](docs/hardware-safety.md) → [первое правило](docs/getting-started.md) |
 | Проверить возможности | [Каталог устройств и функций](docs/features.md) · [ПК и Android](docs/interfaces.md) · [LCD](docs/display.md) |
 | Найти причину сбоя | [Диагностика](docs/diagnostics.md) · [Вопросы и ответы](FAQ.md) · [Поддержка](SUPPORT.md) |
@@ -24,7 +27,7 @@
 
 ![Три сочетания температуры и влажности. Сравнение результатов И и ИЛИ](assets/logic.svg)
 
-В декабрьской разработке Classic одно правило учитывает до четырёх условий. Плата проверяет свежесть данных. Если показания устарели, важно отдельно определить поведение уже включённого выхода. [Как работают условия и два порога](docs/automation.md) · [Примеры применения](docs/use-cases.md)
+В Classic v4.1.0-rc.1 одно правило учитывает до четырёх условий. Плата проверяет свежесть данных. Если показания устарели, важно отдельно определить поведение уже включённого выхода. [Как работают условия и два порога](docs/automation.md) · [Примеры применения](docs/use-cases.md)
 
 ## Две редакции AgriSwarm
 
@@ -36,8 +39,8 @@
 
 <a id="status"></a>
 
-## Готовность на 12 декабря 2026 года
+## Готовность на 13 декабря 2026 года
 
-Ориентир разработки — **v4.0.6.0**. В GitHub Releases опубликованы три выпуска документации. Подтверждённого установочного комплекта этой версии пока нет. Готовые образы ESP32 будут распространяться по [лицензии проекта](LICENSE). Исходники прошивки и приложений закрыты.
+В GitHub Releases опубликованы три выпуска документации. На сайте отдельно отмечены архивные файлы. [Новые опыты с SD](https://qagent567.github.io/esp_progect_PUB/labs.html#core-sd) проводились после подготовки RC1. Готовые образы ESP32 будут распространяться по [лицензии проекта](LICENSE). Исходники прошивки и приложений закрыты.
 
 [Проверить выпуски](https://github.com/qagent567/esp_progect_PUB/releases) · [Результаты испытаний](docs/project-status.md) · [Как помочь](CONTRIBUTING.md) · [Безопасность](SECURITY.md)
