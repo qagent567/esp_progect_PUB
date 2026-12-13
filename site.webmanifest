@@ -1,0 +1,19 @@
+{
+    "name": "AgriSwarm · ESP32",
+    "short_name": "AgriSwarm",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0a1210",
+    "theme_color": "#0a1210",
+    "icons": [
+        {"src":"assets/icon-144.png","sizes":"144x144","type":"image/png"},
+        {"src":"assets/vis-symbol.png","sizes":"1254x1254","type":"image/png"}
+    ],
+    "shortcuts": [
+        {"name":"Мастерская правил","url":"./studio.html"},
+        {"name":"Учебная теплица","url":"./greenhouse.html"},
+        {"name":"AgriSwarm Labs","url":"./labs.html"}
+    ]
+}

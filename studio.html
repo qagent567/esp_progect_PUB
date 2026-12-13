@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru" data-page="studio">
+<head>
+    <meta charset="utf-8">
+<link rel="canonical" href="https://qagent567.github.io/esp_progect_PUB/studio.html">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Мастерская · AgriSwarm</title>
+    <meta name="description" content="Обе платы получили одинаковые показания. Сравните два способа решить, когда подать сигнал на индикатор. Числа в примере вымышлены. Связи с оборудованием нет.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Мастерская · AgriSwarm">
+    <meta property="og:description" content="Обе платы получили одинаковые показания. Сравните два способа решить, когда подать сигнал на индикатор. Числа в примере вымышлены. Связи с оборудованием нет.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/studio.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="studio-en.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icon-144.png">
+    <meta property="og:site_name" content="AgriSwarm">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css"><link rel="stylesheet" href="studio.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
+        <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
+            <details id="more"><summary>Мастерская</summary><div><a href="tour.html">Экскурсия</a><a href="studio.html" aria-current="page">Мастерская</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
+            <a class="download" href="downloads.html">Прошивка ↓</a>
+        </nav>
+        <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="studio-en.html">EN</a></div>
+    </div>
+    </header>
+    <main id="main" class="wrap maker">
+<section class="intro">
+    <p class="label signal">Мастерская правил · Учебная модель Classic</p>
+    <h1>Две теплицы, <em>одно утро</em></h1>
+    <p class="lead">Обе платы получили одинаковые показания. Сравните два способа решить, когда подать сигнал на индикатор. Числа в примере вымышлены. Связи с оборудованием нет.</p>
+</section>
+<section id="compare">
+    <div class="work-tools"><div class="pills scenarios" aria-label="Примеры">
+        <button data-run="warm">Жарко</button><button data-run="wet">Жарко и влажно</button>
+        <button data-run="cool">Прохладно</button><button data-run="lost">Влажность устарела</button>
+    </div>
+    <button id="share-run" type="button">Поделиться опытом ↗</button></div>
+    <div id="shared" hidden><label for="lesson-url">Ссылка содержит только настройки учебных датчиков. Скопируйте её или откройте на другом устройстве.</label><input type="url" readonly id="lesson-url"><p id="link-status" role="status"></p></div>
+    <div class="workbench">
+        <div class="outcome">
+            <div class="duet" id="pair">
+    <svg width="0" height="0" aria-hidden="true" class="pair-symbols" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <lineargradient id="twilight" x2="0" y2="1"><stop stop-color="#306d79"></stop><stop offset="1" stop-color="#dbbe80"></stop></lineargradient>
+            <lineargradient id="glazing" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#d1fff1" stop-opacity=".5"></stop><stop offset=".45" stop-color="#92dcd0" stop-opacity=".23"></stop><stop offset="1" stop-color="#123f37" stop-opacity=".6"></stop></lineargradient>
+            <lineargradient id="sprout" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#c2e47a"></stop><stop offset="1" stop-color="#34946a"></stop></lineargradient>
+            <g id="starter"><path d="M0 0 Q-6-21 2-48" stroke="#bbd984" stroke-width="3" fill="none"></path>
+                <path fill="url(#sprout)" d="M-1-8Q-24-4-27-24Q-9-25-1-8M-2-13Q2-32 22-29Q20-14-2-13M-1-28Q-18-26-21-42Q-4-42-1-28M-1-33Q5-51 19-45Q17-35-1-33M1-41Q-6-56 4-63Q12-55 1-41"></path>
+                <g fill="#f0a061"><circle cx="6" cy="-13" r="5"></circle><circle cx="-4" cy="-17" r="4"></circle></g>
+            </g>
+            <g id="glasshouse">
+                <path fill="#174237" d="M0 149l92-33 92 6 144-40 69 44 63-8v118H0z"></path>
+                <path fill="#225d4b" d="M0 109Q105 61 277 146L460 106V220H0z"></path>
+                <ellipse cx="227" cy="238" rx="337" ry="82" fill="#123a32"></ellipse>
+                <path fill="#08251d" d="M33 208L156 186H398L426 208 382 221H74Z"></path>
+                <path fill="#103930" d="M59 206V115L142 49H322L401 115V206Z"></path>
+                <path fill="url(#glazing)" d="M59 206V115L142 49H322L401 115V206Z"></path>
+                <path d="M59 206V115L142 49H322L401 115V206Z M59 115H401 M166 206V115L199 49 M292 206V115L262 49" fill="none" stroke="#c3e1cd" stroke-opacity=".87" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M112 109L176 55H196L144 109Z M176 110L203 55H221L205 110Z" fill="#c1fff2" opacity=".19"></path>
+                <path d="M72 183H388V205H72Z" fill="#79533a"></path><path d="M68 196H391V213H68Z" fill="#12322e" stroke="#9ab9a1" stroke-width="2"></path>
+                <use href="#starter" transform="translate(106 186) scale(.86)"></use><use href="#starter" transform="translate(167 186) scale(1.1)"></use>
+                <use href="#starter" transform="translate(228 188) scale(.93)"></use><use href="#starter" transform="translate(291 186) scale(1.1)"></use>
+                <use href="#starter" transform="translate(355 187) scale(.75)"></use>
+                <path d="M230 70V170H403" stroke="#dee885" stroke-width="2" stroke-dasharray="4 5" opacity=".72" fill="none"></path>
+                <path d="M202 79H258" stroke="#102825" stroke-width="9" stroke-linecap="round"></path>
+                <rect x="371" y="145" width="52" height="48" rx="5" stroke="#82b7ac" stroke-width="2" fill="#092a29"></rect>
+                <path d="M382 171H394V160H409M382 180H408" stroke="#92b5a8" fill="none" stroke-width="2"></path>
+            </g>
+        </defs>
+    </svg>
+    <article class="house" data-logic="and">
+    <div class="house-name"><span>Теплица A</span><strong>И</strong></div>
+    <svg viewbox="0 0 460 236" role="img" aria-label="Иллюстрация учебной теплицы A">
+        <rect width="460" height="236" fill="url(#twilight)"></rect>
+        <circle cx="356" cy="50" r="50" fill="#fce4a5" opacity=".13"></circle>
+        <circle cx="356" cy="50" r="26" fill="#ffe4ac"></circle>
+        <use href="#glasshouse"></use>
+        <path class="flash" d="M230 80V170H370" fill="none" stroke="#e2ff99" stroke-width="4" stroke-linecap="round" stroke-dasharray="15 203"></path>
+        <rect class="bulb" x="203" y="76" width="54" height="6" rx="3"></rect>
+        <path class="shine" d="M204 82L126 186H334L256 82Z" fill="#f3ff97"></path>
+        <circle class="bulb" cx="383" cy="158" r="5"></circle>
+    </svg>
+    <div class="answer"><b></b><small></small></div>
+</article>
+<article class="house" data-logic="or">
+    <div class="house-name"><span>Теплица B</span><strong>ИЛИ</strong></div>
+    <svg viewbox="0 0 460 236" role="img" aria-label="Иллюстрация учебной теплицы B">
+        <rect width="460" height="236" fill="url(#twilight)"></rect>
+        <circle cx="356" cy="50" r="50" fill="#fce4a5" opacity=".13"></circle>
+        <circle cx="356" cy="50" r="26" fill="#ffe4ac"></circle>
+        <use href="#glasshouse"></use>
+        <path class="flash" d="M230 80V170H370" fill="none" stroke="#e2ff99" stroke-width="4" stroke-linecap="round" stroke-dasharray="15 203"></path>
+        <rect class="bulb" x="203" y="76" width="54" height="6" rx="3"></rect>
+        <path class="shine" d="M204 82L126 186H334L256 82Z" fill="#f3ff97"></path>
+        <circle class="bulb" cx="383" cy="158" r="5"></circle>
+    </svg>
+    <div class="answer"><b></b><small></small></div>
+</article>
+
+</div>
+
+            <div class="flow-caption">
+                <p id="reasoning" role="status"></p>
+                <p class="note">Подсветка показывает, выполнено ли условие запуска. Чтобы уже включённый выход выключился, нужна отдельная логика остановки.</p>
+            </div>
+        </div>
+        <div class="conditions">
+            <div><h2 id="topic-1">Соберите правило</h2><span id="count-lines"></span></div>
+            <p>Сдвигайте показания, меняйте пороги. Для «И» нужны все условия, для «ИЛИ» хватит одного.</p>
+            <div class="live-check" aria-hidden="true"><span data-logic-mini="and">И</span><span data-logic-mini="or">ИЛИ</span></div>
+            <div id="inputs"></div>
+            <div class="rule-actions"><button id="add-input">＋ Условие</button><button id="restart-rule">Сначала ↺</button></div>
+        </div>
+    </div>
+</section>
+<section class="study-explain">
+    <div><p class="label">Граница свежести</p><h2 id="topic-2">Почему именно <em>65 секунд?</em></h2></div>
+    <div><p>Когда приходит новое значение, плата сверяет его с другими показаниями группы. В Classic v4.1.0-rc.1 сохранённое показание возрастом ровно 65 секунд ещё учитывается. На 66-й секунде оно уже не может подтвердить условие.</p>
+    <p>Выберите «Влажность устарела» и уменьшите возраст показания влажности с 66 до 65 секунд. Температура при этом останется прежней.</p>
+    <a href="#compare" class="link" id="try-age">Проверить на границе ↑</a>
+    <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/automation.md" class="link">Как работают правила ↗</a></div>
+</section>
+<section class="study-explain">
+    <div><p class="label">Дальше</p><h2 id="topic-3">Состояние выхода</h2></div>
+    <div><p>Здесь сравниваются только условия. В учебной теплице можно увидеть ещё и раздельные пороги запуска и остановки вентилятора. Уровень аналогового входа в мастерской измеряется в условных отсчётах. Для перевода в проценты влажности почвы потребуется калибровка.</p>
+    <a href="greenhouse.html#demo" class="link">Перейти в теплицу →</a></div>
+</section>
+</main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="studio.html" aria-current="page">Мастерская</a></div>
+    <a class="qr-link magnify" href="assets/qr-studio.svg"><img src="assets/qr-studio.svg" width="104" height="104" loading="lazy" alt="QR · Мастерская"><span>На телефон</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>
+</body></html>

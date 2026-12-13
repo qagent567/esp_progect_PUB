@@ -14,7 +14,10 @@
     let zone = workshop.current();
     let manual = {};
     let task = -1;
-    let lastView = sitePage === 'interfaces' ? 'phone' : 'field';
+    let lastView = location.hash==='#lcd' ? 'lcd' : sitePage === 'interfaces' ? 'phone' : 'field';
+    const display = $('.lcd-panel');
+    let displayPage=0;
+    let backlit=true;
     let lastSaved = 0;
     const zones = $('#zone');
     const setup = shell.querySelector('.setup');
@@ -73,6 +76,32 @@
         $('#temp-line').setAttribute('d',make('air'));
         $('#soil-line').setAttribute('d',make('soil'));
     }
+    // Авторские страницы для демонстрации. Набор полей не воспроизводит интерфейс устройства.
+    function drawDisplay() {
+        const online=powered();
+        const status=value=>value?'ON':'OFF';
+        const fields=[
+            ['CLIMATE     '+clock.textContent,'Air    '+temp.toFixed(1)+' C','Hum    '+$('#rh').textContent,'Soil   '+(fresh()?$('#soil').textContent:'---')],
+            ['OUTPUTS     '+clock.textContent,'Fan         '+status(states.cool),'Pump        '+status(states.pump),'Light       '+status(states.grow)],
+            ['START CONDITIONS','Fan   > '+vent.value+' C','Pump  < '+water.value+'%','Zone  '+(zone+1)],
+            ['ZONE '+(zone+1),zone?'Herbs':'Seedlings', 'Clock  '+clock.textContent, 'Soil sensor '+(fresh()?'OK':'---')]
+        ];
+        const text=online ? fields[displayPage].join('\n') : '';
+        if ($('#lcd-rows').textContent!==text) $('#lcd-rows').textContent=text;
+        display.classList.toggle('lit',online && backlit);
+        $('#backlight').disabled=!online;
+        $('#backlight').setAttribute('aria-pressed',String(online && backlit));
+        const message=online ? tr('Пример четырёх страниц на данных модели. Реальный вид зависит от экрана и его настройки.','Four example pages using simulated data. The actual display depends on hardware and configuration.') :
+            tr('В модели нет питания. Вернитесь к теплице, чтобы восстановить его.','Power is off. Return to the greenhouse view to restore it.');
+        if ($('#lcd-state').textContent!==message) $('#lcd-state').textContent=message;
+    }
+    all('[data-display]').forEach(b=>b.onclick=()=>{
+        displayPage=Number(b.dataset.display);
+        pressed(all('[data-display]'),b);
+        drawDisplay();
+    });
+    pressed(all('[data-display]'),$('[data-display]'));
+    $('#backlight').onclick=()=>{backlit=!backlit; drawDisplay();};
     function render(force=false) {
         const sun=light(), t=day();
         const lit = powered() && (manual.lamp ?? (t>=360 && t<540 || t>=1020 && t<1260));
@@ -86,6 +115,7 @@
         $('#soil').textContent=fresh()?Math.round(soil)+'%':'—';
         art.paint({t,sun,lit,fan,watering,online:powered()});
         readout('cool',fan); readout('pump',watering); readout('grow',lit);
+        if (!display.hidden) drawDisplay();
         if (!remote.hidden) {
             $('#remote-air').textContent=$('#air').textContent;
             $('#remote-soil').textContent=$('#soil').textContent;
@@ -209,8 +239,9 @@
         lastView=mode;
         shell.dataset.view=mode;
         setup.hidden=mode!=='field';
-        remote.hidden=mode==='field';
-        pressed(all('[data-view]'),all('[data-view]').find(b=>b.dataset.view===mode));
+        remote.hidden=mode!=='phone' && mode!=='desktop';
+        display.hidden=mode!=='lcd';
+        pressed(all('button[data-view]'),all('button[data-view]').find(b=>b.dataset.view===mode));
         if (remote.hidden) manual={};
         syncControls(); decide(); render();
     }
@@ -239,7 +270,7 @@
     }
     zones.onchange=()=>pickZone(+zones.value);
     all('[data-pick]').forEach(b=>b.onclick=()=>pickZone(+b.dataset.pick));
-    all('[data-view]').forEach(b=>b.onclick=()=>{
+    all('button[data-view]').forEach(b=>b.onclick=()=>{
         if(task!==-1 && b.dataset.view!=='field') cancelMission();
         view(b.dataset.view); persist();
     });
@@ -324,6 +355,12 @@
         workshop.write('badges',[]);showBadges();
     };
     loadZone(zone);showBadges();
+    window.addEventListener('hashchange',()=>{
+        if (location.hash==='#lcd') {
+            cancelMission();
+            view('lcd');
+        }
+    });
     window.addEventListener('pageshow', e=>{
         if(e.persisted) {cancelMission();loadZone(workshop.current());showBadges();}
     });

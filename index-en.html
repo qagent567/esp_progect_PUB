@@ -2,13 +2,13 @@
 <html lang="en" data-page="index">
 <head>
     <meta charset="utf-8">
-
+<link rel="canonical" href="https://qagent567.github.io/esp_progect_PUB/index-en.html">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Your greenhouse, your rules · AgriSwarm</title>
+    <title>AgriSwarm — ESP32 greenhouse automation</title>
     <meta name="description" content="Explore local ESP32 automation, experiment with rules, compare Classic and AEON and check firmware availability.">
     <meta name="theme-color" content="#0a1210">
     <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/module-exploded-concept.png">
-    <meta property="og:title" content="Your greenhouse, your rules · AgriSwarm">
+    <meta property="og:title" content="AgriSwarm — ESP32 greenhouse automation">
     <meta property="og:description" content="Explore local ESP32 automation, experiment with rules, compare Classic and AEON and check firmware availability.">
     <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/index-en.html">
     <meta property="og:type" content="website">
@@ -16,9 +16,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="ru" href="index.html">
     <link rel="icon" href="assets/icon-144.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icon-144.png">
+    <meta property="og:site_name" content="AgriSwarm">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
-    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="project.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script><script defer src="studio.js"></script><script defer src="home.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +30,7 @@
         <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
         <nav id="nav" aria-label="Pages"><a href="index-en.html" aria-current="page">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
-            <details id="more"><summary>More</summary><div><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
+            <details id="more"><summary>More</summary><div><a href="tour-en.html">Tour</a><a href="studio-en.html">Rule workshop</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
             <a class="download" href="downloads-en.html">Firmware ↓</a>
         </nav>
         <div class="prefs"><button id="find" title="Search the site · Ctrl K" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="index.html">RU</a></div>
@@ -37,12 +40,21 @@
         <section class="hero" aria-labelledby="hero-title">
             <figure class="scene">
                 <img id="concept" src="assets/module-exploded-concept.webp" alt="Exploded greenhouse concept with grow lights, plants and an electronics bay" fetchpriority="high">
-            </figure>
+            <div class="markers" hidden>
+    <button class="pin" data-part-id="0" aria-controls="piece" aria-expanded="false"><span>Lighting</span></button>
+    <button class="pin" data-part-id="1" aria-controls="piece" aria-expanded="false"><span>Grow tray</span></button>
+    <button class="pin" data-part-id="2" aria-controls="piece" aria-expanded="false"><span>ESP32</span></button>
+    <aside id="piece" hidden>
+        <button type="button" aria-label="Close">×</button><strong></strong>
+        <p></p><a href="prototype-en.html">Inside the module →</a>
+    </aside>
+</div>
+</figure>
             <div class="wrap hero-inner">
                 <div class="hero-copy">
-                    <p class="label signal">Local control on ESP32</p>
+                    <p class="label signal">AgriSwarm · ESP32 automation</p>
                     <h1 id="hero-title">Your greenhouse,<br>your <em>rules</em></h1>
-                    <p class="lead">Set conditions for watering, light and ventilation. The board reads sensors and runs local rules even when the internet is down.</p>
+                    <p class="lead">Set up rules on your phone or computer. The board checks sensor readings and controls watering, lighting and airflow locally, even without internet.</p>
                     <div class="frond" aria-hidden="true">
 <svg viewbox="0 0 270 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 37 Q4 9 44 5 Q43 38 9 36 M1 42 L33 13 M12 32 V20 M20 25 V15 M18 27 L32 27"></path>
@@ -50,10 +62,12 @@
 <g fill="currentColor" stroke="none"><circle cx="84" cy="4" r="3"></circle><circle cx="127" cy="41" r="3"></circle><circle cx="240" cy="21" r="3"></circle></g>
 <path class="frond-signal" d="M1 42 L18 27 H52 L62 17 H105 L117 29 H163 L171 21 H240"></path>
 </svg></div>
-<div class="actions"><a class="button tour-start" href="tour-en.html#player"><span aria-hidden="true">▷</span>Take a 60-second tour</a>
+
+                    <div class="actions"><a class="button tour-start" href="tour-en.html#player"><span aria-hidden="true">▷</span>Take a 60-second tour</a>
                         <a class="button primary" href="system-en.html#lab">Try a rule <span>↗</span></a>
                         <a class="button ghost" href="#editions">Compare editions</a>
                     </div>
+                    <a class="current" href="downloads-en.html#archive">Classic v4.1.0-rc.1 · Release candidate →</a>
                 </div>
                 <div class="viewer">
                     <span id="concept-name" aria-live="polite">Concept · Inside the module</span>
@@ -70,23 +84,88 @@
                 <article><svg viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3"></circle><path d="M16 13C13-1 31 0 27 9c-1 3-6 2-9 5M19 16C33 13 32 31 23 27c-3-1-2-6-5-9M16 19C19 33 1 32 5 23c1-3 6-2 9-5M13 16C-1 19 0 1 9 5c3 1 2 6 5 9"></path></svg><div><h2 id="topic-3">Equipment</h2><p>Receives a signal from the board</p></div></article>
             </div>
         </section>
-        <section class="wrap section" id="explore">
-    <p class="label">Interactive studio</p>
-    <h2 id="topic-4">From one bed to <em>a greenhouse</em></h2>
-    <div class="hub">
-        <a href="greenhouse-en.html" class="day-card"><span class="label">01 / Demo</span><strong>A day in the greenhouse ↗</strong>
-        <span>Speed up time, start a heatwave and watch the readings change.</span><i aria-hidden="true"></i></a>
-        <a href="estate-en.html"><span class="label">02 / Interactive map</span><strong>What could you automate? ↗</strong><span>Pick a place and plan your kit.</span></a>
-        <a href="network-en.html"><span class="label">03 / Mesh</span><strong>Connect zones ↗</strong><span>See what happens if a node goes offline.</span></a>
+        <section class="wrap section launchpad" id="explore">
+    <div id="demonstration" class="sample-copy">
+        <p class="label">Try it · No board needed</p>
+        <h2 id="topic-4">Same readings. <em>Different decisions.</em></h2>
+        <p>Temperature above 28 °C, humidity above 70%. The first greenhouse needs both conditions. The second needs only one. Pick a scenario and watch the indicators.</p>
+        <div class="pills scenarios">
+            <button data-run="warm">Dry</button><button data-run="wet">Humid</button><button data-run="cool">Cool</button>
+        </div>
+        <a class="button primary" id="open-workshop" href="studio-en.html#compare">Build your own rule <span>↗</span></a>
     </div>
-    <div class="actions"><a class="link" href="#editions">Compare editions →</a><a class="link" href="builder-en.html">Plan your kit →</a><a class="link" href="greenhouse-en.html#challenges">Six challenges →</a><a class="link" href="labs-en.html">AgriSwarm Labs →</a><a class="link" href="history-en.html">Development timeline →</a><a class="link" href="system-en.html#architecture">System map →</a></div>
+    <div class="sample-panel"><div class="scene-info"><span>Simulated readings</span><strong id="sample-data">31 °C · 56 %</strong></div><div class="duet" id="pair">
+    <svg width="0" height="0" aria-hidden="true" class="pair-symbols" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <lineargradient id="twilight" x2="0" y2="1"><stop stop-color="#306d79"></stop><stop offset="1" stop-color="#dbbe80"></stop></lineargradient>
+            <lineargradient id="glazing" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#d1fff1" stop-opacity=".5"></stop><stop offset=".45" stop-color="#92dcd0" stop-opacity=".23"></stop><stop offset="1" stop-color="#123f37" stop-opacity=".6"></stop></lineargradient>
+            <lineargradient id="sprout" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#c2e47a"></stop><stop offset="1" stop-color="#34946a"></stop></lineargradient>
+            <g id="starter"><path d="M0 0 Q-6-21 2-48" stroke="#bbd984" stroke-width="3" fill="none"></path>
+                <path fill="url(#sprout)" d="M-1-8Q-24-4-27-24Q-9-25-1-8M-2-13Q2-32 22-29Q20-14-2-13M-1-28Q-18-26-21-42Q-4-42-1-28M-1-33Q5-51 19-45Q17-35-1-33M1-41Q-6-56 4-63Q12-55 1-41"></path>
+                <g fill="#f0a061"><circle cx="6" cy="-13" r="5"></circle><circle cx="-4" cy="-17" r="4"></circle></g>
+            </g>
+            <g id="glasshouse">
+                <path fill="#174237" d="M0 149l92-33 92 6 144-40 69 44 63-8v118H0z"></path>
+                <path fill="#225d4b" d="M0 109Q105 61 277 146L460 106V220H0z"></path>
+                <ellipse cx="227" cy="238" rx="337" ry="82" fill="#123a32"></ellipse>
+                <path fill="#08251d" d="M33 208L156 186H398L426 208 382 221H74Z"></path>
+                <path fill="#103930" d="M59 206V115L142 49H322L401 115V206Z"></path>
+                <path fill="url(#glazing)" d="M59 206V115L142 49H322L401 115V206Z"></path>
+                <path d="M59 206V115L142 49H322L401 115V206Z M59 115H401 M166 206V115L199 49 M292 206V115L262 49" fill="none" stroke="#c3e1cd" stroke-opacity=".87" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M112 109L176 55H196L144 109Z M176 110L203 55H221L205 110Z" fill="#c1fff2" opacity=".19"></path>
+                <path d="M72 183H388V205H72Z" fill="#79533a"></path><path d="M68 196H391V213H68Z" fill="#12322e" stroke="#9ab9a1" stroke-width="2"></path>
+                <use href="#starter" transform="translate(106 186) scale(.86)"></use><use href="#starter" transform="translate(167 186) scale(1.1)"></use>
+                <use href="#starter" transform="translate(228 188) scale(.93)"></use><use href="#starter" transform="translate(291 186) scale(1.1)"></use>
+                <use href="#starter" transform="translate(355 187) scale(.75)"></use>
+                <path d="M230 70V170H403" stroke="#dee885" stroke-width="2" stroke-dasharray="4 5" opacity=".72" fill="none"></path>
+                <path d="M202 79H258" stroke="#102825" stroke-width="9" stroke-linecap="round"></path>
+                <rect x="371" y="145" width="52" height="48" rx="5" stroke="#82b7ac" stroke-width="2" fill="#092a29"></rect>
+                <path d="M382 171H394V160H409M382 180H408" stroke="#92b5a8" fill="none" stroke-width="2"></path>
+            </g>
+        </defs>
+    </svg>
+    <article class="house" data-logic="and">
+    <div class="house-name"><span>House A</span><strong>AND</strong></div>
+    <svg viewbox="0 0 460 236" role="img" aria-label="Illustration of a simulated greenhouse A">
+        <rect width="460" height="236" fill="url(#twilight)"></rect>
+        <circle cx="356" cy="50" r="50" fill="#fce4a5" opacity=".13"></circle>
+        <circle cx="356" cy="50" r="26" fill="#ffe4ac"></circle>
+        <use href="#glasshouse"></use>
+        <path class="flash" d="M230 80V170H370" fill="none" stroke="#e2ff99" stroke-width="4" stroke-linecap="round" stroke-dasharray="15 203"></path>
+        <rect class="bulb" x="203" y="76" width="54" height="6" rx="3"></rect>
+        <path class="shine" d="M204 82L126 186H334L256 82Z" fill="#f3ff97"></path>
+        <circle class="bulb" cx="383" cy="158" r="5"></circle>
+    </svg>
+    <div class="answer"><b></b><small></small></div>
+</article>
+<article class="house" data-logic="or">
+    <div class="house-name"><span>House B</span><strong>OR</strong></div>
+    <svg viewbox="0 0 460 236" role="img" aria-label="Illustration of a simulated greenhouse B">
+        <rect width="460" height="236" fill="url(#twilight)"></rect>
+        <circle cx="356" cy="50" r="50" fill="#fce4a5" opacity=".13"></circle>
+        <circle cx="356" cy="50" r="26" fill="#ffe4ac"></circle>
+        <use href="#glasshouse"></use>
+        <path class="flash" d="M230 80V170H370" fill="none" stroke="#e2ff99" stroke-width="4" stroke-linecap="round" stroke-dasharray="15 203"></path>
+        <rect class="bulb" x="203" y="76" width="54" height="6" rx="3"></rect>
+        <path class="shine" d="M204 82L126 186H334L256 82Z" fill="#f3ff97"></path>
+        <circle class="bulb" cx="383" cy="158" r="5"></circle>
+    </svg>
+    <div class="answer"><b></b><small></small></div>
+</article>
+
+</div>
+
+        <p role="status" id="reasoning"></p>
+        <a href="greenhouse-en.html#challenges" class="link">Six greenhouse challenges →</a>
+    </div>
 </section>
-<section id="editions" class="wrap section">
+
+        <section id="editions" class="wrap section">
             <p class="label">AgriSwarm editions</p>
             <h2 id="topic-5">One platform, two directions</h2>
             <div class="editions">
                 <article>
-                    <p class="label">Core firmware</p>
+                    <p class="label">Main edition</p>
                     <svg class="edition-trace" viewbox="0 0 165 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
                         <path d="M5 30h29l12 12h28m21 11h15l14 14h40M64 6v15l10 9M86 70v13m13-46h19l13-13h34"></path>
                         <circle cx="5" cy="30" r="3"></circle><circle cx="64" cy="5" r="3"></circle>
@@ -94,11 +173,11 @@
                         <path class="trace-light" d="M5 30h29l12 12h21m10 6c-3-10 6-13 15-14 0 10-4 17-15 14l9-8m14-3h18l13-13h34"></path>
                     </svg>
                     <h3>ESP32 <em>Classic</em></h3>
-                    <p>Local rules, sensors and logs on a standard ESP32. Start with a single node and configure it from your phone or computer.</p>
+                    <p>Local rules, sensing and logs. The desktop profile uses USB and the Android profile includes an HTTP API. The new version is being tested.</p>
                     <a class="link" href="downloads-en.html">Compatibility and releases →</a>
                 </article>
                 <article class="aeon">
-                    <p class="label">In design</p>
+                    <p class="label">Experimental profile</p>
                     <svg class="edition-trace" viewbox="0 0 165 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
                         <path d="M2 48h29l9-9h14M18 67h18l9-9h10M78 30l12-12h31m-42 26h19l9 9h14m25-38h28m-28 42h28"></path>
                         <circle cx="6" cy="48" r="3"></circle><circle cx="18" cy="67" r="3"></circle>
@@ -108,50 +187,59 @@
                         <path class="trace-light" d="M6 48h25l9-9h14l17 12 17-10h10l9 12h4m26 4h27"></path>
                     </svg>
                     <h3>ESP32 <em>AEON</em></h3>
-                    <p>An extended environment built on FreeRTOS. External memory and services with independent health reporting and recovery are planned.</p>
+                    <p>A separate FreeRTOS profile builds successfully. External RAM and individual service recovery are planned.</p>
                     <a class="link" href="aeon-en.html">Why external memory matters →</a>
                 </article>
             </div>
         </section>
-        <section class="wrap section split" id="demonstration">
-            <div>
-                <p class="label">Virtual greenhouse</p>
-                <h2 id="topic-6">It's hot inside. Should the fan start?</h2>
-                <p>At 31 °C the first condition passes, but humidity is only 56%. Compare AND and OR, then see what happens when one sensor stops reporting.</p>
-                <a class="button primary" href="system-en.html#lab">Open the experiment <span>↗</span></a>
-            </div>
-            <a class="magnify" href="assets/logic-en.svg"><img class="chart" src="assets/logic-en.svg" alt="At 31 °C and 56% humidity only OR passes" loading="lazy"></a>
-        </section>
-        <section class="wrap section split" id="stand">
-            <a href="prototype-en.html"><img class="photo" src="assets/modules-concept.webp" alt="Concept of two mini greenhouses" loading="lazy"></a>
-            <div>
-                <p class="label">Test stand concept</p>
-                <h2 id="topic-7">Different conditions for each zone</h2>
-                <p>Grow seedlings in one chamber and herbs in the other, each with its own board and thresholds. Joint operation of two physical nodes still needs testing.</p>
-                <a class="link" href="prototype-en.html">Explore the parts →</a>
-            </div>
-        </section>
+        <section class="wrap section" id="stand">
+    <div class="atlas">
+        <div class="site-art"><a href="estate-en.html"><img src="assets/plot-en.svg" loading="lazy" alt="Open the seven-place garden map" width="860" height="695"></a></div>
+        <div class="places">
+            <p class="label">Seven places · Garden ideas</p>
+            <h2 id="topic-6">Where will you <em>start?</em></h2>
+            <p>Pick a task to plan inputs and outputs, then save your list as a PDF. Each setup needs on-site validation.</p>
+            <a class="choice" href="builder-en.html?place=pots#kit"><span>01</span><div><strong>Windowsill seedlings</strong><small>Soil moisture and light</small></div></a>
+            <a class="choice" href="builder-en.html?place=tank#kit"><span>02</span><div><strong>Water tank</strong><small>Monitor the water level</small></div></a>
+            <a class="choice" href="builder-en.html?place=glass#kit"><span>03</span><div><strong>Greenhouse</strong><small>Climate, ventilation and irrigation</small></div></a>
+            <a class="link" href="estate-en.html">Explore the garden →</a>
+        </div>
+    </div>
+    <div class="further">
+        <a href="greenhouse-en.html"><span>01 / Simulation</span>A greenhouse day ↗</a>
+        <a href="network-en.html"><span>02 / Mesh</span>Network map ↗</a>
+        <a href="system-en.html#architecture"><span>03 / ESP32</span>System map ↗</a>
+        <a href="prototype-en.html"><span>04 / Concept</span>Inside a module ↗</a>
+    </div>
+</section>
+
         <section class="wrap section split" id="interfaces">
             <div>
                 <p class="label">Controls</p>
-                <h2 id="topic-8">From your screen to the garden</h2>
+                <h2 id="topic-7">From your screen to the garden</h2>
                 <p>Set up devices on a PC, read values on a phone or view a display by the plants. The ESP32 runs the local rule on its own.</p>
-                <a class="link" href="interfaces-en.html">See the apps →</a>
+                <a class="link" href="interfaces-en.html">See the apps →</a><a class="link lcd-link" href="interfaces-en.html#lcd">LCD mockup →</a>
             </div>
             <a href="interfaces-en.html" class="preview"><img src="assets/desktop-overview.png" alt="Desktop overview" loading="lazy"><img src="assets/android-overview.png" alt="Android demonstration" loading="lazy"></a>
         </section>
-        <section id="development" class="wrap section">
-            <p class="label">December 2026 · Engineering prototype</p>
-            <h2 id="topic-9">On the test bench</h2>
-            <div class="columns">
-                <article><h3>Connectivity</h3><p>In a new experiment the tablet reconnected three times out of three with automatic SD mounting disabled.</p></article>
-                <article><h3>SD logs</h3><p>The ESP32 wrote and read a file. Diagnostics report skipped records.</p></article>
-                <article><h3>Recovery</h3><p>Saving and reading a configuration backup were tested. Power loss during a write remains to be tested.</p></article>
-            </div>
-            <a class="link" href="downloads-en.html#tests">Results and limitations →</a>
-        </section>
+        <section class="wrap section records" id="development">
+    <div class="record-head"><div>
+        <p class="label signal">Engineering prototype · 13 December 2026</p>
+        <h2 id="topic-8">What we’ve <em>tested</em></h2>
+    </div><a href="labs-en.html#roadmap" class="link">Development roadmap →</a></div>
+    <div class="results">
+        <a href="labs-en.html#qualification"><span>Classic · v4.1.0-rc.1</span><strong>705 <i>/ 705</i></strong>
+        <p>Firmware checks on a computer. The release candidate is still undergoing testing.</p></a>
+        <a href="labs-en.html#bench-wifi"><span>Bench · Android</span><strong>3 <i>/ 3</i></strong>
+        <p>A tablet rejoined the ESP32 Wi-Fi on all three attempts with SD auto-mount disabled.</p></a>
+        <a href="labs-en.html#core-sd"><span>Experiment · Core SD</span><strong>10 <i>/ 10</i></strong>
+        <p>Ten consecutive directory listings on one card. Work after RC1, with issues still open.</p></a>
+    </div>
+    <div class="actions"><a class="link" href="labs-en.html">Test conditions and limits ↗</a><a class="link" href="history-en.html">Project history →</a></div>
+</section>
+
         <section id="faq" class="wrap section split start">
-            <div><p class="label">FAQ</p><h2 id="topic-10">Before you start</h2></div>
+            <div><p class="label">FAQ</p><h2 id="topic-9">Before you start</h2></div>
             <div>
                 <details><summary>What can I try without an ESP32?</summary><p>Open the <a href="system-en.html#lab">sensor model</a> or follow the <a href="https://github.com/qagent567/esp_progect_PUB/tree/main/%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8">Android screenshot tour</a>. The model runs in your browser.</p></details>
                 <details><summary>Do I need to write code?</summary><p>The interface lets you set thresholds and actions. Start with the <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/getting-started.md">single-node guide</a>.</p></details>
@@ -163,7 +251,7 @@
     </main>
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index-en.html" aria-current="page">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a></div>
+    <div class="directory-links"><a href="index-en.html" aria-current="page">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="studio-en.html">Rule workshop</a></div>
     <a class="qr-link magnify" href="assets/qr-index-en.svg"><img src="assets/qr-index-en.svg" width="104" height="104" loading="lazy" alt="QR · Overview"><span>Open on phone</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>

@@ -2,7 +2,7 @@
 <html lang="ru" data-page="labs">
 <head>
     <meta charset="utf-8">
-
+<link rel="canonical" href="https://qagent567.github.io/esp_progect_PUB/labs.html">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Испытания · AgriSwarm</title>
     <meta name="description" content="Что удалось воспроизвести на ESP32, что проверялось на компьютере и какие опыты остаются открытыми.">
@@ -16,8 +16,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="en" href="labs-en.html">
     <link rel="icon" href="assets/icon-144.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icon-144.png">
+    <meta property="og:site_name" content="AgriSwarm">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css"><link rel="stylesheet" href="project.css">
     <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
@@ -27,26 +30,63 @@
         <a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню<span></span></button>
         <nav id="nav" aria-label="Разделы"><a href="index.html">Обзор</a><a href="greenhouse.html">Теплица</a><a href="system.html">Система</a><a href="guide.html">Руководства</a>
-            <details id="more"><summary>Испытания</summary><div><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html" aria-current="page">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
+            <details id="more"><summary>Испытания</summary><div><a href="tour.html">Экскурсия</a><a href="studio.html">Мастерская</a><a href="estate.html">Участок</a><a href="builder.html">Конструктор</a><a href="interfaces.html">Приложения</a><a href="network.html">Сеть</a><a href="prototype.html">Стенд</a><a href="labs.html" aria-current="page">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a></div></details>
             <a class="download" href="downloads.html">Прошивка ↓</a>
         </nav>
         <div class="prefs"><button id="find" title="Поиск по сайту · Ctrl K" aria-label="Поиск по сайту" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Оформление">◐</button><a id="language" lang="en" hreflang="en" href="labs-en.html">EN</a></div>
     </div>
     </header>
-    <main id="main" class="wrap"><section class="intro"><p class="label">Инженерный журнал · 12 декабря 2026</p>
+    <main id="main" class="wrap"><section class="intro"><p class="label">Инженерный журнал · 13 декабря 2026</p>
 <h1>AgriSwarm <em>Labs</em></h1><p class="lead">Что удалось воспроизвести на ESP32, что проверялось на компьютере и какие опыты остаются открытыми.</p></section>
-<section class="two-pane"><div class="panel"><p class="label">Стенд ESP32 · 11 декабря</p><h2 id="topic-1">Влияние SD на память</h2>
+<div class="pills lab-nav">
+    <a href="#core-sd">Последний опыт ↓</a>
+    <a href="#qualification">Classic RC1 ↓</a>
+    <a href="#roadmap">Планы ↓</a>
+</div>
+<section id="core-sd" class="logbook">
+    <div class="log-lead">
+        <p class="label">Опыт на ESP32 · 13 декабря 2026</p>
+        <h2 id="topic-1">Все ли файлы видит <em>плата?</em></h2>
+        <p>Карта открывалась, файлы читались, но список в корневом каталоге иногда был неполным. На той же карте проверили другой способ чтения каталога. Он показал десять записей, включая имена с символами UTF-8.</p>
+        <p class="note">Core SD · Эксперимент после v4.1.0-rc.1. В состав RC1 эти изменения не входят.</p>
+    </div>
+    <div class="sample-log">
+        <div class="run-count"><strong>10 <i>/ 10</i></strong><span>чтений каталога подряд</span></div>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p>В одной серии на одной карте все десять попыток прошли без сбоя. Проверяли только чтение списка. Срок службы карты не измеряли.</p>
+        <div class="limit-count"><strong>22 / 24</strong> <span>отдельная проверка границы</span></div>
+        <div class="page-bar" aria-hidden="true"></div>
+        <p>В другом опыте имена занимали по 11 байт. Поместилось 22 полные записи из 24. Плата сообщила, что список неполный. Две записи остались за пределами ответа.</p>
+    </div>
+    <details class="open-issue">
+        <summary>Что осталось проверить · Сбой при работе с SD</summary>
+        <p>В отдельном опыте после нескольких смен файлов журнала при активной SD один раз сработал сторожевой таймер. Причина пока неизвестна. Нужны повторные измерения при одновременной записи и запросах состояния. Вывод о стабильности всей подсистемы делать рано.</p>
+    </details>
+</section>
+<section class="release-checks" id="qualification">
+    <p class="label">Программный кандидат · 12 декабря 2026</p>
+    <h2 id="topic-2">Classic <em>v4.1.0-rc.1</em> Foundation</h2>
+    <p>Для каждой группы показан свой прогон. Число пройденных тестов нельзя переводить в процент надёжности установки.</p>
+    <div class="check-grid">
+        <article><small>ESP32 · Модель на ПК</small><strong>705 / 705</strong><p>Проверки логики прошивки на компьютере, в том числе сохранения данных и приёма файлов.</p></article>
+        <article><small>Приложение ПК</small><strong>183</strong><p>Пройденные тесты настольного клиента. Работа реальных устройств проверяется отдельно.</p></article>
+        <article><small>Android · JVM</small><strong>96 / 96</strong><p>19 групп тестов приложения. Для связи по Wi-Fi есть отдельные опыты с планшетом.</p></article>
+    </div>
+    <a class="link" href="downloads.html#archive">Проверить статус комплекта →</a>
+</section>
+
+<section class="two-pane"><div class="panel"><p class="label">Стенд ESP32 · 11 декабря</p><h2 id="topic-3">Влияние SD на память</h2>
 <p>Крупнейший непрерывный свободный блок в байтах, один опыт с подключённым клиентом.</p>
 <div class="bar"><span>До запуска SD</span><b>11 764</b><i style="--amount:82.13%"></i></div>
 <div class="bar"><span>С картой</span><b>3 956</b><i style="--amount:27.62%"></i></div>
 <div class="bar"><span>После отключения</span><b>14 324</b><i style="--amount:100%"></i></div></div>
-<div class="panel"><p class="label">Сравнение профилей</p><h2 id="topic-2">Три сборки</h2>
+<div class="panel"><p class="label">Сравнение профилей</p><h2 id="topic-4">Три сборки</h2>
 <table><thead><tr><th>Профиль</th><th>Роль</th></tr></thead><tbody><tr><td>Classic USB</td><td>Подключение к ПК</td></tr><tr><td>Classic HTTP</td><td>Android · Wi-Fi</td></tr><tr><td>AEON</td><td>Эксперимент</td></tr></tbody></table>
 <p>Три профиля собраны 12 декабря. Проверка сборки подтверждает компиляцию. Длительная работа в теплице проверяется отдельно.</p><a class="link" href="downloads.html">Статус выпусков →</a></div></section>
-<section class="section"><p class="label">Декабрь 2026</p><h2 id="topic-3">Доказательства и ограничения</h2>
+<section class="section"><p class="label">Декабрь 2026</p><h2 id="topic-5">Доказательства и ограничения</h2>
 <div class="pills filter"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="bench">На плате</button><button data-filter="software">Программно</button><button data-filter="trial">В работе</button><button data-filter="future">Планы</button></div>
 <div class="evidence">
-<article data-kind="bench"><small>12.12 · Android + ESP32</small><h3>3 / 3 · Wi-Fi</h3><p>После отключения автоматического запуска SD планшет повторно подключился трижды. При активной карте до изменения возникал сбой. Запись и чтение SD по запросу прошли. Повторный запуск карты без перезагрузки пока ненадёжен.</p></article>
+<article id="bench-wifi" data-kind="bench"><small>12.12 · Android + ESP32</small><h3>3 / 3 · Wi-Fi</h3><p>После отключения автоматического запуска SD планшет повторно подключился трижды. При активной карте до изменения возникал сбой. Запись и чтение SD по запросу прошли. Повторный запуск карты без перезагрузки пока ненадёжен.</p></article>
 <article data-kind="bench"><small>09.12 · ESP32</small><h3>Резервная копия</h3><p>Сохранена и восстановлена конфигурация. Отключение питания во время записи в этот опыт не входило.</p></article>
 <article data-kind="bench"><small>09–10.12 · ESP32</small><h3>30 / 30 · Wi-Fi</h3><p>Повторные подключения в трёх сериях без перезапуска. Более поздний опыт с активной картой выявил проблему.</p></article>
 <article data-kind="bench"><small>11.12 · ESP32</small><h3>Запись и чтение SD</h3><p>С подключённым клиентом проверены запись, чтение и список файлов. Один опыт не даёт прогноза износа.</p></article>
@@ -56,11 +96,28 @@
 <article data-kind="trial"><small>12.12 · Classic</small><h3>v4.1.0-rc.1 · Foundation</h3><p>Проверили сохранение данных и приём файлов на ПК. Впереди испытания при потере питания и длительная работа на стенде.</p></article>
 <article data-kind="future"><small>Mesh · AEON</small><h3>Следующие опыты</h3><p>Совместная работа физических узлов, длительный прогон и проверка внешней памяти.</p></article></div>
 <p class="note">У групп разные условия. Сумма результатов не показывает общую надёжность.</p>
-<a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">Журнал проверок ↗</a></section></main>
+<a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">Журнал проверок ↗</a></section><section class="section roadmap" id="roadmap">
+    <p class="label">План работ · Декабрь 2026</p>
+    <h2 id="topic-6">От проверки к <em>выпуску</em></h2>
+    <p>Откройте направление, чтобы увидеть результат и следующий шаг. У перечисленных работ пока нет обещанной даты выпуска.</p>
+    <details open><summary><span>Кандидат</span>ESP32 Classic</summary>
+    <p>Собраны профили для компьютера и телефона. Предстоят проверки при потере питания во время записи, длительный прогон и проверка фактического состояния выходов на стенде.</p>
+    <a href="#qualification" class="link">Проверки RC1 ↑</a></details>
+    <details><summary><span>На стенде</span>Core SD</summary>
+    <p>Проверяли чтение каталогов и запись журнала. Следующий вопрос — как ведёт себя плата, когда одновременно идут запись и диагностика.</p>
+    <a href="#core-sd" class="link">Посмотреть измерения ↑</a></details>
+    <details><summary><span>Эксперимент</span>ESP32 AEON</summary>
+    <p>Собран отдельный профиль на FreeRTOS. Платформу с внешней оперативной памятью и будущие службы ещё нужно проверить на целевом оборудовании.</p>
+    <a href="aeon.html" class="link">Слои AEON →</a></details>
+    <details><summary><span>План</span>Mesh · Две платы</summary>
+    <p>На сайте можно моделировать потерю связи. Предстоит проверить, как два физических узла обмениваются показаниями и возвращаются в сеть после разрыва.</p>
+    <a href="network.html" class="link">Проверить учебную сеть →</a></details>
+</section>
+</main>
 
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html" aria-current="page">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a></div>
+    <div class="directory-links"><a href="index.html">Обзор</a><a href="system.html">Система</a><a href="prototype.html">Стенд</a><a href="interfaces.html">Приложения</a><a href="guide.html">Руководства</a><a href="downloads.html">Прошивка</a><a href="greenhouse.html">Теплица</a><a href="network.html">Сеть</a><a href="builder.html">Конструктор</a><a href="labs.html" aria-current="page">Испытания</a><a href="aeon.html">AEON</a><a href="history.html">История</a><a href="tour.html">Экскурсия</a><a href="estate.html">Участок</a><a href="studio.html">Мастерская</a></div>
     <a class="qr-link magnify" href="assets/qr-labs.svg"><img src="assets/qr-labs.svg" width="104" height="104" loading="lazy" alt="QR · Испытания"><span>На телефон</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Сохранить для офлайн-доступа ↓</button><p role="status" id="offline-status">Страницы и памятки сайта без файлов GitHub</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Лицензия</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Поддержка</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Безопасность</a></div></div></footer>

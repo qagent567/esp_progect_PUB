@@ -2,7 +2,7 @@
 <html lang="en" data-page="labs">
 <head>
     <meta charset="utf-8">
-
+<link rel="canonical" href="https://qagent567.github.io/esp_progect_PUB/labs-en.html">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Labs · AgriSwarm</title>
     <meta name="description" content="What we reproduced on an ESP32, what we checked on a computer and what remains open.">
@@ -16,8 +16,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" hreflang="ru" href="labs.html">
     <link rel="icon" href="assets/icon-144.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icon-144.png">
+    <meta property="og:site_name" content="AgriSwarm">
     <script src="boot.js"></script>
-    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css">
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css"><link rel="stylesheet" href="project.css">
     <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script>
 </head>
 <body>
@@ -27,26 +30,63 @@
         <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
         <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
         <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
-            <details id="more"><summary>Labs</summary><div><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html" aria-current="page">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
+            <details id="more"><summary>Labs</summary><div><a href="tour-en.html">Tour</a><a href="studio-en.html">Rule workshop</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html" aria-current="page">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
             <a class="download" href="downloads-en.html">Firmware ↓</a>
         </nav>
         <div class="prefs"><button id="find" title="Search the site · Ctrl K" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="labs.html">RU</a></div>
     </div>
     </header>
-    <main id="main" class="wrap"><section class="intro"><p class="label">Engineering log · 12 December 2026</p>
+    <main id="main" class="wrap"><section class="intro"><p class="label">Engineering log · 13 December 2026</p>
 <h1>AgriSwarm <em>Labs</em></h1><p class="lead">What we reproduced on an ESP32, what we checked on a computer and what remains open.</p></section>
-<section class="two-pane"><div class="panel"><p class="label">ESP32 bench · 11 December</p><h2 id="topic-1">SD and memory</h2>
+<div class="pills lab-nav">
+    <a href="#core-sd">Latest experiment ↓</a>
+    <a href="#qualification">Classic RC1 ↓</a>
+    <a href="#roadmap">Roadmap ↓</a>
+</div>
+<section id="core-sd" class="logbook">
+    <div class="log-lead">
+        <p class="label">ESP32 bench · 13 December 2026</p>
+        <h2 id="topic-1">Can the board see <em>every file?</em></h2>
+        <p>The card mounted and files opened, but the root listing was sometimes incomplete. A different directory reader on the same card showed ten entries, including UTF-8 names.</p>
+        <p class="note">Core SD · Experimental work after v4.1.0-rc.1. These changes are outside RC1.</p>
+    </div>
+    <div class="sample-log">
+        <div class="run-count"><strong>10 <i>/ 10</i></strong><span>consecutive directory listings</span></div>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p>One series on one card completed without a listing failure. The experiment covered directory reading. Card endurance remains untested.</p>
+        <div class="limit-count"><strong>22 / 24</strong> <span>separate capacity test</span></div>
+        <div class="page-bar" aria-hidden="true"></div>
+        <p>A separate run used 11-byte names. The response held 22 complete entries out of 24. The board flagged the list as incomplete. Two entries fell outside that response.</p>
+    </div>
+    <details class="open-issue">
+        <summary>Still open · Failure during SD use</summary>
+        <p>A separate run with the card mounted triggered a watchdog once after several log rotations. The cause is unknown. Concurrent logging and status requests need repeat measurements before drawing broader reliability conclusions.</p>
+    </details>
+</section>
+<section class="release-checks" id="qualification">
+    <p class="label">Software release candidate · 12 December 2026</p>
+    <h2 id="topic-2">Classic <em>v4.1.0-rc.1</em> Foundation</h2>
+    <p>Each group is a separate run. Passing test counts cannot predict the reliability of an installation.</p>
+    <div class="check-grid">
+        <article><small>ESP32 · Host tests</small><strong>705 / 705</strong><p>Firmware logic tested on a computer, including data persistence and file uploads.</p></article>
+        <article><small>Desktop app</small><strong>183</strong><p>Passing desktop client tests. Device behaviour needs separate validation.</p></article>
+        <article><small>Android · JVM</small><strong>96 / 96</strong><p>19 app test suites. Wi-Fi connectivity was checked separately with a tablet.</p></article>
+    </div>
+    <a class="link" href="downloads-en.html#archive">Check package status →</a>
+</section>
+
+<section class="two-pane"><div class="panel"><p class="label">ESP32 bench · 11 December</p><h2 id="topic-3">SD and memory</h2>
 <p>Largest contiguous free block in bytes during a single run with a connected client.</p>
 <div class="bar"><span>Before SD</span><b>11 764</b><i style="--amount:82.13%"></i></div>
 <div class="bar"><span>Mounted</span><b>3 956</b><i style="--amount:27.62%"></i></div>
 <div class="bar"><span>Unmounted</span><b>14 324</b><i style="--amount:100%"></i></div></div>
-<div class="panel"><p class="label">Profile comparison</p><h2 id="topic-2">Three builds</h2>
+<div class="panel"><p class="label">Profile comparison</p><h2 id="topic-4">Three builds</h2>
 <table><thead><tr><th>Profile</th><th>Purpose</th></tr></thead><tbody><tr><td>Classic USB</td><td>Desktop</td></tr><tr><td>Classic HTTP</td><td>Android · Wi-Fi</td></tr><tr><td>AEON</td><td>Experiment</td></tr></tbody></table>
 <p>All three compiled on 12 December. Long-term greenhouse operation needs a separate test.</p><a class="link" href="downloads-en.html">Release status →</a></div></section>
-<section class="section"><p class="label">December 2026</p><h2 id="topic-3">Results and limitations</h2>
+<section class="section"><p class="label">December 2026</p><h2 id="topic-5">Results and limitations</h2>
 <div class="pills filter"><button data-filter="all" aria-pressed="true">All</button><button data-filter="bench">On board</button><button data-filter="software">Software</button><button data-filter="trial">In progress</button><button data-filter="future">Planned</button></div>
 <div class="evidence">
-<article data-kind="bench"><small>12.12 · Android + ESP32</small><h3>3 / 3 · Wi-Fi</h3><p>With SD automount disabled the tablet reconnected three times. With SD already active the earlier build failed to reconnect. Manual SD writes and reads passed. Remounting without reboot is still unreliable.</p></article>
+<article id="bench-wifi" data-kind="bench"><small>12.12 · Android + ESP32</small><h3>3 / 3 · Wi-Fi</h3><p>With SD automount disabled the tablet reconnected three times. With SD already active the earlier build failed to reconnect. Manual SD writes and reads passed. Remounting without reboot is still unreliable.</p></article>
 <article data-kind="bench"><small>09.12 · ESP32</small><h3>Backup</h3><p>Saved and restored a configuration. Power loss during a write was outside the test.</p></article>
 <article data-kind="bench"><small>09–10.12 · ESP32</small><h3>30 / 30 · Wi-Fi</h3><p>Reconnections across three series without rebooting. A later run with SD active revealed a problem.</p></article>
 <article data-kind="bench"><small>11.12 · ESP32</small><h3>SD read and write</h3><p>Write, read and file listing with a client connected. This run does not predict card wear.</p></article>
@@ -56,11 +96,28 @@
 <article data-kind="trial"><small>12.12 · Classic</small><h3>v4.1.0-rc.1 · Foundation</h3><p>Storage and file uploads were tested on a computer. Power-cut and long-duration bench tests are pending.</p></article>
 <article data-kind="future"><small>Mesh · AEON</small><h3>Next experiments</h3><p>Physical multi-node tests, endurance runs and verification of external memory.</p></article></div>
 <p class="note">These groups measure different things. Their sum is not a reliability rating.</p>
-<a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">Test record (RU) ↗</a></section></main>
+<a class="link" href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/project-status.md">Test record (RU) ↗</a></section><section class="section roadmap" id="roadmap">
+    <p class="label">Roadmap · December 2026</p>
+    <h2 id="topic-6">From testing to <em>release</em></h2>
+    <p>Open a track for the latest result and next step. These items have no announced release dates.</p>
+    <details open><summary><span>Candidate</span>ESP32 Classic</summary>
+    <p>Desktop and phone profiles have compiled. Power interruptions during writes, an endurance run and physical output checks remain on the bench plan.</p>
+    <a href="#qualification" class="link">RC1 checks ↑</a></details>
+    <details><summary><span>On the bench</span>Core SD</summary>
+    <p>Directory listing and log writing were tested. The next question is how concurrent logging and diagnostics affect the board.</p>
+    <a href="#core-sd" class="link">See observations ↑</a></details>
+    <details><summary><span>Experiment</span>ESP32 AEON</summary>
+    <p>A separate FreeRTOS profile compiled. The external RAM platform and future services still require target hardware validation.</p>
+    <a href="aeon-en.html" class="link">AEON layers →</a></details>
+    <details><summary><span>Planned</span>Mesh · Two boards</summary>
+    <p>The site can simulate disconnection. Data exchange and reconnection between two physical nodes still need testing.</p>
+    <a href="network-en.html" class="link">Try the network simulation →</a></details>
+</section>
+</main>
 
     <footer><div class="wrap directory">
     <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
-    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html" aria-current="page">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html" aria-current="page">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="studio-en.html">Rule workshop</a></div>
     <a class="qr-link magnify" href="assets/qr-labs-en.svg"><img src="assets/qr-labs-en.svg" width="104" height="104" loading="lazy" alt="QR · Labs"><span>Open on phone</span></a>
     </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
     <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>

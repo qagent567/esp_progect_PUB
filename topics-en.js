@@ -5,6 +5,11 @@ const siteTopics = [
     "Your greenhouse,your rules"
   ],
   [
+    "Classic and AEON checks",
+    "index-en.html#development",
+    "Overview"
+  ],
+  [
     "Sensors",
     "index-en.html#topic-1",
     "Overview"
@@ -20,7 +25,7 @@ const siteTopics = [
     "Overview"
   ],
   [
-    "From one bed to a greenhouse",
+    "Same readings. Different decisions.",
     "index-en.html#topic-4",
     "Overview"
   ],
@@ -30,28 +35,23 @@ const siteTopics = [
     "Overview"
   ],
   [
-    "It's hot inside. Should the fan start?",
+    "Where will you start?",
     "index-en.html#topic-6",
     "Overview"
   ],
   [
-    "Different conditions for each zone",
+    "From your screen to the garden",
     "index-en.html#topic-7",
     "Overview"
   ],
   [
-    "From your screen to the garden",
+    "What we’ve tested",
     "index-en.html#topic-8",
     "Overview"
   ],
   [
-    "On the test bench",
-    "index-en.html#topic-9",
-    "Overview"
-  ],
-  [
     "Before you start",
-    "index-en.html#topic-10",
+    "index-en.html#topic-9",
     "Overview"
   ],
   [
@@ -113,6 +113,11 @@ const siteTopics = [
     "Apps",
     "interfaces-en.html",
     "Your setup on screen"
+  ],
+  [
+    "LCD display · four pages",
+    "interfaces-en.html#lcd",
+    "Apps"
   ],
   [
     "Greenhouse simulation · phone and desktop controls",
@@ -260,24 +265,34 @@ const siteTopics = [
     "Firmware"
   ],
   [
-    "Before installing",
+    "Which profile fits?",
     "downloads-en.html#topic-3",
     "Firmware"
   ],
   [
-    "Why the network profile uses manual SD mounting",
+    "Before installing",
     "downloads-en.html#topic-4",
     "Firmware"
   ],
   [
-    "What has been checked",
+    "Why the network profile uses manual SD mounting",
     "downloads-en.html#topic-5",
+    "Firmware"
+  ],
+  [
+    "What has been checked",
+    "downloads-en.html#topic-6",
     "Firmware"
   ],
   [
     "Greenhouse",
     "greenhouse-en.html",
     "A day in the greenhouse"
+  ],
+  [
+    "LCD display · four pages",
+    "greenhouse-en.html#lcd",
+    "Greenhouse"
   ],
   [
     "Greenhouse simulation · phone and desktop controls",
@@ -330,18 +345,38 @@ const siteTopics = [
     "AgriSwarm Labs"
   ],
   [
-    "SD and memory",
+    "Memory card · Core SD",
+    "labs-en.html#core-sd",
+    "Labs"
+  ],
+  [
+    "Can the board see every file?",
     "labs-en.html#topic-1",
     "Labs"
   ],
   [
-    "Three builds",
+    "Classic v4.1.0-rc.1 Foundation",
     "labs-en.html#topic-2",
     "Labs"
   ],
   [
-    "Results and limitations",
+    "SD and memory",
     "labs-en.html#topic-3",
+    "Labs"
+  ],
+  [
+    "Three builds",
+    "labs-en.html#topic-4",
+    "Labs"
+  ],
+  [
+    "Results and limitations",
+    "labs-en.html#topic-5",
+    "Labs"
+  ],
+  [
+    "From testing to release",
+    "labs-en.html#topic-6",
     "Labs"
   ],
   [
@@ -352,6 +387,11 @@ const siteTopics = [
   [
     "Where things stand",
     "aeon-en.html#topic-1",
+    "AEON"
+  ],
+  [
+    "When do you need external memory?",
+    "aeon-en.html#topic-2",
     "AEON"
   ],
   [
@@ -400,6 +440,11 @@ const siteTopics = [
     "Timeline"
   ],
   [
+    "Directory listing on ESP32",
+    "history-en.html#topic-9",
+    "Timeline"
+  ],
+  [
     "Tour",
     "tour-en.html",
     "From sensor to action"
@@ -423,5 +468,30 @@ const siteTopics = [
     "How do zones connect?",
     "estate-en.html#topic-1",
     "Garden"
+  ],
+  [
+    "Rule workshop",
+    "studio-en.html",
+    "Two greenhouses, one morning"
+  ],
+  [
+    "Compare AND and OR · rule workshop",
+    "studio-en.html#compare",
+    "Rule workshop"
+  ],
+  [
+    "Build a rule",
+    "studio-en.html#topic-1",
+    "Rule workshop"
+  ],
+  [
+    "Why 65 seconds?",
+    "studio-en.html#topic-2",
+    "Rule workshop"
+  ],
+  [
+    "Output state",
+    "studio-en.html#topic-3",
+    "Rule workshop"
   ]
 ];

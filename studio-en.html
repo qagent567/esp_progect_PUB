@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-page="studio">
+<head>
+    <meta charset="utf-8">
+<link rel="canonical" href="https://qagent567.github.io/esp_progect_PUB/studio-en.html">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Rule workshop · AgriSwarm</title>
+    <meta name="description" content="Both controllers received the same readings. Compare two ways of deciding when to signal the indicator. The data is fictional. No hardware is connected.">
+    <meta name="theme-color" content="#0a1210">
+    <meta property="og:image" content="https://qagent567.github.io/esp_progect_PUB/assets/modules-concept.png">
+    <meta property="og:title" content="Rule workshop · AgriSwarm">
+    <meta property="og:description" content="Both controllers received the same readings. Compare two ways of deciding when to signal the indicator. The data is fictional. No hardware is connected.">
+    <meta property="og:url" content="https://qagent567.github.io/esp_progect_PUB/studio-en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="ru" href="studio.html">
+    <link rel="icon" href="assets/icon-144.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icon-144.png">
+    <meta property="og:site_name" content="AgriSwarm">
+    <script src="boot.js"></script>
+    <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="visit.css"><link rel="stylesheet" href="studio.css">
+    <script defer src="site.js"></script><script defer src="garden.js"></script><script defer src="topics-en.js"></script><script defer src="visit.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+    <div class="wrap top">
+        <a class="brand" href="index-en.html"><img width="42" height="42" alt="" src="assets/icon-144.png">Agri<span>Swarm</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu<span></span></button>
+        <nav id="nav" aria-label="Pages"><a href="index-en.html">Overview</a><a href="greenhouse-en.html">Greenhouse</a><a href="system-en.html">System</a><a href="guide-en.html">Guides</a>
+            <details id="more"><summary>Rule workshop</summary><div><a href="tour-en.html">Tour</a><a href="studio-en.html" aria-current="page">Rule workshop</a><a href="estate-en.html">Garden</a><a href="builder-en.html">Planner</a><a href="interfaces-en.html">Apps</a><a href="network-en.html">Network</a><a href="prototype-en.html">Test stand</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a></div></details>
+            <a class="download" href="downloads-en.html">Firmware ↓</a>
+        </nav>
+        <div class="prefs"><button id="find" title="Search the site · Ctrl K" aria-label="Search the site" aria-keyshortcuts="Control+k Meta+k"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button><button id="theme" type="button" aria-label="Theme">◐</button><a id="language" lang="ru" hreflang="ru" href="studio.html">RU</a></div>
+    </div>
+    </header>
+    <main id="main" class="wrap maker">
+<section class="intro">
+    <p class="label signal">Rule workshop · Classic simulation</p>
+    <h1>Two greenhouses, <em>one morning</em></h1>
+    <p class="lead">Both controllers received the same readings. Compare two ways of deciding when to signal the indicator. The data is fictional. No hardware is connected.</p>
+</section>
+<section id="compare">
+    <div class="work-tools"><div class="pills scenarios" aria-label="Examples">
+        <button data-run="warm">Heat</button><button data-run="wet">Hot and humid</button>
+        <button data-run="cool">Cool</button><button data-run="lost">Stale humidity</button>
+    </div>
+    <button id="share-run" type="button">Share setup ↗</button></div>
+    <div id="shared" hidden><label for="lesson-url">The link contains only the simulated inputs. Copy it or open it on another device.</label><input type="url" readonly id="lesson-url"><p id="link-status" role="status"></p></div>
+    <div class="workbench">
+        <div class="outcome">
+            <div class="duet" id="pair">
+    <svg width="0" height="0" aria-hidden="true" class="pair-symbols" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <lineargradient id="twilight" x2="0" y2="1"><stop stop-color="#306d79"></stop><stop offset="1" stop-color="#dbbe80"></stop></lineargradient>
+            <lineargradient id="glazing" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#d1fff1" stop-opacity=".5"></stop><stop offset=".45" stop-color="#92dcd0" stop-opacity=".23"></stop><stop offset="1" stop-color="#123f37" stop-opacity=".6"></stop></lineargradient>
+            <lineargradient id="sprout" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#c2e47a"></stop><stop offset="1" stop-color="#34946a"></stop></lineargradient>
+            <g id="starter"><path d="M0 0 Q-6-21 2-48" stroke="#bbd984" stroke-width="3" fill="none"></path>
+                <path fill="url(#sprout)" d="M-1-8Q-24-4-27-24Q-9-25-1-8M-2-13Q2-32 22-29Q20-14-2-13M-1-28Q-18-26-21-42Q-4-42-1-28M-1-33Q5-51 19-45Q17-35-1-33M1-41Q-6-56 4-63Q12-55 1-41"></path>
+                <g fill="#f0a061"><circle cx="6" cy="-13" r="5"></circle><circle cx="-4" cy="-17" r="4"></circle></g>
+            </g>
+            <g id="glasshouse">
+                <path fill="#174237" d="M0 149l92-33 92 6 144-40 69 44 63-8v118H0z"></path>
+                <path fill="#225d4b" d="M0 109Q105 61 277 146L460 106V220H0z"></path>
+                <ellipse cx="227" cy="238" rx="337" ry="82" fill="#123a32"></ellipse>
+                <path fill="#08251d" d="M33 208L156 186H398L426 208 382 221H74Z"></path>
+                <path fill="#103930" d="M59 206V115L142 49H322L401 115V206Z"></path>
+                <path fill="url(#glazing)" d="M59 206V115L142 49H322L401 115V206Z"></path>
+                <path d="M59 206V115L142 49H322L401 115V206Z M59 115H401 M166 206V115L199 49 M292 206V115L262 49" fill="none" stroke="#c3e1cd" stroke-opacity=".87" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M112 109L176 55H196L144 109Z M176 110L203 55H221L205 110Z" fill="#c1fff2" opacity=".19"></path>
+                <path d="M72 183H388V205H72Z" fill="#79533a"></path><path d="M68 196H391V213H68Z" fill="#12322e" stroke="#9ab9a1" stroke-width="2"></path>
+                <use href="#starter" transform="translate(106 186) scale(.86)"></use><use href="#starter" transform="translate(167 186) scale(1.1)"></use>
+                <use href="#starter" transform="translate(228 188) scale(.93)"></use><use href="#starter" transform="translate(291 186) scale(1.1)"></use>
+                <use href="#starter" transform="translate(355 187) scale(.75)"></use>
+                <path d="M230 70V170H403" stroke="#dee885" stroke-width="2" stroke-dasharray="4 5" opacity=".72" fill="none"></path>
+                <path d="M202 79H258" stroke="#102825" stroke-width="9" stroke-linecap="round"></path>
+                <rect x="371" y="145" width="52" height="48" rx="5" stroke="#82b7ac" stroke-width="2" fill="#092a29"></rect>
+                <path d="M382 171H394V160H409M382 180H408" stroke="#92b5a8" fill="none" stroke-width="2"></path>
+            </g>
+        </defs>
+    </svg>
+    <article class="house" data-logic="and">
+    <div class="house-name"><span>House A</span><strong>AND</strong></div>
+    <svg viewbox="0 0 460 236" role="img" aria-label="Illustration of a simulated greenhouse A">
+        <rect width="460" height="236" fill="url(#twilight)"></rect>
+        <circle cx="356" cy="50" r="50" fill="#fce4a5" opacity=".13"></circle>
+        <circle cx="356" cy="50" r="26" fill="#ffe4ac"></circle>
+        <use href="#glasshouse"></use>
+        <path class="flash" d="M230 80V170H370" fill="none" stroke="#e2ff99" stroke-width="4" stroke-linecap="round" stroke-dasharray="15 203"></path>
+        <rect class="bulb" x="203" y="76" width="54" height="6" rx="3"></rect>
+        <path class="shine" d="M204 82L126 186H334L256 82Z" fill="#f3ff97"></path>
+        <circle class="bulb" cx="383" cy="158" r="5"></circle>
+    </svg>
+    <div class="answer"><b></b><small></small></div>
+</article>
+<article class="house" data-logic="or">
+    <div class="house-name"><span>House B</span><strong>OR</strong></div>
+    <svg viewbox="0 0 460 236" role="img" aria-label="Illustration of a simulated greenhouse B">
+        <rect width="460" height="236" fill="url(#twilight)"></rect>
+        <circle cx="356" cy="50" r="50" fill="#fce4a5" opacity=".13"></circle>
+        <circle cx="356" cy="50" r="26" fill="#ffe4ac"></circle>
+        <use href="#glasshouse"></use>
+        <path class="flash" d="M230 80V170H370" fill="none" stroke="#e2ff99" stroke-width="4" stroke-linecap="round" stroke-dasharray="15 203"></path>
+        <rect class="bulb" x="203" y="76" width="54" height="6" rx="3"></rect>
+        <path class="shine" d="M204 82L126 186H334L256 82Z" fill="#f3ff97"></path>
+        <circle class="bulb" cx="383" cy="158" r="5"></circle>
+    </svg>
+    <div class="answer"><b></b><small></small></div>
+</article>
+
+</div>
+
+            <div class="flow-caption">
+                <p id="reasoning" role="status"></p>
+                <p class="note">The light shows whether the start condition is met. Stopping an active output requires separate logic.</p>
+            </div>
+        </div>
+        <div class="conditions">
+            <div><h2 id="topic-1">Build a rule</h2><span id="count-lines"></span></div>
+            <p>Move the readings and change thresholds. AND needs all conditions. OR needs just one.</p>
+            <div class="live-check" aria-hidden="true"><span data-logic-mini="and">AND</span><span data-logic-mini="or">OR</span></div>
+            <div id="inputs"></div>
+            <div class="rule-actions"><button id="add-input">＋ Condition</button><button id="restart-rule">Reset ↺</button></div>
+        </div>
+    </div>
+</section>
+<section class="study-explain">
+    <div><p class="label">Freshness limit</p><h2 id="topic-2">Why <em>65 seconds?</em></h2></div>
+    <div><p>When a reading arrives, the controller checks it alongside the other inputs. In Classic v4.1.0-rc.1 a stored reading aged exactly 65 seconds still counts. At 66 seconds it can no longer satisfy a condition.</p>
+    <p>Choose “Stale humidity” and lower the humidity age from 66 to 65 seconds. The temperature stays the same.</p>
+    <a href="#compare" class="link" id="try-age">Test the boundary ↑</a>
+    <a href="https://github.com/qagent567/esp_progect_PUB/blob/main/docs/automation.md" class="link">How rules work (RU) ↗</a></div>
+</section>
+<section class="study-explain">
+    <div><p class="label">Next</p><h2 id="topic-3">Output state</h2></div>
+    <div><p>This workshop compares conditions only. In the greenhouse you can also explore separate fan start and stop thresholds. The sample analogue input uses arbitrary counts. Soil moisture percentages would require calibration.</p>
+    <a href="greenhouse-en.html#demo" class="link">Visit the greenhouse →</a></div>
+</section>
+</main>
+
+    <footer><div class="wrap directory">
+    <div><strong>AgriSwarm</strong><p>VIS-COMPANY · ESP32</p><a href="https://github.com/qagent567/esp_progect_PUB">GitHub ↗</a></div>
+    <div class="directory-links"><a href="index-en.html">Overview</a><a href="system-en.html">System</a><a href="prototype-en.html">Test stand</a><a href="interfaces-en.html">Apps</a><a href="guide-en.html">Guides</a><a href="downloads-en.html">Firmware</a><a href="greenhouse-en.html">Greenhouse</a><a href="network-en.html">Network</a><a href="builder-en.html">Planner</a><a href="labs-en.html">Labs</a><a href="aeon-en.html">AEON</a><a href="history-en.html">Timeline</a><a href="tour-en.html">Tour</a><a href="estate-en.html">Garden</a><a href="studio-en.html" aria-current="page">Rule workshop</a></div>
+    <a class="qr-link magnify" href="assets/qr-studio-en.svg"><img src="assets/qr-studio-en.svg" width="104" height="104" loading="lazy" alt="QR · Rule workshop"><span>Open on phone</span></a>
+    </div><div class="wrap foot"><div id="offline"><button type="button" id="store-site">Save for offline use ↓</button><p role="status" id="offline-status">Site pages and quick guides, excluding GitHub files</p></div>
+    <div><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/LICENSE">Licence</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SUPPORT.md">Support</a><a href="https://github.com/qagent567/esp_progect_PUB/blob/main/SECURITY.md">Security</a></div></div></footer>
+</body></html>
