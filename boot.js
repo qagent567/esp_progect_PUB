@@ -1,3 +1,8 @@
+// При медленной загрузке браузер может перейти к странице без анимации.
+document.activeViewTransition?.ready.catch(error => {
+    if (error.name !== 'AbortError' && error.name !== 'TimeoutError') throw error;
+});
+
 const english = document.documentElement.lang === 'en';
 const tr = (ru, en) => english ? en : ru;
 const sitePage = document.documentElement.dataset.page;
